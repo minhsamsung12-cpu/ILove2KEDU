@@ -1,0 +1,10 @@
+{
+  "name": "ILove2KEDU - Điểm danh Timemark",
+  "short_name": "ILove2KEDU",
+  "description": "Web app chấm công chụp ảnh Timemark, định vị GPS, báo cáo tuần/tháng và thưởng phạt cho trung tâm 2KEDU",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2563eb",
+  "lang": "vi"
+}

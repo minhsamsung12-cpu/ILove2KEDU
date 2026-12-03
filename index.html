@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ILove2KEDU • Điểm danh Timemark & Báo cáo Thưởng Phạt</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ILove2KEDU" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --primary-soft: #eff6ff;
+  --heart: #f43f5e;
+  --heart-soft: #fff1f2;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e5eaf2;
+  --text: #0f172a;
+  --muted: #64748b;
+  --green: #16a34a;
+  --green-soft: #dcfce7;
+  --red: #dc2626;
+  --red-soft: #fee2e2;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== AUTH / HOME ONBOARDING ==================== */
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(244, 63, 94, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 85%, rgba(37, 99, 235, 0.14), transparent 40%),
+    var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 470px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+}
+
+.logo-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.logo-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 55%, var(--heart) 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+  margin-bottom: 12px;
+}
+
+.logo-hero h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.logo-hero h1 .heart {
+  color: var(--heart);
+}
+
+.logo-hero p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 13px;
+  margin-bottom: 18px;
+  gap: 4px;
+}
+
+.auth-tab {
+  border: none;
+  background: transparent;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.auth-tab.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-accounts {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.quick-accounts-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.quick-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.quick-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* ==================== MAIN APP SHELL ==================== */
+.app-shell {
+  display: none;
+  min-height: 100vh;
+  padding-bottom: 86px;
+}
+
+.app-shell.active {
+  display: block;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.top-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--primary), var(--heart));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.top-brand strong {
+  font-size: 16px;
+  font-weight: 800;
+  display: block;
+  line-height: 1.15;
+}
+
+.top-brand small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px 5px 12px;
+  font-size: 12.5px;
+}
+
+.user-pill strong {
+  color: var(--text);
+}
+
+.main-wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 18px 16px;
+}
+
+.screen {
+  display: none;
+  animation: fadeUp 0.2s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== TIMEMARK CAMERA STUDIO ==================== */
+.timemark-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .timemark-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.tm-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 540px;
+  background: #0b1120;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tm-viewport video,
+.tm-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tm-viewport video.mirrored {
+  transform: scaleX(-1);
+}
+
+.tm-placeholder {
+  text-align: center;
+  color: #cbd5e1;
+  padding: 24px;
+}
+
+.tm-placeholder .cam-emoji {
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+
+/* Live Timemark Watermark Overlay (giống app Timemark) */
+.tm-watermark-overlay {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.56));
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 4px solid var(--heart);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.tm-wm-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tm-wm-time {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-wm-brand {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(244, 63, 94, 0.9);
+  color: #fff;
+}
+
+.tm-wm-date {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+
+.tm-wm-meta {
+  font-size: 11.5px;
+  color: #f1f5f9;
+  display: grid;
+  gap: 2px;
+}
+
+.tm-top-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.tm-pill {
+  background: rgba(15, 23, 42, 0.68);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Timemark Shutter Control Bar */
+.tm-controls {
+  padding: 16px 18px 18px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.shutter-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+.shutter-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  background: #fff;
+  padding: 5px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.shutter-btn:hover {
+  transform: scale(1.05);
+}
+
+.shutter-btn:active {
+  transform: scale(0.95);
+}
+
+.shutter-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--heart));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+}
+
+.side-cam-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s;
+}
+
+.side-cam-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* ==================== CARDS, FORMS, BUTTONS ==================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.form-group {
+  margin-bottom: 13px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+@media (max-width: 520px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-heart {
+  background: linear-gradient(135deg, var(--primary), var(--heart));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.22);
+}
+
+.btn-heart:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-success {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: #cbd5e1;
+}
+
+.btn-soft {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+
+.btn-block {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14.5px;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-on_time { background: var(--green-soft); color: #166534; }
+.badge-late { background: var(--red-soft); color: #991b1b; }
+.badge-early { background: #e0f2fe; color: #075985; }
+.badge-bonus { background: var(--green-soft); color: #166534; }
+.badge-penalty { background: var(--red-soft); color: #991b1b; }
+
+/* Profile Summary Strip */
+.profile-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.profile-tag {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+.profile-tag strong {
+  color: var(--primary-dark);
+}
+
+/* GPS status card */
+.gps-card {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.gps-card.ready {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+/* ==================== REPORTS & STATS ==================== */
+.period-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.seg-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stat-val {
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 4px;
+  line-height: 1.15;
+}
+
+.stat-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.val-blue { color: var(--primary); }
+.val-green { color: var(--green); }
+.val-red { color: var(--red); }
+.val-amber { color: var(--amber); }
+
+/* ==================== FEED / ADMIN CARDS ==================== */
+.feed-list {
+  display: grid;
+  gap: 12px;
+}
+
+.checkin-item {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  align-items: start;
+}
+
+@media (max-width: 520px) {
+  .checkin-item {
+    grid-template-columns: 76px 1fr;
+    gap: 10px;
+  }
+}
+
+.checkin-thumb {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.mark-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s;
+}
+
+.mark-btn.active-on_time {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.mark-btn.active-late {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.mark-btn.active-early {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #fff;
+}
+
+/* ==================== EXCEL UPLOAD ZONE ==================== */
+.upload-zone {
+  border: 2px dashed #93c5fd;
+  background: var(--primary-soft);
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.upload-zone:hover {
+  border-color: var(--primary);
+  background: #dbeafe;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==================== BOTTOM NAVIGATION BAR ==================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+}
+
+.bottom-nav-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 8px;
+}
+
+.bnav-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 4px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.15s;
+}
+
+.bnav-btn .ico {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.bnav-btn.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.toast-box {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+}
+
+.toast {
+  background: #0f172a;
+  color: #fff;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.toast.success { background: var(--green); }
+.toast.error { background: var(--red); }
+.toast.warning { background: var(--amber); }
+
+.empty {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+</style>
+  <!-- SheetJS đọc & xuất file Excel (.xlsx, .xls, .csv) ngay trên trình duyệt -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- ==================================================================== -->
+  <!-- TRANG CHỦ: TẠO TÀI KHOẢN / ĐĂNG NHẬP BẰNG SỐ ĐIỆN THOẠI              -->
+  <!-- ==================================================================== -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="logo-hero">
+        <div class="logo-badge">♥</div>
+        <h1>ILove<span class="heart">2KEDU</span></h1>
+        <p>Chấm công chụp ảnh Timemark • Vị trí GPS • Báo cáo Tuần & Tháng</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabRegisterBtn" type="button" class="auth-tab active">✨ Tạo tài khoản mới</button>
+        <button id="tabLoginBtn" type="button" class="auth-tab">📱 Đăng nhập SĐT</button>
+      </div>
+
+      <!-- FORM TẠO TÀI KHOẢN -->
+      <form id="registerForm">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="regPhone">Số điện thoại *</label>
+            <input id="regPhone" type="tel" class="form-control" placeholder="09xxxxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regName">Họ và tên *</label>
+            <input id="regName" type="text" class="form-control" placeholder="Nguyễn Minh Anh" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="regRole">Chức vụ *</label>
+            <select id="regRole" class="form-control" required>
+              <option value="Giáo viên">Giáo viên</option>
+              <option value="Trợ giảng">Trợ giảng</option>
+              <option value="Tư vấn tuyển sinh">Tư vấn tuyển sinh</option>
+              <option value="Vận hành lớp học">Vận hành lớp học</option>
+              <option value="Kế toán - Hành chính">Kế toán - Hành chính</option>
+              <option value="Quản lý">Quản lý</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regSubject">Môn *</label>
+            <input id="regSubject" type="text" class="form-control" placeholder="Toán, IELTS, Lý, Hóa..." required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regAge">Tuổi *</label>
+          <input id="regAge" type="number" min="16" max="75" class="form-control" placeholder="VD: 25" required />
+        </div>
+
+        <button type="submit" class="btn btn-heart btn-block">🚀 Tạo tài khoản & Vào điểm danh</button>
+      </form>
+
+      <!-- FORM ĐĂNG NHẬP NHANH BẰNG SĐT -->
+      <form id="loginForm" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="loginPhone">Nhập số điện thoại đã đăng ký</label>
+          <input id="loginPhone" type="tel" class="form-control" placeholder="VD: 0901234501" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">🔓 Đăng nhập ngay</button>
+      </form>
+
+      <!-- TÀI KHOẢN DÙNG THỬ NHANH -->
+      <div class="quick-accounts">
+        <div class="quick-accounts-title">Bấm chọn nhanh tài khoản mẫu 2KEDU</div>
+        <div id="quickAccountChips" class="quick-chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- ỨNG DỤNG CHÍNH SAU KHI ĐĂNG NHẬP                                     -->
+  <!-- ==================================================================== -->
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-brand">
+          <div class="top-brand-icon">♥</div>
+          <div>
+            <strong>ILove2KEDU</strong>
+            <small id="topSubTitle">Timemark Điểm Danh</small>
+          </div>
+        </div>
+
+        <div class="user-pill">
+          <span>👤 <strong id="topUserName">Nhân viên</strong></span>
+          <button id="btnSwitchAccount" type="button" class="btn btn-outline btn-sm">Đổi TK</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- ==================== SCREEN 1: CAMERA TIMEMARK ==================== -->
+      <section id="screen-camera" class="screen active">
+        <div class="timemark-layout">
+          <!-- KHUNG CAMERA KIỂU TIMEMARK -->
+          <div class="tm-card">
+            <div class="tm-viewport">
+              <div class="tm-top-bar">
+                <span id="camGpsStatusPill" class="tm-pill">📍 Đang lấy GPS...</span>
+                <button id="btnRefreshGpsTop" type="button" class="tm-pill">🔄 Định vị lại</button>
+              </div>
+
+              <video id="tmVideo" class="mirrored" autoplay playsinline muted style="display:none;"></video>
+              <img id="tmPreviewImg" alt="Ảnh chấm công Timemark" style="display:none;" />
+
+              <div id="tmPlaceholder" class="tm-placeholder">
+                <div class="cam-emoji">📸</div>
+                <div><strong>Bấm nút chụp tròn bên dưới</strong> để mở Camera</div>
+                <div style="font-size:12px; opacity:0.75; margin-top:4px;">Hoặc bấm biểu tượng 🖼️ để chụp bằng camera điện thoại</div>
+              </div>
+
+              <!-- DẤU THỜI GIAN & VỊ TRÍ LIVE KIỂU TIMEMARK -->
+              <div id="tmLiveOverlay" class="tm-watermark-overlay">
+                <div class="tm-wm-top">
+                  <div id="wmLiveTime" class="tm-wm-time">08:00:00</div>
+                  <div class="tm-wm-brand">♥ ILove2KEDU</div>
+                </div>
+                <div id="wmLiveDate" class="tm-wm-date">Thứ Năm, 03/12/2026</div>
+                <div class="tm-wm-meta">
+                  <div id="wmLiveUser">👤 Nguyễn Minh Anh • Giáo viên • IELTS</div>
+                  <div id="wmLiveGps">📍 Đang thu thập vị trí GPS...</div>
+                </div>
+              </div>
+            </div>
+
+            <canvas id="tmCanvas" style="display:none;"></canvas>
+            <input id="tmFileInput" type="file" accept="image/*" capture="user" style="display:none;" />
+
+            <!-- THANH NÚT CHỤP ẢNH -->
+            <div class="tm-controls">
+              <div id="shutterRow" class="shutter-row">
+                <button id="btnFileCam" type="button" class="side-cam-btn" title="Chụp bằng camera máy / Chọn ảnh">🖼️</button>
+                <button id="btnShutter" type="button" class="shutter-btn" title="Mở Camera / Chụp ảnh Timemark">
+                  <div class="shutter-inner" id="shutterIcon">📷</div>
+                </button>
+                <button id="btnFlipCam" type="button" class="side-cam-btn" title="Đổi camera trước/sau">🔄</button>
+              </div>
+
+              <!-- HIỆN KHI ĐÃ CHỤP ẢNH -->
+              <div id="afterCaptureBar" style="display:none; width:100%; gap:10px;" class="form-grid-2">
+                <button id="btnRetake" type="button" class="btn btn-outline btn-block">↺ Chụp lại</button>
+                <button id="btnSubmitPhoto" type="button" class="btn btn-heart btn-block">✅ Gửi điểm danh</button>
+              </div>
+
+              <div id="camHintText" class="muted">Bấm nút tròn ở giữa để mở Camera & chụp ảnh chấm công</div>
+            </div>
+          </div>
+
+          <!-- CỘT THÔNG TIN TÀI KHOẢN & LỊCH SỬ HÔM NAY -->
+          <div>
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">👤 Hồ sơ của bạn</h2>
+                <button id="btnEditMyProfile" type="button" class="btn btn-soft btn-sm">✏️ Sửa hồ sơ</button>
+              </div>
+              <div id="myProfileStrip" class="profile-strip"></div>
+
+              <div id="gpsDetailCard" class="gps-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <strong style="font-size:13.5px;">📍 Vị trí thu thập được</strong>
+                  <button id="btnRefreshGps" type="button" class="btn btn-outline btn-sm">Lấy lại GPS</button>
+                </div>
+                <div id="gpsDetailText" class="muted" style="margin-top:6px;">Đang định vị...</div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="checkinNote">Ghi chú buổi làm (tuỳ chọn)</label>
+                <input id="checkinNote" type="text" class="form-control" placeholder="VD: Dạy ca sáng lớp Toán 12..." />
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">🕒 Điểm danh gần đây của bạn</h2>
+                <span id="myTodayBadge" class="badge badge-on_time">0 lượt hôm nay</span>
+              </div>
+              <div id="myRecentFeed" class="feed-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: BÁO CÁO TUẦN / THÁNG & THƯỞNG PHẠT ==================== -->
+      <section id="screen-reports" class="screen">
+        <div class="period-bar">
+          <div class="seg-switch">
+            <button id="repModeWeek" type="button" class="seg-btn active">📅 Theo Tuần</button>
+            <button id="repModeMonth" type="button" class="seg-btn">🗓️ Theo Tháng</button>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input id="repWeekInput" type="week" class="form-control" style="width:auto;" />
+            <input id="repMonthInput" type="month" class="form-control" style="width:auto; display:none;" />
+            <button id="btnExportReportExcel" type="button" class="btn btn-outline btn-sm">⬇️ Xuất Excel</button>
+          </div>
+        </div>
+
+        <!-- THẺ TỔNG KẾT NHANH CỦA CÁ NHÂN HOẶC TOÀN TRUNG TÂM -->
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Tổng buổi chấm công</div>
+            <div id="repTotalSessions" class="stat-val val-blue">0</div>
+            <div id="repPeriodLabel" class="stat-sub">Tuần này</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Đúng giờ / Đi muộn</div>
+            <div id="repOnTimeLate" class="stat-val val-amber">0 / 0</div>
+            <div id="repLateSub" class="stat-sub">0 lần đi muộn</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tổng Thưởng (Excel)</div>
+            <div id="repTotalBonus" class="stat-val val-green">+0đ</div>
+            <div class="stat-sub">Theo file Admin tải lên</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tổng Phạt (Excel)</div>
+            <div id="repTotalPenalty" class="stat-val val-red">-0đ</div>
+            <div id="repNetBonus" class="stat-sub">Thực nhận: 0đ</div>
+          </div>
+        </div>
+
+        <!-- BẢNG TỔNG HỢP NHÂN SỰ THEO TUẦN / THÁNG -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊 Bảng tổng hợp Chấm công & Thưởng/Phạt</h2>
+              <p class="muted">Hiển thị số buổi, đi muộn, tiền thưởng & tiền phạt khớp theo Số điện thoại</p>
+            </div>
+            <select id="repScopeSelect" class="form-control" style="width:auto;">
+              <option value="all">Tất cả nhân sự 2KEDU</option>
+              <option value="me">Chỉ mình tôi</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nhân sự</th>
+                  <th>Chức vụ • Môn</th>
+                  <th>Số buổi</th>
+                  <th>Đúng giờ</th>
+                  <th>Đi muộn</th>
+                  <th>Thưởng</th>
+                  <th>Phạt</th>
+                  <th>Chênh lệch</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CHI TIẾT THƯỞNG PHẠT TỪ FILE EXCEL -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🎁 Chi tiết Thưởng / Phạt trong kỳ (từ file Excel)</h2>
+              <p class="muted" id="excelFileInfo">Đang hiển thị dữ liệu mẫu thưởng/phạt</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>SĐT</th>
+                  <th>Nhân sự</th>
+                  <th>Loại</th>
+                  <th>Số tiền</th>
+                  <th>Lý do</th>
+                </tr>
+              </thead>
+              <tbody id="bonusDetailBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: ADMIN QUẢN LÝ ĐI MUỘN & EXCEL ==================== -->
+      <section id="screen-admin" class="screen">
+        <!-- CỔNG PIN ADMIN NHANH -->
+        <div id="adminLockBox" class="card" style="max-width:420px; margin:24px auto; text-align:center; padding:26px 20px;">
+          <div style="font-size:38px; margin-bottom:8px;">🛡️</div>
+          <h2 style="font-size:19px; margin-bottom:6px;">Khu vực Admin ILove2KEDU</h2>
+          <p class="muted" style="margin-bottom:14px;">Đánh dấu đi muộn / đúng giờ & tải file Excel Thưởng/Phạt</p>
+          <div class="form-group" style="text-align:left;">
+            <label class="form-label" for="adminPinField">Mã PIN Admin</label>
+            <input id="adminPinField" type="password" class="form-control" value="2kedu" placeholder="Nhập PIN..." />
+          </div>
+          <button id="btnUnlockAdmin" type="button" class="btn btn-primary btn-block">🔓 Mở khóa Admin</button>
+          <p class="muted" style="margin-top:10px;">PIN mặc định: <code>2kedu</code></p>
+        </div>
+
+        <!-- GIAO DIỆN ADMIN ĐÃ MỞ KHÓA -->
+        <div id="adminContent" style="display:none;">
+          <!-- KHỐI 1: TẢI FILE EXCEL THƯỞNG / PHẠT -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">📤 Tải lên File Excel Thưởng / Phạt</h2>
+                <p class="muted">Hỗ trợ <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code> — cột: <code>SĐT</code>, <code>Họ tên</code>, <code>Loại</code> (Thưởng/Phạt), <code>Số tiền</code>, <code>Lý do</code>, <code>Ngày</code></p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="btnDownloadSampleExcel" type="button" class="btn btn-soft btn-sm">⬇️ Tải file Excel mẫu</button>
+                <button id="btnLockAdmin" type="button" class="btn btn-outline btn-sm">🔒 Khóa Admin</button>
+              </div>
+            </div>
+
+            <div id="excelUploadZone" class="upload-zone">
+              <div style="font-size:30px; margin-bottom:6px;">📊</div>
+              <div><strong>Bấm chọn hoặc kéo thả file Excel Thưởng/Phạt vào đây</strong></div>
+              <div class="muted" style="margin-top:4px;">Tự động khớp nhân viên theo Số điện thoại và cập nhật ngay lên Báo cáo Tuần & Tháng</div>
+              <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" style="display:none;" />
+            </div>
+
+            <div id="excelUploadSummary" class="muted" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- KHỐI 2: ADMIN ĐÁNH DẤU ĐI MUỘN / ĐÚNG GIỜ / ĐI SỚM -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">✅ Admin duyệt ảnh & Đánh dấu Đi muộn</h2>
+                <p class="muted">Bấm trực tiếp nút trên từng lượt chấm công để đánh dấu Đúng giờ / Đi muộn / Đi sớm</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input id="adminFilterDate" type="date" class="form-control" style="width:auto;" />
+                <select id="adminFilterStatus" class="form-control" style="width:auto;">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="late">🔴 Chỉ xem Đi muộn</option>
+                  <option value="on_time">✅ Đúng giờ</option>
+                  <option value="early">🔵 Đi sớm</option>
+                </select>
+                <button id="btnAdminClearFilter" type="button" class="btn btn-outline btn-sm">Xem tất cả</button>
+              </div>
+            </div>
+
+            <div id="adminCheckinFeed" class="feed-list"></div>
+          </div>
+
+          <!-- KHỐI 3: TÙY CHỌN LIÊN KẾT GOOGLE SHEETS -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">🔗 Liên kết Google Sheets (tuỳ chọn)</h2>
+                <p class="muted">Dán URL Google Apps Script (từ <code>google-apps-script/Code.gs</code>) nếu muốn tự lưu về Google Sheet</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="sheetsUrlInput" type="url" class="form-control" style="flex:1; min-width:220px;" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button id="btnSaveSheetsUrl" type="button" class="btn btn-primary">💾 Lưu kết nối</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: HỒ SƠ & DANH SÁCH TÀI KHOẢN ==================== -->
+      <section id="screen-profile" class="screen">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">👤 Cập nhật thông tin tài khoản</h2>
+            <button id="btnLogout" type="button" class="btn btn-outline btn-sm">🚪 Đăng xuất</button>
+          </div>
+          <form id="editProfileForm">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Số điện thoại</label>
+                <input id="profPhone" type="tel" class="form-control" disabled />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Họ và tên</label>
+                <input id="profName" type="text" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Chức vụ</label>
+                <input id="profRole" type="text" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Môn</label>
+                <input id="profSubject" type="text" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-group" style="max-width:200px;">
+              <label class="form-label">Tuổi</label>
+              <input id="profAge" type="number" min="16" max="75" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Lưu thông tin cá nhân</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">👥 Thành viên đã đăng ký ILove2KEDU</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Số điện thoại</th>
+                  <th>Họ tên</th>
+                  <th>Chức vụ</th>
+                  <th>Môn</th>
+                  <th>Tuổi</th>
+                </tr>
+              </thead>
+              <tbody id="membersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG KIỂU APP -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <div class="bottom-nav-inner">
+        <button class="bnav-btn active" data-screen="camera" type="button">
+          <span class="ico">📸</span>
+          <span>Điểm danh</span>
+        </button>
+        <button class="bnav-btn" data-screen="reports" type="button">
+          <span class="ico">📊</span>
+          <span>Báo cáo</span>
+        </button>
+        <button class="bnav-btn" data-screen="admin" type="button">
+          <span class="ico">🛡️</span>
+          <span>Admin</span>
+        </button>
+        <button class="bnav-btn" data-screen="profile" type="button">
+          <span class="ico">👤</span>
+          <span>Tài khoản</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL PHÓNG TO ẢNH TIMEMARK -->
+  <div id="photoModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-head">
+        <h3 id="photoModalTitle" class="card-title">Ảnh chấm công ILove2KEDU</h3>
+        <button id="btnClosePhotoModal" type="button" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <img id="photoModalImg" src="" alt="Ảnh Timemark" style="width:100%; border-radius:14px; border:1px solid var(--border);" />
+      <div id="photoModalInfo" class="muted" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBox" class="toast-box"></div>
+
+  <script>
+/**
+ * Data Store, Báo cáo Tuần/Tháng & Trình đọc/xuất Excel Thưởng/Phạt cho ILove2KEDU
+ */
+window.ILoveData = (function () {
+  const STORAGE_KEY = 'ilove2kedu_app_state_v1';
+
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function normalizePhone(phone) {
+    let digits = String(phone || '').replace(/[^\d]/g, '').trim();
+    if (digits.startsWith('84') && digits.length === 11) {
+      digits = '0' + digits.slice(2);
+    } else if (digits.length === 9 && /^[35789]/.test(digits)) {
+      digits = '0' + digits;
+    }
+    return digits;
+  }
+
+  function formatYMD(d) {
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function formatYM(d) {
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+  }
+
+  function formatHMS(d) {
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function formatVND(amount) {
+    const n = Math.round(Number(amount) || 0);
+    return n.toLocaleString('vi-VN') + 'đ';
+  }
+
+  /**
+   * Trả về chuỗi tuần chuẩn HTML input[type="week"], VD: "2026-W49"
+   */
+  function getISOWeekString(date) {
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getUTCFullYear()}-W${pad(weekNo)}`;
+  }
+
+  /**
+   * Từ chuỗi "YYYY-Www" -> trả về { startYMD, endYMD, label }
+   */
+  function getWeekRange(weekStr) {
+    const match = String(weekStr || '').match(/^(\d{4})-W(\d{2})$/);
+    if (!match) {
+      const today = new Date();
+      return getWeekRange(getISOWeekString(today));
+    }
+    const year = parseInt(match[1], 10);
+    const week = parseInt(match[2], 10);
+    const simple = new Date(Date.UTC(year, 0, 1 + (week - 1) * 7));
+    const dow = simple.getUTCDay();
+    const monday = new Date(simple);
+    if (dow <= 4) monday.setUTCDate(simple.getUTCDate() - (dow === 0 ? 6 : dow - 1));
+    else monday.setUTCDate(simple.getUTCDate() + 8 - dow);
+
+    const sunday = new Date(monday);
+    sunday.setUTCDate(monday.getUTCDate() + 6);
+
+    const startYMD = `${monday.getUTCFullYear()}-${pad(monday.getUTCMonth() + 1)}-${pad(monday.getUTCDate())}`;
+    const endYMD = `${sunday.getUTCFullYear()}-${pad(sunday.getUTCMonth() + 1)}-${pad(sunday.getUTCDate())}`;
+    return {
+      startYMD,
+      endYMD,
+      label: `Tuần ${week}/${year} (${startYMD.slice(8)}/${startYMD.slice(5, 7)} – ${endYMD.slice(8)}/${endYMD.slice(5, 7)})`
+    };
+  }
+
+  function isDateInPeriod(dateYMD, mode, weekStr, monthStr) {
+    if (!dateYMD) return false;
+    if (mode === 'week') {
+      const range = getWeekRange(weekStr);
+      return dateYMD >= range.startYMD && dateYMD <= range.endYMD;
+    }
+    return String(dateYMD).startsWith(monthStr);
+  }
+
+  function createDemoSvg(user, dateStr, timeStr, locText) {
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="60%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#e11d48"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="560" fill="url(#bg)"/>
+        <circle cx="210" cy="185" r="56" fill="rgba(255,255,255,0.22)"/>
+        <path d="M115 330 C115 262 305 262 305 330" fill="rgba(255,255,255,0.22)"/>
+        <rect x="16" y="400" width="388" height="142" rx="16" fill="rgba(15,23,42,0.82)"/>
+        <rect x="16" y="400" width="6" height="142" rx="3" fill="#f43f5e"/>
+        <text x="34" y="438" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="bold">${timeStr}</text>
+        <rect x="280" y="414" width="110" height="24" rx="12" fill="#f43f5e"/>
+        <text x="292" y="431" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">♥ ILove2KEDU</text>
+        <text x="34" y="465" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="14">${dateStr}</text>
+        <text x="34" y="492" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">${user.name} • ${user.role} • ${user.subject} (${user.age}t)</text>
+        <text x="34" y="516" fill="#93c5fd" font-family="Arial, sans-serif" font-size="12">📍 ${locText}</text>
+      </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function buildInitialState() {
+    const now = new Date();
+    const today = formatYMD(now);
+    const yesterdayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    const yesterday = formatYMD(yesterdayDate);
+
+    const accounts = [
+      { phone: '0901234501', name: 'Nguyễn Minh Anh', role: 'Giáo viên', subject: 'IELTS', age: 26 },
+      { phone: '0901234502', name: 'Trần Quốc Bảo', role: 'Giáo viên', subject: 'Toán', age: 28 },
+      { phone: '0901234503', name: 'Lê Thảo Vy', role: 'Trợ giảng', subject: 'Tiếng Anh', age: 22 },
+      { phone: '0901234504', name: 'Phạm Đức Huy', role: 'Tư vấn tuyển sinh', subject: 'Tuyển sinh', age: 25 }
+    ];
+
+    const checkins = [
+      {
+        id: 'TM-DEMO-1',
+        phone: accounts[0].phone,
+        name: accounts[0].name,
+        role: accounts[0].role,
+        subject: accounts[0].subject,
+        age: accounts[0].age,
+        date: today,
+        time: '07:52:14',
+        lat: 21.028511,
+        lng: 105.804817,
+        locationText: 'Trung tâm 2KEDU, Hà Nội',
+        mapsUrl: 'https://www.google.com/maps?q=21.028511,105.804817',
+        status: 'on_time',
+        note: 'Dạy lớp IELTS K15',
+        photoUrl: createDemoSvg(accounts[0], today, '07:52:14', 'Trung tâm 2KEDU, Hà Nội')
+      },
+      {
+        id: 'TM-DEMO-2',
+        phone: accounts[1].phone,
+        name: accounts[1].name,
+        role: accounts[1].role,
+        subject: accounts[1].subject,
+        age: accounts[1].age,
+        date: today,
+        time: '08:19:40',
+        lat: 21.028612,
+        lng: 105.804922,
+        locationText: 'Trung tâm 2KEDU, Hà Nội',
+        mapsUrl: 'https://www.google.com/maps?q=21.028612,105.804922',
+        status: 'late',
+        note: 'Kẹt xe giờ cao điểm',
+        photoUrl: createDemoSvg(accounts[1], today, '08:19:40', 'Trung tâm 2KEDU, Hà Nội')
+      },
+      {
+        id: 'TM-DEMO-3',
+        phone: accounts[2].phone,
+        name: accounts[2].name,
+        role: accounts[2].role,
+        subject: accounts[2].subject,
+        age: accounts[2].age,
+        date: yesterday,
+        time: '07:45:05',
+        lat: 21.02849,
+        lng: 105.80479,
+        locationText: 'Trung tâm 2KEDU, Hà Nội',
+        mapsUrl: 'https://www.google.com/maps?q=21.02849,105.80479',
+        status: 'early',
+        note: 'Chuẩn bị bài giảng',
+        photoUrl: createDemoSvg(accounts[2], yesterday, '07:45:05', 'Trung tâm 2KEDU, Hà Nội')
+      }
+    ];
+
+    const bonusPenalties = [
+      { id: 'BP-1', date: today, phone: '0901234501', name: 'Nguyễn Minh Anh', type: 'bonus', amount: 300000, reason: 'Học viên đạt 7.5 IELTS' },
+      { id: 'BP-2', date: today, phone: '0901234502', name: 'Trần Quốc Bảo', type: 'penalty', amount: 50000, reason: 'Đi muộn buổi sáng' },
+      { id: 'BP-3', date: yesterday, phone: '0901234503', name: 'Lê Thảo Vy', type: 'bonus', amount: 150000, reason: 'Hỗ trợ lớp xuất sắc' }
+    ];
+
+    return {
+      currentPhone: '',
+      adminPin: '2kedu',
+      sheetsUrl: '',
+      excelFileName: 'Dữ liệu mẫu Thưởng/Phạt 2KEDU',
+      accounts,
+      checkins,
+      bonusPenalties
+    };
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const base = buildInitialState();
+        return Object.assign(base, parsed);
+      }
+    } catch (e) {
+      console.warn('LocalStorage error:', e);
+    }
+    const init = buildInitialState();
+    save(init);
+    return init;
+  }
+
+  function save(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn('Không lưu được LocalStorage:', e);
+    }
+  }
+
+  /**
+   * Chuẩn hóa ngày từ Excel (Date object, serial number hoặc string dd/mm/yyyy, yyyy-mm-dd)
+   */
+  function parseExcelDate(rawVal) {
+    if (!rawVal) return formatYMD(new Date());
+    if (rawVal instanceof Date && !isNaN(rawVal)) return formatYMD(rawVal);
+
+    if (typeof rawVal === 'number' && rawVal > 20000 && rawVal < 90000) {
+      // Excel serial date
+      const utcDays = Math.floor(rawVal - 25569);
+      const d = new Date(utcDays * 86400 * 1000);
+      return formatYMD(d);
+    }
+
+    const s = String(rawVal).trim();
+    const ymd = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (ymd) return `${ymd[1]}-${pad(ymd[2])}-${pad(ymd[3])}`;
+
+    const dmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+    if (dmy) return `${dmy[3]}-${pad(dmy[2])}-${pad(dmy[1])}`;
+
+    return formatYMD(new Date());
+  }
+
+  function parseMoney(val) {
+    if (typeof val === 'number') return Math.abs(Math.round(val));
+    const digits = String(val || '').replace(/[^\d-]/g, '');
+    return Math.abs(parseInt(digits, 10) || 0);
+  }
+
+  function normalizeKey(k) {
+    return String(k || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  function findCol(rowObj, candidates) {
+    const keys = Object.keys(rowObj);
+    for (const k of keys) {
+      const nk = normalizeKey(k);
+      if (candidates.some((c) => nk === c || nk.includes(c))) {
+        return rowObj[k];
+      }
+    }
+    return undefined;
+  }
+
+  /**
+   * Đọc file Excel (.xlsx, .xls, .csv) Thưởng / Phạt do Admin tải lên
+   */
+  function parseBonusExcelFile(file, accounts) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          let rows = [];
+          if (window.XLSX) {
+            const data = new Uint8Array(e.target.result);
+            const workbook = window.XLSX.read(data, { type: 'array', cellDates: true });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            rows = window.XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+          } else {
+            // Fallback CSV nếu offline không tải được SheetJS CDN
+            const text = new TextDecoder('utf-8').decode(e.target.result);
+            const lines = text.split(/\r?\n/).filter((l) => l.trim());
+            if (lines.length < 2) throw new Error('File trống hoặc không hợp lệ.');
+            const headers = lines[0].split(',').map((h) => h.replace(/^"|"$/g, '').trim());
+            rows = lines.slice(1).map((line) => {
+              const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim());
+              const obj = {};
+              headers.forEach((h, i) => { obj[h] = cols[i] || ''; });
+              return obj;
+            });
+          }
+
+          const parsedItems = [];
+          rows.forEach((row, idx) => {
+            const rawPhone = findCol(row, ['sdt', 'sodienthoai', 'phone', 'dienthoai']);
+            const rawName = findCol(row, ['hoten', 'ten', 'nhanvien', 'name']);
+            const rawDate = findCol(row, ['ngay', 'date', 'thoigian']);
+            const rawReason = findCol(row, ['lydo', 'ghichu', 'noidung', 'reason', 'note']);
+            const rawType = findCol(row, ['loai', 'type', 'hinhthuc']);
+            const rawAmount = findCol(row, ['sotien', 'tien', 'amount', 'muc']);
+            const rawBonusCol = findCol(row, ['thuong', 'tienthuong', 'bonus']);
+            const rawPenaltyCol = findCol(row, ['phat', 'tienphat', 'penalty']);
+
+            let phone = normalizePhone(rawPhone);
+            let name = String(rawName || '').trim();
+
+            // Tự động bổ sung số điện thoại / tên nếu khớp trong danh sách accounts
+            if (!phone && name) {
+              const matched = accounts.find((a) => normalizeKey(a.name) === normalizeKey(name));
+              if (matched) phone = matched.phone;
+            }
+            if (phone && !name) {
+              const matched = accounts.find((a) => normalizePhone(a.phone) === phone);
+              if (matched) name = matched.name;
+            }
+            if (!phone && !name) return;
+
+            const date = parseExcelDate(rawDate);
+            const reason = String(rawReason || '').trim() || 'Theo bảng Excel Admin';
+
+            // Kiểu 1: File có 2 cột riêng "Thưởng" và "Phạt"
+            if (rawType === undefined && (rawBonusCol !== undefined || rawPenaltyCol !== undefined)) {
+              const bAmt = parseMoney(rawBonusCol);
+              const pAmt = parseMoney(rawPenaltyCol);
+              if (bAmt > 0) {
+                parsedItems.push({ id: `EX-${Date.now()}-${idx}-B`, date, phone, name: name || phone, type: 'bonus', amount: bAmt, reason });
+              }
+              if (pAmt > 0) {
+                parsedItems.push({ id: `EX-${Date.now()}-${idx}-P`, date, phone, name: name || phone, type: 'penalty', amount: pAmt, reason });
+              }
+              return;
+            }
+
+            // Kiểu 2: File có cột "Loại" (Thưởng / Phạt) + "Số tiền"
+            const amount = parseMoney(rawAmount);
+            if (amount <= 0) return;
+            const normType = normalizeKey(rawType);
+            const isPenalty = normType.includes('phat') || normType.includes('tru') || normType.includes('penalty') || String(rawAmount).trim().startsWith('-');
+            parsedItems.push({
+              id: `EX-${Date.now()}-${idx}`,
+              date,
+              phone,
+              name: name || phone,
+              type: isPenalty ? 'penalty' : 'bonus',
+              amount,
+              reason
+            });
+          });
+
+          if (!parsedItems.length) {
+            reject(new Error('Không tìm thấy dòng Thưởng/Phạt hợp lệ trong file. Hãy thử tải "File Excel mẫu" để xem định dạng chuẩn!'));
+            return;
+          }
+
+          resolve(parsedItems);
+        } catch (err) {
+          reject(err);
+        }
+      };
+      reader.onerror = () => reject(new Error('Không đọc được file Excel.'));
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  /**
+   * Tải xuống file Excel mẫu Thưởng/Phạt cho Admin
+   */
+  function downloadSampleBonusExcel(accounts) {
+    const today = formatYMD(new Date());
+    const sampleData = [
+      { 'Ngày': today, 'SĐT': accounts[0]?.phone || '0901234501', 'Họ tên': accounts[0]?.name || 'Nguyễn Minh Anh', 'Loại': 'Thưởng', 'Số tiền': 300000, 'Lý do': 'Hoàn thành xuất sắc tuần' },
+      { 'Ngày': today, 'SĐT': accounts[1]?.phone || '0901234502', 'Họ tên': accounts[1]?.name || 'Trần Quốc Bảo', 'Loại': 'Phạt', 'Số tiền': 50000, 'Lý do': 'Đi muộn 15 phút' },
+      { 'Ngày': today, 'SĐT': accounts[2]?.phone || '0901234503', 'Họ tên': accounts[2]?.name || 'Lê Thảo Vy', 'Loại': 'Thưởng', 'Số tiền': 200000, 'Lý do': 'Đi sớm & hỗ trợ học viên' }
+    ];
+
+    if (window.XLSX) {
+      const ws = window.XLSX.utils.json_to_sheet(sampleData);
+      ws['!cols'] = [{ wch: 13 }, { wch: 14 }, { wch: 22 }, { wch: 10 }, { wch: 14 }, { wch: 30 }];
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, 'ThuongPhat');
+      window.XLSX.writeFile(wb, 'Mau_Thuong_Phat_ILove2KEDU.xlsx');
+    } else {
+      const headers = ['Ngày', 'SĐT', 'Họ tên', 'Loại', 'Số tiền', 'Lý do'];
+      const lines = [headers.join(',')].concat(
+        sampleData.map((r) => headers.map((h) => `"${r[h]}"`).join(','))
+      );
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Mau_Thuong_Phat_ILove2KEDU.csv';
+      a.click();
+    }
+  }
+
+  /**
+   * Tổng hợp báo cáo theo Tuần hoặc theo Tháng
+   */
+  function buildReport(state, mode, weekStr, monthStr, scope) {
+    const periodCheckins = state.checkins.filter((c) => isDateInPeriod(c.date, mode, weekStr, monthStr));
+    const periodBonuses = state.bonusPenalties.filter((b) => isDateInPeriod(b.date, mode, weekStr, monthStr));
+
+    const targetAccounts = scope === 'me'
+      ? state.accounts.filter((a) => normalizePhone(a.phone) === normalizePhone(state.currentPhone))
+      : state.accounts;
+
+    const rows = targetAccounts.map((acc) => {
+      const p = normalizePhone(acc.phone);
+      const myChecks = periodCheckins.filter((c) => normalizePhone(c.phone) === p);
+      const myBPs = periodBonuses.filter((b) => normalizePhone(b.phone) === p || normalizeKey(b.name) === normalizeKey(acc.name));
+
+      const totalSessions = myChecks.length;
+      const onTimeCount = myChecks.filter((c) => c.status === 'on_time' || c.status === 'early').length;
+      const lateCount = myChecks.filter((c) => c.status === 'late').length;
+      const bonusTotal = myBPs.filter((b) => b.type === 'bonus').reduce((s, b) => s + b.amount, 0);
+      const penaltyTotal = myBPs.filter((b) => b.type === 'penalty').reduce((s, b) => s + b.amount, 0);
+
+      return {
+        account: acc,
+        totalSessions,
+        onTimeCount,
+        lateCount,
+        bonusTotal,
+        penaltyTotal,
+        netAmount: bonusTotal - penaltyTotal
+      };
+    });
+
+    const filteredBonuses = scope === 'me'
+      ? periodBonuses.filter((b) => normalizePhone(b.phone) === normalizePhone(state.currentPhone))
+      : periodBonuses;
+
+    return {
+      periodLabel: mode === 'week' ? getWeekRange(weekStr).label : `Tháng ${monthStr}`,
+      rows,
+      bonuses: filteredBonuses,
+      totals: {
+        sessions: rows.reduce((s, r) => s + r.totalSessions, 0),
+        onTime: rows.reduce((s, r) => s + r.onTimeCount, 0),
+        late: rows.reduce((s, r) => s + r.lateCount, 0),
+        bonus: rows.reduce((s, r) => s + r.bonusTotal, 0),
+        penalty: rows.reduce((s, r) => s + r.penaltyTotal, 0)
+      }
+    };
+  }
+
+  function exportReportExcel(report, fileSuffix) {
+    const exportRows = report.rows.map((r) => ({
+      'Số điện thoại': r.account.phone,
+      'Họ tên': r.account.name,
+      'Chức vụ': r.account.role,
+      'Môn': r.account.subject,
+      'Tuổi': r.account.age,
+      'Số buổi chấm công': r.totalSessions,
+      'Đúng giờ / Sớm': r.onTimeCount,
+      'Đi muộn': r.lateCount,
+      'Thưởng (VNĐ)': r.bonusTotal,
+      'Phạt (VNĐ)': r.penaltyTotal,
+      'Chênh lệch (VNĐ)': r.netAmount
+    }));
+
+    if (window.XLSX) {
+      const ws = window.XLSX.utils.json_to_sheet(exportRows);
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, 'BaoCao_ILove2KEDU');
+      window.XLSX.writeFile(wb, `BaoCao_ILove2KEDU_${fileSuffix}.xlsx`);
+    } else {
+      const headers = Object.keys(exportRows[0] || {});
+      const lines = [headers.join(',')].concat(
+        exportRows.map((r) => headers.map((h) => `"${r[h]}"`).join(','))
+      );
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `BaoCao_ILove2KEDU_${fileSuffix}.csv`;
+      a.click();
+    }
+  }
+
+  async function pushToGoogleSheets(scriptUrl, action, payload) {
+    if (!scriptUrl || !scriptUrl.startsWith('http')) return null;
+    const res = await fetch(scriptUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action }, payload))
+    });
+    return res.json();
+  }
+
+  return {
+    normalizePhone,
+    formatYMD,
+    formatYM,
+    formatHMS,
+    formatVND,
+    getISOWeekString,
+    getWeekRange,
+    load,
+    save,
+    parseBonusExcelFile,
+    downloadSampleBonusExcel,
+    buildReport,
+    exportReportExcel,
+    pushToGoogleSheets
+  };
+})();
+
+</script>
+  <script>
+/**
+ * Timemark Camera + GPS + Watermark Engine cho ILove2KEDU
+ */
+window.TimemarkEngine = (function () {
+  let mediaStream = null;
+  let facingMode = 'user';
+
+  async function fetchGPS() {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error('Trình duyệt không hỗ trợ GPS.'));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lng = Number(pos.coords.longitude.toFixed(6));
+          const accuracy = Math.round(pos.coords.accuracy || 0);
+          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          let address = '';
+          try {
+            const ctrl = new AbortController();
+            setTimeout(() => ctrl.abort(), 3500);
+            const r = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=vi`,
+              { signal: ctrl.signal }
+            );
+            if (r.ok) {
+              const d = await r.json();
+              if (d && d.display_name) {
+                address = d.display_name.split(',').slice(0, 4).join(', ');
+              }
+            }
+          } catch (_) {}
+
+          resolve({
+            lat,
+            lng,
+            accuracy,
+            mapsUrl,
+            locationText: address || `Tọa độ ${lat}, ${lng}`
+          });
+        },
+        (err) => {
+          let msg = 'Không lấy được vị trí GPS.';
+          if (err.code === 1) msg = 'Vui lòng cấp quyền vị trí (GPS) cho trình duyệt.';
+          else if (err.code === 2) msg = 'Chưa bật định vị GPS trên thiết bị.';
+          else if (err.code === 3) msg = 'Quá thời gian dò GPS, hãy bấm "Định vị lại".';
+          reject(new Error(msg));
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 10000 }
+      );
+    });
+  }
+
+  async function startCamera(videoEl, mode) {
+    stopCamera(videoEl);
+    if (mode) facingMode = mode;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error('Không mở được camera trực tiếp. Hãy bấm biểu tượng 🖼️ để chụp bằng camera điện thoại!');
+    }
+    mediaStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: facingMode }, width: { ideal: 900 }, height: { ideal: 1200 } },
+      audio: false
+    });
+    videoEl.srcObject = mediaStream;
+    videoEl.classList.toggle('mirrored', facingMode === 'user');
+    await videoEl.play();
+    return facingMode;
+  }
+
+  function stopCamera(videoEl) {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach((t) => t.stop());
+      mediaStream = null;
+    }
+    if (videoEl) videoEl.srcObject = null;
+  }
+
+  function isCameraRunning() {
+    return Boolean(mediaStream);
+  }
+
+  async function flipCamera(videoEl) {
+    facingMode = facingMode === 'user' ? 'environment' : 'user';
+    return startCamera(videoEl, facingMode);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /**
+   * Vẽ dấu Timemark sắc nét trực tiếp lên ảnh chấm công
+   */
+  function drawTimemarkStamp(ctx, w, h, info) {
+    const pad = Math.round(w * 0.035);
+    const boxW = w - pad * 2;
+    const boxH = Math.max(138, Math.round(h * 0.23));
+    const boxX = pad;
+    const boxY = h - boxH - pad;
+
+    // Nền thẻ mờ kiểu Timemark
+    ctx.save();
+    roundRect(ctx, boxX, boxY, boxW, boxH, 16);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    ctx.fill();
+
+    // Thanh nhấn màu hồng trái tim ILove2KEDU bên trái
+    roundRect(ctx, boxX, boxY, 7, boxH, 4);
+    ctx.fillStyle = '#f43f5e';
+    ctx.fill();
+
+    const leftX = boxX + 22;
+    const scale = w / 720;
+
+    // Giờ to đậm
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `800 ${Math.round(42 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    ctx.fillText(info.timeText, leftX, boxY + Math.round(46 * scale));
+
+    // Nhãn thương hiệu ♥ ILove2KEDU góc phải thẻ
+    const pillW = Math.round(156 * scale);
+    const pillH = Math.round(30 * scale);
+    const pillX = boxX + boxW - pillW - 14;
+    const pillY = boxY + 14;
+    roundRect(ctx, pillX, pillY, pillW, pillH, 999);
+    ctx.fillStyle = '#f43f5e';
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 ${Math.round(16 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    ctx.fillText('♥ ILove2KEDU', pillX + Math.round(16 * scale), pillY + Math.round(21 * scale));
+
+    // Ngày tháng
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = `600 ${Math.round(19 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    ctx.fillText(info.dateText, leftX, boxY + Math.round(74 * scale));
+
+    // Thông tin nhân sự
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 ${Math.round(18 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    ctx.fillText(info.userLine, leftX, boxY + Math.round(101 * scale));
+
+    // Vị trí GPS
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = `500 ${Math.round(16 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    const maxChars = 62;
+    const locStr = info.gpsLine.length > maxChars ? info.gpsLine.slice(0, maxChars - 1) + '…' : info.gpsLine;
+    ctx.fillText(locStr, leftX, boxY + Math.round(126 * scale));
+
+    ctx.restore();
+  }
+
+  function captureFromVideo(videoEl, canvasEl, info) {
+    const vw = videoEl.videoWidth || 720;
+    const vh = videoEl.videoHeight || 960;
+    const maxW = 720;
+    const ratio = vw > maxW ? maxW / vw : 1;
+    const w = Math.round(vw * ratio);
+    const h = Math.round(vh * ratio);
+
+    canvasEl.width = w;
+    canvasEl.height = h;
+    const ctx = canvasEl.getContext('2d');
+    ctx.save();
+    if (facingMode === 'user') {
+      ctx.translate(w, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(videoEl, 0, 0, w, h);
+    ctx.restore();
+
+    drawTimemarkStamp(ctx, w, h, info);
+    return canvasEl.toDataURL('image/jpeg', 0.8);
+  }
+
+  function captureFromFile(file, canvasEl, info) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 720;
+          const ratio = img.width > maxW ? maxW / img.width : 1;
+          const w = Math.round(img.width * ratio);
+          const h = Math.round(img.height * ratio);
+          canvasEl.width = w;
+          canvasEl.height = h;
+          const ctx = canvasEl.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          drawTimemarkStamp(ctx, w, h, info);
+          resolve(canvasEl.toDataURL('image/jpeg', 0.8));
+        };
+        img.onerror = () => reject(new Error('Không đọc được ảnh.'));
+        img.src = reader.result;
+      };
+      reader.onerror = () => reject(new Error('Lỗi tải ảnh.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  return {
+    fetchGPS,
+    startCamera,
+    stopCamera,
+    isCameraRunning,
+    flipCamera,
+    captureFromVideo,
+    captureFromFile
+  };
+})();
+
+</script>
+  <script>
+/**
+ * ILove2KEDU App Controller - Đơn giản, đẹp, chuẩn phong cách Timemark
+ */
+(function () {
+  const Data = window.ILoveData;
+  const TM = window.TimemarkEngine;
+  const $ = (id) => document.getElementById(id);
+
+  let state = Data.load();
+  let currentGps = null;
+  let capturedPhotoUrl = '';
+  let reportMode = 'week'; // 'week' | 'month'
+  let isAdminUnlocked = false;
+
+  const DAYS_VI = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function toast(msg, type = 'info') {
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    $('toastBox').appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.2s';
+      setTimeout(() => el.remove(), 220);
+    }, 3200);
+  }
+
+  function getCurrentUser() {
+    const p = Data.normalizePhone(state.currentPhone);
+    return state.accounts.find((a) => Data.normalizePhone(a.phone) === p) || null;
+  }
+
+  function getStatusBadge(status) {
+    if (status === 'late') return '<span class="badge badge-late">🔴 Đi muộn</span>';
+    if (status === 'early') return '<span class="badge badge-early">🔵 Đi sớm</span>';
+    return '<span class="badge badge-on_time">✅ Đúng giờ</span>';
+  }
+
+  /* ==========================================================================
+   * 1. TRANG CHỦ: TẠO TÀI KHOẢN & ĐĂNG NHẬP SĐT
+   * ========================================================================== */
+  function renderQuickAccounts() {
+    $('quickAccountChips').innerHTML = state.accounts.slice(0, 6).map((a) => `
+      <button type="button" class="quick-chip" data-quick-phone="${esc(a.phone)}">
+        ${esc(a.name)} • ${esc(a.phone)}
+      </button>
+    `).join('');
+  }
+
+  function showAuthScreen() {
+    TM.stopCamera($('tmVideo'));
+    $('authScreen').style.display = 'flex';
+    $('appShell').classList.remove('active');
+    renderQuickAccounts();
+  }
+
+  function enterApp() {
+    const user = getCurrentUser();
+    if (!user) {
+      showAuthScreen();
+      return;
+    }
+    $('authScreen').style.display = 'none';
+    $('appShell').classList.add('active');
+    $('topUserName').textContent = user.name;
+    renderProfileUI();
+    renderMyRecentFeed();
+    renderReports();
+    renderMembersTable();
+    refreshGPS();
+  }
+
+  /* ==========================================================================
+   * 2. ĐỒNG HỒ LIVE WATERMARK TIMEMARK & GPS
+   * ========================================================================== */
+  function getLiveTimestampInfo() {
+    const now = new Date();
+    const user = getCurrentUser();
+    const timeText = Data.formatHMS(now);
+    const dateText = `${DAYS_VI[now.getDay()]}, ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+    const userLine = user
+      ? `👤 ${user.name} (${user.phone}) • ${user.role} • ${user.subject} • ${user.age} tuổi`
+      : '👤 Thành viên ILove2KEDU';
+    const gpsLine = currentGps
+      ? `📍 ${currentGps.locationText} (${currentGps.lat}, ${currentGps.lng})`
+      : '📍 Chưa lấy được vị trí GPS';
+    return { now, timeText, dateText, userLine, gpsLine };
+  }
+
+  function startTimemarkClock() {
+    function tick() {
+      const info = getLiveTimestampInfo();
+      $('wmLiveTime').textContent = info.timeText;
+      $('wmLiveDate').textContent = info.dateText;
+      $('wmLiveUser').textContent = info.userLine;
+      $('wmLiveGps').textContent = info.gpsLine;
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  async function refreshGPS() {
+    $('camGpsStatusPill').textContent = '📍 Đang dò GPS...';
+    $('gpsDetailCard').classList.remove('ready');
+    $('gpsDetailText').textContent = 'Đang thu thập vị trí hiện tại...';
+
+    try {
+      const gps = await TM.fetchGPS();
+      currentGps = gps;
+      $('camGpsStatusPill').textContent = `📍 GPS sẵn sàng (±${gps.accuracy}m)`;
+      $('gpsDetailCard').classList.add('ready');
+      $('gpsDetailText').innerHTML = `
+        <div><strong>${esc(gps.locationText)}</strong></div>
+        <div>Tọa độ: ${gps.lat}, ${gps.lng} • <a href="${esc(gps.mapsUrl)}" target="_blank" style="color:var(--primary); font-weight:600;">Xem Google Maps</a></div>
+      `;
+    } catch (err) {
+      currentGps = null;
+      $('camGpsStatusPill').textContent = '⚠️ Chưa có GPS';
+      $('gpsDetailText').innerHTML = `<span style="color:var(--red);">${esc(err.message)}</span>`;
+    }
+  }
+
+  /* ==========================================================================
+   * 3. CAMERA TIMEMARK & GỬI ĐIỂM DANH
+   * ========================================================================== */
+  function resetCameraToIdle() {
+    capturedPhotoUrl = '';
+    TM.stopCamera($('tmVideo'));
+    $('tmVideo').style.display = 'none';
+    $('tmPreviewImg').style.display = 'none';
+    $('tmPlaceholder').style.display = 'block';
+    $('tmLiveOverlay').style.display = 'block';
+    $('shutterRow').style.display = 'flex';
+    $('afterCaptureBar').style.display = 'none';
+    $('shutterIcon').textContent = '📷';
+    $('camHintText').textContent = 'Bấm nút tròn ở giữa để mở Camera & chụp ảnh Timemark';
+  }
+
+  function showCapturedPreview(dataUrl) {
+    capturedPhotoUrl = dataUrl;
+    TM.stopCamera($('tmVideo'));
+    $('tmVideo').style.display = 'none';
+    $('tmPlaceholder').style.display = 'none';
+    $('tmLiveOverlay').style.display = 'none'; // Ảnh đã đóng dấu watermark thật rồi
+    $('tmPreviewImg').src = dataUrl;
+    $('tmPreviewImg').style.display = 'block';
+    $('shutterRow').style.display = 'none';
+    $('afterCaptureBar').style.display = 'grid';
+    $('camHintText').textContent = 'Ảnh đã tự động đóng dấu ngày giờ & vị trí ILove2KEDU!';
+  }
+
+  async function handleShutterClick() {
+    if (!TM.isCameraRunning()) {
+      try {
+        await TM.startCamera($('tmVideo'));
+        $('tmPlaceholder').style.display = 'none';
+        $('tmPreviewImg').style.display = 'none';
+        $('tmVideo').style.display = 'block';
+        $('tmLiveOverlay').style.display = 'block';
+        $('shutterIcon').textContent = '📸';
+        $('camHintText').textContent = 'Camera đã sẵn sàng — bấm nút tròn để chụp ảnh!';
+      } catch (err) {
+        toast(err.message, 'warning');
+      }
+      return;
+    }
+
+    const info = getLiveTimestampInfo();
+    const photoUrl = TM.captureFromVideo($('tmVideo'), $('tmCanvas'), info);
+    showCapturedPreview(photoUrl);
+    toast('Đã chụp ảnh Timemark thành công!', 'success');
+  }
+
+  async function handleSubmitCheckin() {
+    const user = getCurrentUser();
+    if (!user) return;
+    if (!capturedPhotoUrl) {
+      toast('Vui lòng chụp ảnh điểm danh trước!', 'error');
+      return;
+    }
+    if (!currentGps) {
+      toast('Đang cần vị trí GPS để chấm công — hãy bật định vị rồi bấm "Định vị lại"!', 'error');
+      refreshGPS();
+      return;
+    }
+
+    const now = new Date();
+    const record = {
+      id: `TM-${Date.now()}`,
+      phone: user.phone,
+      name: user.name,
+      role: user.role,
+      subject: user.subject,
+      age: user.age,
+      date: Data.formatYMD(now),
+      time: Data.formatHMS(now),
+      lat: currentGps.lat,
+      lng: currentGps.lng,
+      locationText: currentGps.locationText,
+      mapsUrl: currentGps.mapsUrl,
+      status: 'on_time', // Mặc định Đúng giờ, Admin có thể đánh dấu Đi muộn / Đi sớm
+      note: $('checkinNote').value.trim(),
+      photoUrl: capturedPhotoUrl
+    };
+
+    const btn = $('btnSubmitPhoto');
+    btn.disabled = true;
+    btn.textContent = '⏳ Đang gửi...';
+
+    try {
+      if (state.sheetsUrl) {
+        await Data.pushToGoogleSheets(state.sheetsUrl, 'checkin', { record });
+      }
+      state.checkins.unshift(record);
+      Data.save(state);
+
+      $('checkinNote').value = '';
+      resetCameraToIdle();
+      renderMyRecentFeed();
+      renderReports();
+      if (isAdminUnlocked) renderAdminFeed();
+      toast(`✅ Đã điểm danh lúc ${record.time}!`, 'success');
+    } catch (err) {
+      toast(`Lưu cục bộ thành công (chưa đồng bộ được Google Sheet: ${err.message})`, 'warning');
+      state.checkins.unshift(record);
+      Data.save(state);
+      resetCameraToIdle();
+      renderMyRecentFeed();
+      renderReports();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✅ Gửi điểm danh';
+    }
+  }
+
+  function renderProfileUI() {
+    const user = getCurrentUser();
+    if (!user) return;
+    $('myProfileStrip').innerHTML = `
+      <span class="profile-tag">📱 <strong>${esc(user.phone)}</strong></span>
+      <span class="profile-tag">💼 <strong>${esc(user.role)}</strong></span>
+      <span class="profile-tag">📚 Môn: <strong>${esc(user.subject)}</strong></span>
+      <span class="profile-tag">🎂 <strong>${esc(user.age)} tuổi</strong></span>
+    `;
+
+    $('profPhone').value = user.phone;
+    $('profName').value = user.name;
+    $('profRole').value = user.role;
+    $('profSubject').value = user.subject;
+    $('profAge').value = user.age;
+  }
+
+  function renderMyRecentFeed() {
+    const user = getCurrentUser();
+    if (!user) return;
+    const today = Data.formatYMD(new Date());
+    const myItems = state.checkins.filter((c) => Data.normalizePhone(c.phone) === Data.normalizePhone(user.phone));
+    const todayCount = myItems.filter((c) => c.date === today).length;
+    $('myTodayBadge').textContent = `${todayCount} lượt hôm nay`;
+
+    if (!myItems.length) {
+      $('myRecentFeed').innerHTML = '<div class="empty">Bạn chưa có lượt chấm công nào. Hãy bấm nút chụp ảnh bên trái!</div>';
+      return;
+    }
+
+    $('myRecentFeed').innerHTML = myItems.slice(0, 6).map((c) => `
+      <div class="checkin-item">
+        <img class="checkin-thumb" src="${esc(c.photoUrl)}" alt="Ảnh chấm công" data-photo-id="${esc(c.id)}" />
+        <div>
+          <div class="item-head">
+            <div>
+              <strong>${esc(c.date)} • ${esc(c.time)}</strong>
+              <div class="muted">📍 ${esc(c.locationText)}</div>
+            </div>
+            ${getStatusBadge(c.status)}
+          </div>
+          ${c.note ? `<div class="muted" style="margin-top:6px;">📝 ${esc(c.note)}</div>` : ''}
+          ${c.mapsUrl ? `<div style="margin-top:6px;"><a href="${esc(c.mapsUrl)}" target="_blank" style="font-size:12px; color:var(--primary); font-weight:600;">🗺️ Mở vị trí trên Google Maps</a></div>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ==========================================================================
+   * 4. BÁO CÁO TUẦN / THÁNG + THƯỞNG PHẠT EXCEL
+   * ========================================================================== */
+  function renderReports() {
+    const weekStr = $('repWeekInput').value;
+    const monthStr = $('repMonthInput').value;
+    const scope = $('repScopeSelect').value;
+
+    const report = Data.buildReport(state, reportMode, weekStr, monthStr, scope);
+
+    $('repTotalSessions').textContent = report.totals.sessions;
+    $('repPeriodLabel').textContent = report.periodLabel;
+    $('repOnTimeLate').textContent = `${report.totals.onTime} / ${report.totals.late}`;
+    $('repLateSub').textContent = `${report.totals.late} lượt đi muộn`;
+    $('repTotalBonus').textContent = `+${Data.formatVND(report.totals.bonus)}`;
+    $('repTotalPenalty').textContent = `-${Data.formatVND(report.totals.penalty)}`;
+    const net = report.totals.bonus - report.totals.penalty;
+    $('repNetBonus').textContent = `Chênh lệch: ${net >= 0 ? '+' : '-'}${Data.formatVND(Math.abs(net))}`;
+    $('excelFileInfo').textContent = `Nguồn file: ${state.excelFileName || 'Dữ liệu mẫu'}`;
+
+    if (!report.rows.length) {
+      $('reportTableBody').innerHTML = '<tr><td colspan="8" class="empty">Chưa có dữ liệu nhân sự.</td></tr>';
+    } else {
+      $('reportTableBody').innerHTML = report.rows.map((r) => {
+        const netColor = r.netAmount >= 0 ? 'var(--green)' : 'var(--red)';
+        const netSign = r.netAmount >= 0 ? '+' : '-';
+        return `
+          <tr>
+            <td>
+              <strong>${esc(r.account.name)}</strong>
+              <div class="muted">${esc(r.account.phone)} • ${esc(r.account.age)}t</div>
+            </td>
+            <td>
+              ${esc(r.account.role)}
+              <div class="muted">Môn: ${esc(r.account.subject)}</div>
+            </td>
+            <td><strong>${r.totalSessions}</strong> buổi</td>
+            <td><span class="badge badge-on_time">${r.onTimeCount}</span></td>
+            <td><span class="badge badge-late">${r.lateCount}</span></td>
+            <td style="color:var(--green); font-weight:700;">+${Data.formatVND(r.bonusTotal)}</td>
+            <td style="color:var(--red); font-weight:700;">-${Data.formatVND(r.penaltyTotal)}</td>
+            <td style="color:${netColor}; font-weight:800;">${netSign}${Data.formatVND(Math.abs(r.netAmount))}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    if (!report.bonuses.length) {
+      $('bonusDetailBody').innerHTML = '<tr><td colspan="6" class="empty">Không có khoản Thưởng / Phạt nào trong khoảng thời gian này.</td></tr>';
+    } else {
+      $('bonusDetailBody').innerHTML = report.bonuses.map((b) => `
+        <tr>
+          <td>${esc(b.date)}</td>
+          <td>${esc(b.phone)}</td>
+          <td><strong>${esc(b.name)}</strong></td>
+          <td>${b.type === 'penalty' ? '<span class="badge badge-penalty">Phạt</span>' : '<span class="badge badge-bonus">Thưởng</span>'}</td>
+          <td style="font-weight:800; color:${b.type === 'penalty' ? 'var(--red)' : 'var(--green)'};">
+            ${b.type === 'penalty' ? '-' : '+'}${Data.formatVND(b.amount)}
+          </td>
+          <td>${esc(b.reason)}</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  /* ==========================================================================
+   * 5. ADMIN: ĐÁNH DẤU ĐI MUỘN & TẢI FILE EXCEL THƯỞNG/PHẠT
+   * ========================================================================== */
+  function renderAdminFeed() {
+    $('sheetsUrlInput').value = state.sheetsUrl || '';
+    const fDate = $('adminFilterDate').value;
+    const fStatus = $('adminFilterStatus').value;
+
+    const list = state.checkins.filter((c) => {
+      if (fDate && c.date !== fDate) return false;
+      if (fStatus && c.status !== fStatus) return false;
+      return true;
+    });
+
+    if (!list.length) {
+      $('adminCheckinFeed').innerHTML = '<div class="empty">Không có lượt chấm công nào phù hợp bộ lọc.</div>';
+      return;
+    }
+
+    $('adminCheckinFeed').innerHTML = list.map((c) => `
+      <div class="checkin-item">
+        <img class="checkin-thumb" src="${esc(c.photoUrl)}" alt="Ảnh" data-photo-id="${esc(c.id)}" />
+        <div>
+          <div class="item-head">
+            <div>
+              <strong>${esc(c.name)}</strong> <span class="muted">(${esc(c.phone)})</span>
+              <div class="muted">${esc(c.role)} • Môn: ${esc(c.subject)} • ${esc(c.age)} tuổi</div>
+              <div style="font-size:13px; font-weight:600; margin-top:3px;">🕒 ${esc(c.date)} lúc ${esc(c.time)}</div>
+              <div class="muted">📍 ${esc(c.locationText)} ${c.mapsUrl ? `• <a href="${esc(c.mapsUrl)}" target="_blank" style="color:var(--primary);">Google Maps</a>` : ''}</div>
+              ${c.note ? `<div class="muted">📝 ${esc(c.note)}</div>` : ''}
+            </div>
+            ${getStatusBadge(c.status)}
+          </div>
+
+          <div class="item-actions">
+            <button type="button" class="mark-btn ${c.status === 'on_time' ? 'active-on_time' : ''}" data-mark-id="${esc(c.id)}" data-mark-status="on_time">✅ Đúng giờ</button>
+            <button type="button" class="mark-btn ${c.status === 'late' ? 'active-late' : ''}" data-mark-id="${esc(c.id)}" data-mark-status="late">🔴 Đi muộn</button>
+            <button type="button" class="mark-btn ${c.status === 'early' ? 'active-early' : ''}" data-mark-id="${esc(c.id)}" data-mark-status="early">🔵 Đi sớm</button>
+            <button type="button" class="mark-btn" data-del-checkin="${esc(c.id)}" title="Xóa lượt này">🗑️</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function markCheckinStatus(id, status) {
+    const target = state.checkins.find((c) => c.id === id);
+    if (!target) return;
+    target.status = status;
+    Data.save(state);
+
+    if (state.sheetsUrl) {
+      try {
+        await Data.pushToGoogleSheets(state.sheetsUrl, 'update_status', { id, status });
+      } catch (_) {}
+    }
+
+    renderAdminFeed();
+    renderMyRecentFeed();
+    renderReports();
+    const label = status === 'late' ? 'Đi muộn' : (status === 'early' ? 'Đi sớm' : 'Đúng giờ');
+    toast(`Đã đánh dấu "${label}" cho ${target.name}`, 'success');
+  }
+
+  async function handleExcelUpload(file) {
+    if (!file) return;
+    try {
+      const items = await Data.parseBonusExcelFile(file, state.accounts);
+      state.bonusPenalties = items;
+      state.excelFileName = `${file.name} (${items.length} dòng)`;
+      Data.save(state);
+
+      const totalB = items.filter((i) => i.type === 'bonus').reduce((s, i) => s + i.amount, 0);
+      const totalP = items.filter((i) => i.type === 'penalty').reduce((s, i) => s + i.amount, 0);
+      $('excelUploadSummary').innerHTML = `✅ Đã nhập <strong>${items.length} dòng</strong> từ <strong>${esc(file.name)}</strong> — Tổng Thưởng: <strong style="color:var(--green);">+${Data.formatVND(totalB)}</strong> | Tổng Phạt: <strong style="color:var(--red);">-${Data.formatVND(totalP)}</strong>`;
+      renderReports();
+      toast(`Đã tải file Excel "${file.name}" (${items.length} dòng Thưởng/Phạt)!`, 'success');
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
+  function renderMembersTable() {
+    $('membersTableBody').innerHTML = state.accounts.map((a) => `
+      <tr>
+        <td><strong>${esc(a.phone)}</strong></td>
+        <td>${esc(a.name)}</td>
+        <td>${esc(a.role)}</td>
+        <td>${esc(a.subject)}</td>
+        <td>${esc(a.age)}</td>
+      </tr>
+    `).join('');
+  }
+
+  /* ==========================================================================
+   * 6. CHUYỂN MÀN HÌNH & GẮN SỰ KIỆN
+   * ========================================================================== */
+  function switchScreen(name) {
+    if (name !== 'camera') TM.stopCamera($('tmVideo'));
+    document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+    document.querySelectorAll('.bnav-btn').forEach((b) => b.classList.remove('active'));
+    $(`screen-${name}`).classList.add('active');
+    const activeBtn = document.querySelector(`.bnav-btn[data-screen="${name}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    const titles = {
+      camera: 'Timemark Điểm Danh',
+      reports: 'Báo cáo Tuần / Tháng & Thưởng Phạt',
+      admin: 'Admin • Đi muộn & File Excel',
+      profile: 'Tài khoản ILove2KEDU'
+    };
+    $('topSubTitle').textContent = titles[name] || 'ILove2KEDU';
+
+    if (name === 'reports') renderReports();
+    if (name === 'admin' && isAdminUnlocked) renderAdminFeed();
+    if (name === 'profile') {
+      renderProfileUI();
+      renderMembersTable();
+    }
+  }
+
+  function bindEvents() {
+    // Auth Tabs
+    $('tabRegisterBtn').addEventListener('click', () => {
+      $('tabRegisterBtn').classList.add('active');
+      $('tabLoginBtn').classList.remove('active');
+      $('registerForm').style.display = 'block';
+      $('loginForm').style.display = 'none';
+    });
+    $('tabLoginBtn').addEventListener('click', () => {
+      $('tabLoginBtn').classList.add('active');
+      $('tabRegisterBtn').classList.remove('active');
+      $('loginForm').style.display = 'block';
+      $('registerForm').style.display = 'none';
+    });
+
+    // Register Account
+    $('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = Data.normalizePhone($('regPhone').value);
+      const name = $('regName').value.trim();
+      const role = $('regRole').value.trim();
+      const subject = $('regSubject').value.trim();
+      const age = parseInt($('regAge').value, 10);
+
+      if (phone.length < 9) {
+        toast('Số điện thoại cần ít nhất 9 chữ số!', 'error');
+        return;
+      }
+
+      const acc = { phone, name, role, subject, age };
+      const idx = state.accounts.findIndex((a) => Data.normalizePhone(a.phone) === phone);
+      if (idx >= 0) state.accounts[idx] = acc;
+      else state.accounts.unshift(acc);
+
+      state.currentPhone = phone;
+      Data.save(state);
+      toast(`Chào mừng ${name} đến với ILove2KEDU!`, 'success');
+      enterApp();
+    });
+
+    // Login by Phone
+    $('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = Data.normalizePhone($('loginPhone').value);
+      const found = state.accounts.find((a) => Data.normalizePhone(a.phone) === phone);
+      if (!found) {
+        toast('Số điện thoại chưa đăng ký! Hãy chọn tab "Tạo tài khoản mới".', 'error');
+        return;
+      }
+      state.currentPhone = found.phone;
+      Data.save(state);
+      toast(`Xin chào ${found.name}!`, 'success');
+      enterApp();
+    });
+
+    // Quick sample account login
+    $('quickAccountChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-quick-phone]');
+      if (!btn) return;
+      state.currentPhone = btn.dataset.quickPhone;
+      Data.save(state);
+      enterApp();
+    });
+
+    // Switch account / Logout
+    $('btnSwitchAccount').addEventListener('click', showAuthScreen);
+    $('btnLogout').addEventListener('click', () => {
+      state.currentPhone = '';
+      Data.save(state);
+      showAuthScreen();
+    });
+    $('btnEditMyProfile').addEventListener('click', () => switchScreen('profile'));
+
+    // Bottom navigation
+    document.querySelectorAll('.bnav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchScreen(btn.dataset.screen));
+    });
+
+    // Timemark Camera & GPS
+    $('btnRefreshGps').addEventListener('click', refreshGPS);
+    $('btnRefreshGpsTop').addEventListener('click', refreshGPS);
+    $('btnShutter').addEventListener('click', handleShutterClick);
+    $('btnFlipCam').addEventListener('click', async () => {
+      try {
+        await TM.flipCamera($('tmVideo'));
+      } catch (err) {
+        toast(err.message, 'warning');
+      }
+    });
+    $('btnFileCam').addEventListener('click', () => $('tmFileInput').click());
+    $('tmFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const photoUrl = await TM.captureFromFile(file, $('tmCanvas'), getLiveTimestampInfo());
+        showCapturedPreview(photoUrl);
+        toast('Đã đóng dấu Timemark lên ảnh!', 'success');
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+    $('btnRetake').addEventListener('click', () => {
+      resetCameraToIdle();
+      handleShutterClick();
+    });
+    $('btnSubmitPhoto').addEventListener('click', handleSubmitCheckin);
+
+    // Reports controls
+    $('repModeWeek').addEventListener('click', () => {
+      reportMode = 'week';
+      $('repModeWeek').classList.add('active');
+      $('repModeMonth').classList.remove('active');
+      $('repWeekInput').style.display = 'inline-block';
+      $('repMonthInput').style.display = 'none';
+      renderReports();
+    });
+    $('repModeMonth').addEventListener('click', () => {
+      reportMode = 'month';
+      $('repModeMonth').classList.add('active');
+      $('repModeWeek').classList.remove('active');
+      $('repMonthInput').style.display = 'inline-block';
+      $('repWeekInput').style.display = 'none';
+      renderReports();
+    });
+    $('repWeekInput').addEventListener('change', renderReports);
+    $('repMonthInput').addEventListener('change', renderReports);
+    $('repScopeSelect').addEventListener('change', renderReports);
+    $('btnExportReportExcel').addEventListener('click', () => {
+      const w = $('repWeekInput').value;
+      const m = $('repMonthInput').value;
+      const report = Data.buildReport(state, reportMode, w, m, $('repScopeSelect').value);
+      Data.exportReportExcel(report, reportMode === 'week' ? w : m);
+      toast('Đã xuất báo cáo Excel!', 'success');
+    });
+
+    // Admin unlock / lock
+    const unlockAdmin = () => {
+      if ($('adminPinField').value.trim() === (state.adminPin || '2kedu')) {
+        isAdminUnlocked = true;
+        $('adminLockBox').style.display = 'none';
+        $('adminContent').style.display = 'block';
+        renderAdminFeed();
+        toast('Đã mở khóa Admin ILove2KEDU!', 'success');
+      } else {
+        toast('Sai mã PIN Admin!', 'error');
+      }
+    };
+    $('btnUnlockAdmin').addEventListener('click', unlockAdmin);
+    $('adminPinField').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlockAdmin();
+    });
+    $('btnLockAdmin').addEventListener('click', () => {
+      isAdminUnlocked = false;
+      $('adminContent').style.display = 'none';
+      $('adminLockBox').style.display = 'block';
+    });
+
+    // Excel Upload Zone
+    $('excelUploadZone').addEventListener('click', () => $('excelFileInput').click());
+    $('excelUploadZone').addEventListener('dragover', (e) => {
+      e.preventDefault();
+      $('excelUploadZone').style.borderColor = '#2563eb';
+    });
+    $('excelUploadZone').addEventListener('drop', (e) => {
+      e.preventDefault();
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleExcelUpload(file);
+    });
+    $('excelFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleExcelUpload(file);
+      e.target.value = '';
+    });
+    $('btnDownloadSampleExcel').addEventListener('click', () => {
+      Data.downloadSampleBonusExcel(state.accounts);
+      toast('Đã tải file Excel mẫu Thưởng/Phạt!', 'success');
+    });
+
+    // Admin filters & Sheets URL
+    $('adminFilterDate').addEventListener('change', renderAdminFeed);
+    $('adminFilterStatus').addEventListener('change', renderAdminFeed);
+    $('btnAdminClearFilter').addEventListener('click', () => {
+      $('adminFilterDate').value = '';
+      $('adminFilterStatus').value = '';
+      renderAdminFeed();
+    });
+    $('btnSaveSheetsUrl').addEventListener('click', () => {
+      state.sheetsUrl = $('sheetsUrlInput').value.trim();
+      Data.save(state);
+      toast(state.sheetsUrl ? 'Đã lưu liên kết Google Sheets!' : 'Đã tắt liên kết Google Sheets.', 'success');
+    });
+
+    // Profile edit
+    $('editProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      user.name = $('profName').value.trim();
+      user.role = $('profRole').value.trim();
+      user.subject = $('profSubject').value.trim();
+      user.age = parseInt($('profAge').value, 10) || user.age;
+      Data.save(state);
+      $('topUserName').textContent = user.name;
+      renderProfileUI();
+      renderMembersTable();
+      renderReports();
+      toast('Đã cập nhật thông tin tài khoản!', 'success');
+    });
+
+    // Delegated clicks (Admin mark late / delete / photo lightbox)
+    document.body.addEventListener('click', (e) => {
+      const markBtn = e.target.closest('[data-mark-id]');
+      if (markBtn) {
+        markCheckinStatus(markBtn.dataset.markId, markBtn.dataset.markStatus);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-checkin]');
+      if (delBtn) {
+        if (!window.confirm('Xóa lượt chấm công này?')) return;
+        state.checkins = state.checkins.filter((c) => c.id !== delBtn.dataset.delCheckin);
+        Data.save(state);
+        renderAdminFeed();
+        renderMyRecentFeed();
+        renderReports();
+        toast('Đã xóa lượt chấm công.', 'info');
+        return;
+      }
+
+      const photoEl = e.target.closest('[data-photo-id]');
+      if (photoEl) {
+        const rec = state.checkins.find((c) => c.id === photoEl.dataset.photoId);
+        if (!rec) return;
+        $('photoModalTitle').textContent = `${rec.name} • ${rec.date} ${rec.time}`;
+        $('photoModalImg').src = rec.photoUrl;
+        $('photoModalInfo').innerHTML = `
+          ${getStatusBadge(rec.status)} • ${esc(rec.role)} • Môn: ${esc(rec.subject)} •
+          📍 ${esc(rec.locationText)}
+          ${rec.mapsUrl ? ` • <a href="${esc(rec.mapsUrl)}" target="_blank" style="color:var(--primary); font-weight:600;">Mở Google Maps</a>` : ''}
+        `;
+        $('photoModal').classList.add('open');
+      }
+    });
+
+    $('btnClosePhotoModal').addEventListener('click', () => $('photoModal').classList.remove('open'));
+    $('photoModal').addEventListener('click', (e) => {
+      if (e.target === $('photoModal')) $('photoModal').classList.remove('open');
+    });
+  }
+
+  function init() {
+    const now = new Date();
+    $('repWeekInput').value = Data.getISOWeekString(now);
+    $('repMonthInput').value = Data.formatYM(now);
+
+    startTimemarkClock();
+    bindEvents();
+
+    if (getCurrentUser()) {
+      enterApp();
+    } else {
+      showAuthScreen();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+</script>
+</body>
+</html>
