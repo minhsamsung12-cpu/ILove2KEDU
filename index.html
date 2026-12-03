@@ -1204,6 +1204,7 @@ tbody tr:last-child td {
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <input id="repWeekInput" type="week" class="form-control" style="width:auto;" />
             <input id="repMonthInput" type="month" class="form-control" style="width:auto; display:none;" />
+            <button id="btnSyncReports" type="button" class="btn btn-soft btn-sm">🔄 Tải dữ liệu mới</button>
             <button id="btnExportReportExcel" type="button" class="btn btn-outline btn-sm">⬇️ Xuất Excel</button>
           </div>
         </div>
@@ -1281,7 +1282,26 @@ tbody tr:last-child td {
 
         <!-- GIAO DIỆN ADMIN ĐÃ MỞ KHÓA -->
         <div id="adminContent" style="display:none;">
-          <!-- KHỐI 1: ADMIN ĐÁNH DẤU ĐI MUỘN / ĐÚNG GIỜ / ĐI SỚM -->
+          <!-- KHỐI 1: TRẠNG THÁI ĐỒNG BỘ DỮ LIỆU CHUNG (GOOGLE SHEETS) -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">☁️ Kết nối Google Sheets chung (Đồng bộ nhiều điện thoại)</h2>
+                <p id="sheetsSyncStatusText" class="muted">Chưa kết nối — dữ liệu hiện chỉ lưu trên máy này, nhân viên chấm ở máy khác sẽ chưa hiện ở đây.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="btnAdminSyncNow" type="button" class="btn btn-soft btn-sm">🔄 Tải dữ liệu mới</button>
+                <button id="btnCopyShareLink" type="button" class="btn btn-outline btn-sm" style="display:none;">📋 Copy link cho nhân viên</button>
+                <button id="btnLockAdmin" type="button" class="btn btn-outline btn-sm">🔒 Đăng xuất Admin</button>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="sheetsUrlInput" type="url" class="form-control" style="flex:1; min-width:220px;" placeholder="Dán URL Google Apps Script (https://script.google.com/macros/s/.../exec)" />
+              <button id="btnSaveSheetsUrl" type="button" class="btn btn-primary">🔌 Lưu & Đồng bộ</button>
+            </div>
+          </div>
+
+          <!-- KHỐI 2: ADMIN ĐÁNH DẤU ĐI MUỘN / ĐÚNG GIỜ / ĐI SỚM -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -1297,25 +1317,10 @@ tbody tr:last-child td {
                   <option value="early">🔵 Đi sớm</option>
                 </select>
                 <button id="btnAdminClearFilter" type="button" class="btn btn-outline btn-sm">Xem tất cả</button>
-                <button id="btnLockAdmin" type="button" class="btn btn-outline btn-sm">🔒 Đăng xuất Admin</button>
               </div>
             </div>
 
             <div id="adminCheckinFeed" class="feed-list"></div>
-          </div>
-
-          <!-- KHỐI 2: TÙY CHỌN LIÊN KẾT GOOGLE SHEETS -->
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">🔗 Liên kết Google Sheets (tuỳ chọn)</h2>
-                <p class="muted">Dán URL Google Apps Script (từ <code>Code.gs</code>) để tự động lưu dữ liệu & ảnh về Google Sheet</p>
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input id="sheetsUrlInput" type="url" class="form-control" style="flex:1; min-width:220px;" placeholder="https://script.google.com/macros/s/.../exec" />
-              <button id="btnSaveSheetsUrl" type="button" class="btn btn-primary">💾 Lưu kết nối</button>
-            </div>
           </div>
         </div>
       </section>
@@ -1422,6 +1427,8 @@ tbody tr:last-child td {
  */
 window.ILoveData = (function () {
   const STORAGE_KEY = 'ilove2kedu_app_state_v2';
+  // URL Google Apps Script chung của trung tâm 2KEDU (nếu gắn ở đây thì mọi điện thoại tự đồng bộ luôn)
+  const DEFAULT_SHEETS_URL = '';
   // SHA-256 của mật khẩu Admin (không lưu dạng chữ thường trong giao diện hay localStorage)
   const ADMIN_PASS_HASH = '96f20fad11777c31d779560d87118ce504c0ddb914b9f421ba17ece4cc446953';
 
@@ -1593,26 +1600,55 @@ window.ILoveData = (function () {
   }
 
   function load() {
+    let stateObj = null;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         const base = buildInitialState();
-        return Object.assign(base, parsed);
+        stateObj = Object.assign(base, parsed);
       }
     } catch (e) {
       console.warn('LocalStorage error:', e);
     }
-    const init = buildInitialState();
-    save(init);
-    return init;
+    if (!stateObj) {
+      stateObj = buildInitialState();
+    }
+
+    // Hỗ trợ tự nhận URL Google Sheets từ tham số ?api=... trên đường link chia sẻ
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const apiParam = params.get('api');
+      if (apiParam && apiParam.startsWith('https://script.google.com/')) {
+        stateObj.sheetsUrl = apiParam.trim();
+      }
+    } catch (_) {}
+
+    if (!stateObj.sheetsUrl && DEFAULT_SHEETS_URL) {
+      stateObj.sheetsUrl = DEFAULT_SHEETS_URL;
+    }
+
+    save(stateObj);
+    return stateObj;
   }
 
   function save(state) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      console.warn('Không lưu được LocalStorage:', e);
+      // Nếu ảnh base64 làm đầy localStorage, rút gọn bớt ảnh cũ ở bản lưu tạm để không mất dữ liệu
+      try {
+        const slim = Object.assign({}, state, {
+          checkins: (state.checkins || []).map((c, idx) =>
+            idx > 8 && c.photoUrl && c.photoUrl.startsWith('data:image/jpeg')
+              ? Object.assign({}, c, { photoUrl: '' })
+              : c
+          )
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+      } catch (_) {
+        console.warn('Không lưu được LocalStorage:', e);
+      }
     }
   }
 
@@ -1637,9 +1673,29 @@ window.ILoveData = (function () {
   function buildReport(state, mode, weekStr, monthStr, scope) {
     const periodCheckins = state.checkins.filter((c) => isDateInPeriod(c.date, mode, weekStr, monthStr));
 
+    // Gộp danh sách từ accounts + bất kỳ SĐT nào có trong checkins để không bao giờ bị sót nhân viên
+    const mergedMap = new Map();
+    (state.accounts || []).forEach((a) => {
+      const p = normalizePhone(a.phone);
+      if (p) mergedMap.set(p, a);
+    });
+    (state.checkins || []).forEach((c) => {
+      const p = normalizePhone(c.phone);
+      if (p && !mergedMap.has(p)) {
+        mergedMap.set(p, {
+          phone: p,
+          name: c.name || p,
+          role: c.role || '',
+          subject: c.subject || '',
+          age: c.age || ''
+        });
+      }
+    });
+    const allAccounts = Array.from(mergedMap.values());
+
     const targetAccounts = scope === 'me'
-      ? state.accounts.filter((a) => normalizePhone(a.phone) === normalizePhone(state.currentPhone))
-      : state.accounts;
+      ? allAccounts.filter((a) => normalizePhone(a.phone) === normalizePhone(state.currentPhone))
+      : allAccounts;
 
     const rows = targetAccounts.map((acc) => {
       const p = normalizePhone(acc.phone);
@@ -1703,6 +1759,18 @@ window.ILoveData = (function () {
     }
   }
 
+  async function fetchFromGoogleSheets(scriptUrl) {
+    if (!scriptUrl || !scriptUrl.startsWith('http')) return null;
+    const url = new URL(scriptUrl);
+    url.searchParams.set('action', 'sync');
+    url.searchParams.set('_t', String(Date.now()));
+    const res = await fetch(url.toString(), { method: 'GET', redirect: 'follow' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data && data.ok === false) throw new Error(data.error || 'Lỗi đọc Google Sheets');
+    return data;
+  }
+
   async function pushToGoogleSheets(scriptUrl, action, payload) {
     if (!scriptUrl || !scriptUrl.startsWith('http')) return null;
     const res = await fetch(scriptUrl, {
@@ -1711,7 +1779,10 @@ window.ILoveData = (function () {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(Object.assign({ action }, payload))
     });
-    return res.json();
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data && data.ok === false) throw new Error(data.error || 'Lỗi ghi Google Sheets');
+    return data;
   }
 
   return {
@@ -1726,6 +1797,7 @@ window.ILoveData = (function () {
     save,
     buildReport,
     exportReportExcel,
+    fetchFromGoogleSheets,
     pushToGoogleSheets
   };
 })();
@@ -1739,52 +1811,69 @@ window.TimemarkEngine = (function () {
   let mediaStream = null;
   let facingMode = 'user';
 
-  async function fetchGPS() {
+  function getPositionWithFallback() {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) {
         reject(new Error('Trình duyệt không hỗ trợ GPS.'));
         return;
       }
       navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const lat = Number(pos.coords.latitude.toFixed(6));
-          const lng = Number(pos.coords.longitude.toFixed(6));
-          const accuracy = Math.round(pos.coords.accuracy || 0);
-          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-          let address = '';
-          try {
-            const ctrl = new AbortController();
-            setTimeout(() => ctrl.abort(), 3500);
-            const r = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=vi`,
-              { signal: ctrl.signal }
-            );
-            if (r.ok) {
-              const d = await r.json();
-              if (d && d.display_name) {
-                address = d.display_name.split(',').slice(0, 4).join(', ');
-              }
-            }
-          } catch (_) {}
-
-          resolve({
-            lat,
-            lng,
-            accuracy,
-            mapsUrl,
-            locationText: address || `Tọa độ ${lat}, ${lng}`
-          });
-        },
+        resolve,
         (err) => {
-          let msg = 'Không lấy được vị trí GPS.';
-          if (err.code === 1) msg = 'Vui lòng cấp quyền vị trí (GPS) cho trình duyệt.';
-          else if (err.code === 2) msg = 'Chưa bật định vị GPS trên thiết bị.';
-          else if (err.code === 3) msg = 'Quá thời gian dò GPS, hãy bấm "Định vị lại".';
-          reject(new Error(msg));
+          if (err.code === 1) {
+            reject(err);
+            return;
+          }
+          // Fallback tự động sang định vị Wi-Fi/mạng khi trong nhà không bắt được vệ tinh GPS
+          navigator.geolocation.getCurrentPosition(
+            resolve,
+            reject,
+            { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 }
+          );
         },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 10000 }
+        { enableHighAccuracy: true, timeout: 7000, maximumAge: 15000 }
       );
     });
+  }
+
+  async function fetchGPS() {
+    try {
+      const pos = await getPositionWithFallback();
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const accuracy = Math.round(pos.coords.accuracy || 0);
+      const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+      let address = '';
+      try {
+        const ctrl = new AbortController();
+        setTimeout(() => ctrl.abort(), 3500);
+        const r = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=vi`,
+          { signal: ctrl.signal }
+        );
+        if (r.ok) {
+          const d = await r.json();
+          if (d && d.display_name) {
+            address = d.display_name.split(',').slice(0, 4).join(', ');
+          }
+        }
+      } catch (_) {}
+
+      return {
+        lat,
+        lng,
+        accuracy,
+        mapsUrl,
+        locationText: address || `Tọa độ ${lat}, ${lng}`
+      };
+    } catch (err) {
+      let msg = 'Không lấy được vị trí GPS.';
+      if (err && err.code === 1) msg = 'Vui lòng cấp quyền vị trí (GPS) cho trình duyệt.';
+      else if (err && err.code === 2) msg = 'Chưa bật định vị GPS trên thiết bị.';
+      else if (err && err.code === 3) msg = 'Quá thời gian dò GPS, hãy bấm "Định vị lại".';
+      else if (err && err.message) msg = err.message;
+      throw new Error(msg);
+    }
   }
 
   async function startCamera(videoEl, mode) {
@@ -2012,6 +2101,62 @@ window.TimemarkEngine = (function () {
     renderQuickAccounts();
   }
 
+  function updateSyncStatusUI() {
+    const connected = Boolean(state.sheetsUrl && state.sheetsUrl.startsWith('http'));
+    const statusEl = $('sheetsSyncStatusText');
+    const copyBtn = $('btnCopyShareLink');
+    if (statusEl) {
+      statusEl.innerHTML = connected
+        ? '<strong style="color:var(--green);">🟢 Đã kết nối Google Sheets chung!</strong> Mọi nhân viên chấm công từ điện thoại sẽ tự đồng bộ về đây.'
+        : '<strong style="color:var(--amber);">🟡 Chưa kết nối Google Sheets!</strong> Hiện web chỉ lưu cục bộ trên máy này — để thấy tất cả nhân viên từ điện thoại khác, hãy dán URL Google Apps Script bên dưới.';
+    }
+    if (copyBtn) {
+      copyBtn.style.display = connected ? 'inline-flex' : 'none';
+    }
+  }
+
+  async function syncFromCloud(showNotification = false) {
+    if (!state.sheetsUrl || !state.sheetsUrl.startsWith('http')) {
+      if (showNotification) {
+        toast('Chưa kết nối Google Sheets chung nên chỉ hiển thị dữ liệu trên máy này.', 'warning');
+      }
+      return false;
+    }
+    try {
+      const remote = await Data.fetchFromGoogleSheets(state.sheetsUrl);
+      if (remote && remote.ok) {
+        if (Array.isArray(remote.accounts)) {
+          // Giữ lại tài khoản hiện tại nếu vừa đăng ký chưa kịp đẩy xong
+          const map = new Map();
+          remote.accounts.forEach((a) => map.set(Data.normalizePhone(a.phone), a));
+          const cur = getCurrentUser();
+          if (cur && !map.has(Data.normalizePhone(cur.phone))) {
+            map.set(Data.normalizePhone(cur.phone), cur);
+          }
+          state.accounts = Array.from(map.values());
+        }
+        if (Array.isArray(remote.checkins)) {
+          state.checkins = remote.checkins;
+        }
+        Data.save(state);
+        renderQuickAccounts();
+        renderMyRecentFeed();
+        renderReports();
+        renderMembersTable();
+        if (isAdminUnlocked) renderAdminFeed();
+        if (showNotification) {
+          toast(`Đã đồng bộ ${state.accounts.length} nhân viên & ${state.checkins.length} lượt chấm công từ Google Sheets!`, 'success');
+        }
+        return true;
+      }
+    } catch (err) {
+      if (showNotification) {
+        toast(`Không tải được từ Google Sheets: ${err.message}`, 'error');
+      }
+    }
+    return false;
+  }
+
   function enterApp() {
     const user = getCurrentUser();
     if (!user) {
@@ -2021,11 +2166,13 @@ window.TimemarkEngine = (function () {
     $('authScreen').style.display = 'none';
     $('appShell').classList.add('active');
     $('topUserName').textContent = user.name;
+    updateSyncStatusUI();
     renderProfileUI();
     renderMyRecentFeed();
     renderReports();
     renderMembersTable();
     refreshGPS();
+    syncFromCloud(false);
   }
 
   /* ==========================================================================
@@ -2137,6 +2284,7 @@ window.TimemarkEngine = (function () {
       return;
     }
     if (!currentGps) {
+      $('camHintText').innerHTML = '<strong style="color:var(--red);">⚠️ Chưa lấy được vị trí GPS! Hãy cho phép quyền vị trí rồi bấm "Định vị lại" ở góc trên ảnh.</strong>';
       toast('Đang cần vị trí GPS để chấm công — hãy bật định vị rồi bấm "Định vị lại"!', 'error');
       refreshGPS();
       return;
@@ -2167,9 +2315,17 @@ window.TimemarkEngine = (function () {
 
     try {
       if (state.sheetsUrl) {
-        await Data.pushToGoogleSheets(state.sheetsUrl, 'checkin', { record });
+        const res = await Data.pushToGoogleSheets(state.sheetsUrl, 'checkin', { record });
+        if (res && res.photoUrl) record.photoUrl = res.photoUrl;
+        if (res && Array.isArray(res.accounts)) state.accounts = res.accounts;
+        if (res && Array.isArray(res.checkins)) {
+          state.checkins = res.checkins;
+        } else {
+          state.checkins.unshift(record);
+        }
+      } else {
+        state.checkins.unshift(record);
       }
-      state.checkins.unshift(record);
       Data.save(state);
 
       $('checkinNote').value = '';
@@ -2379,12 +2535,17 @@ window.TimemarkEngine = (function () {
     };
     $('topSubTitle').textContent = titles[name] || 'ILove2KEDU';
 
-    if (name === 'reports') renderReports();
+    if (name === 'reports') {
+      renderReports();
+      syncFromCloud(false);
+    }
     if (name === 'admin') {
+      updateSyncStatusUI();
       if (isAdminUnlocked) {
         $('adminLockBox').style.display = 'none';
         $('adminContent').style.display = 'block';
         renderAdminFeed();
+        syncFromCloud(false);
       } else {
         $('adminLockBox').style.display = 'block';
         $('adminContent').style.display = 'none';
@@ -2412,8 +2573,8 @@ window.TimemarkEngine = (function () {
       $('registerForm').style.display = 'none';
     });
 
-    // Register Account
-    $('registerForm').addEventListener('submit', (e) => {
+    // Register Account (lưu cục bộ + đẩy ngay lên Google Sheets chung)
+    $('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const phone = Data.normalizePhone($('regPhone').value);
       const name = $('regName').value.trim();
@@ -2433,6 +2594,11 @@ window.TimemarkEngine = (function () {
 
       state.currentPhone = phone;
       Data.save(state);
+      if (state.sheetsUrl) {
+        try {
+          await Data.pushToGoogleSheets(state.sheetsUrl, 'register_account', { account: acc });
+        } catch (_) {}
+      }
       toast(`Chào mừng ${name} đến với ILove2KEDU!`, 'success');
       enterApp();
     });
@@ -2544,6 +2710,20 @@ window.TimemarkEngine = (function () {
       toast('Đã xuất báo cáo Excel!', 'success');
     });
 
+    $('btnSyncReports').addEventListener('click', () => syncFromCloud(true));
+    $('btnAdminSyncNow').addEventListener('click', () => syncFromCloud(true));
+    $('btnCopyShareLink').addEventListener('click', async () => {
+      if (!state.sheetsUrl) return;
+      const base = window.location.origin + window.location.pathname;
+      const shareUrl = `${base}?api=${encodeURIComponent(state.sheetsUrl)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        toast('Đã copy link kèm Google Sheet — gửi link này cho nhân viên 2KEDU!', 'success');
+      } catch (_) {
+        window.prompt('Copy link gửi nhân viên:', shareUrl);
+      }
+    });
+
     // Admin login form (bảo mật, không tự điền)
     $('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2554,7 +2734,9 @@ window.TimemarkEngine = (function () {
         isAdminUnlocked = true;
         $('adminLockBox').style.display = 'none';
         $('adminContent').style.display = 'block';
+        updateSyncStatusUI();
         renderAdminFeed();
+        syncFromCloud(false);
         toast('Đăng nhập Quản trị viên thành công!', 'success');
       } else {
         toast('Mật khẩu Admin không đúng!', 'error');
@@ -2573,15 +2755,21 @@ window.TimemarkEngine = (function () {
       $('adminFilterStatus').value = '';
       renderAdminFeed();
     });
-    $('btnSaveSheetsUrl').addEventListener('click', () => {
+    $('btnSaveSheetsUrl').addEventListener('click', async () => {
       if (!isAdminUnlocked) return;
       state.sheetsUrl = $('sheetsUrlInput').value.trim();
       Data.save(state);
-      toast(state.sheetsUrl ? 'Đã lưu liên kết Google Sheets!' : 'Đã tắt liên kết Google Sheets.', 'success');
+      updateSyncStatusUI();
+      if (state.sheetsUrl) {
+        toast('Đang kết nối & tải dữ liệu từ Google Sheets...', 'info');
+        await syncFromCloud(true);
+      } else {
+        toast('Đã tắt liên kết Google Sheets.', 'info');
+      }
     });
 
     // Profile edit
-    $('editProfileForm').addEventListener('submit', (e) => {
+    $('editProfileForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const user = getCurrentUser();
       if (!user) return;
@@ -2590,6 +2778,11 @@ window.TimemarkEngine = (function () {
       user.subject = $('profSubject').value.trim();
       user.age = parseInt($('profAge').value, 10) || user.age;
       Data.save(state);
+      if (state.sheetsUrl) {
+        try {
+          await Data.pushToGoogleSheets(state.sheetsUrl, 'register_account', { account: user });
+        } catch (_) {}
+      }
       $('topUserName').textContent = user.name;
       renderProfileUI();
       renderMembersTable();
@@ -2598,7 +2791,7 @@ window.TimemarkEngine = (function () {
     });
 
     // Delegated clicks (Admin mark late / delete / photo lightbox)
-    document.body.addEventListener('click', (e) => {
+    document.body.addEventListener('click', async (e) => {
       const markBtn = e.target.closest('[data-mark-id]');
       if (markBtn) {
         markCheckinStatus(markBtn.dataset.markId, markBtn.dataset.markStatus);
@@ -2609,8 +2802,14 @@ window.TimemarkEngine = (function () {
       if (delBtn) {
         if (!isAdminUnlocked) return;
         if (!window.confirm('Xóa lượt chấm công này?')) return;
-        state.checkins = state.checkins.filter((c) => c.id !== delBtn.dataset.delCheckin);
+        const delId = delBtn.dataset.delCheckin;
+        state.checkins = state.checkins.filter((c) => c.id !== delId);
         Data.save(state);
+        if (state.sheetsUrl) {
+          try {
+            await Data.pushToGoogleSheets(state.sheetsUrl, 'delete_checkin', { id: delId });
+          } catch (_) {}
+        }
         renderAdminFeed();
         renderMyRecentFeed();
         renderReports();
@@ -2652,6 +2851,7 @@ window.TimemarkEngine = (function () {
       enterApp();
     } else {
       showAuthScreen();
+      syncFromCloud(false);
     }
   }
 
