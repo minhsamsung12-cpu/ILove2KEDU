@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ILove2KEDU • Điểm danh Timemark & Báo cáo Thưởng Phạt</title>
+  <title>ILove2KEDU • Điểm danh Timemark & Báo cáo Chuyên cần</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -334,60 +334,60 @@ body {
   margin-bottom: 8px;
 }
 
-/* Live Timemark Watermark Overlay (giống app Timemark) */
+/* Live Timemark Watermark Overlay (gọn nhẹ, trong suốt, không che ảnh) */
 .tm-watermark-overlay {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.56));
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-left: 4px solid var(--heart);
-  border-radius: 14px;
-  padding: 12px 14px;
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(3px);
+  border-left: 3px solid rgba(244, 63, 94, 0.85);
+  border-radius: 10px;
+  padding: 6px 10px;
   color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
 .tm-wm-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 
 .tm-wm-time {
-  font-size: 28px;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  line-height: 1;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
 .tm-wm-brand {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(244, 63, 94, 0.9);
+  background: rgba(244, 63, 94, 0.75);
   color: #fff;
 }
 
 .tm-wm-date {
-  font-size: 12.5px;
+  font-size: 10.5px;
   font-weight: 600;
-  color: #e2e8f0;
-  margin-bottom: 6px;
+  color: #f1f5f9;
+  margin-bottom: 2px;
 }
 
 .tm-wm-meta {
-  font-size: 11.5px;
-  color: #f1f5f9;
+  font-size: 10px;
+  color: #e2e8f0;
   display: grid;
-  gap: 2px;
+  gap: 1px;
+  line-height: 1.3;
 }
 
 .tm-top-bar {
@@ -644,8 +644,10 @@ body {
 .badge-on_time { background: var(--green-soft); color: #166534; }
 .badge-late { background: var(--red-soft); color: #991b1b; }
 .badge-early { background: #e0f2fe; color: #075985; }
-.badge-bonus { background: var(--green-soft); color: #166534; }
-.badge-penalty { background: var(--red-soft); color: #991b1b; }
+.badge-bee-good { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+.badge-bee-lazy { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.badge-bee-warn { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+.badge-neutral { background: #f1f5f9; color: #475569; }
 
 /* Profile Summary Strip */
 .profile-strip {
@@ -1191,7 +1193,7 @@ tbody tr:last-child td {
         </div>
       </section>
 
-      <!-- ==================== SCREEN 2: BÁO CÁO TUẦN / THÁNG & THƯỞNG PHẠT ==================== -->
+      <!-- ==================== SCREEN 2: BÁO CÁO TUẦN / THÁNG ==================== -->
       <section id="screen-reports" class="screen">
         <div class="period-bar">
           <div class="seg-switch">
@@ -1206,36 +1208,36 @@ tbody tr:last-child td {
           </div>
         </div>
 
-        <!-- THẺ TỔNG KẾT NHANH CỦA CÁ NHÂN HOẶC TOÀN TRUNG TÂM -->
+        <!-- THẺ TỔNG KẾT CHUYÊN CẦN -->
         <div class="stat-grid">
           <div class="stat-card">
-            <div class="stat-label">Tổng buổi chấm công</div>
+            <div class="stat-label">Tổng buổi đi làm</div>
             <div id="repTotalSessions" class="stat-val val-blue">0</div>
             <div id="repPeriodLabel" class="stat-sub">Tuần này</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Đúng giờ / Đi muộn</div>
-            <div id="repOnTimeLate" class="stat-val val-amber">0 / 0</div>
-            <div id="repLateSub" class="stat-sub">0 lần đi muộn</div>
+            <div class="stat-label">Số buổi đi muộn</div>
+            <div id="repTotalLate" class="stat-val val-red">0</div>
+            <div id="repOnTimeSub" class="stat-sub">0 buổi đúng giờ / đi sớm</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Tổng Thưởng (Excel)</div>
-            <div id="repTotalBonus" class="stat-val val-green">+0đ</div>
-            <div class="stat-sub">Theo file Admin tải lên</div>
+            <div class="stat-label">🐝 Ong chăm chỉ</div>
+            <div id="repBusyBees" class="stat-val val-green">0</div>
+            <div class="stat-sub">Không có buổi nào đi muộn</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Tổng Phạt (Excel)</div>
-            <div id="repTotalPenalty" class="stat-val val-red">-0đ</div>
-            <div id="repNetBonus" class="stat-sub">Thực nhận: 0đ</div>
+            <div class="stat-label">😴 Ong lazy</div>
+            <div id="repLazyBees" class="stat-val val-amber">0</div>
+            <div class="stat-sub">Đi muộn quá 3 buổi</div>
           </div>
         </div>
 
-        <!-- BẢNG TỔNG HỢP NHÂN SỰ THEO TUẦN / THÁNG -->
+        <!-- BẢNG TỔNG HỢP CHUYÊN CẦN THEO TUẦN / THÁNG -->
         <div class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">📊 Bảng tổng hợp Chấm công & Thưởng/Phạt</h2>
-              <p class="muted">Hiển thị số buổi, đi muộn, tiền thưởng & tiền phạt khớp theo Số điện thoại</p>
+              <h2 class="card-title">📊 Báo cáo số buổi đi làm & đi muộn</h2>
+              <p class="muted">Không muộn buổi nào: <strong>🐝 Ong chăm chỉ</strong> • Muộn quá 3 buổi: <strong>😴 Ong lazy</strong></p>
             </div>
             <select id="repScopeSelect" class="form-control" style="width:auto;">
               <option value="all">Tất cả nhân sự 2KEDU</option>
@@ -1249,86 +1251,37 @@ tbody tr:last-child td {
                 <tr>
                   <th>Nhân sự</th>
                   <th>Chức vụ • Môn</th>
-                  <th>Số buổi</th>
-                  <th>Đúng giờ</th>
-                  <th>Đi muộn</th>
-                  <th>Thưởng</th>
-                  <th>Phạt</th>
-                  <th>Chênh lệch</th>
+                  <th>Số buổi đi làm</th>
+                  <th>Đúng giờ / Sớm</th>
+                  <th>Số buổi muộn</th>
+                  <th>Xếp loại</th>
                 </tr>
               </thead>
               <tbody id="reportTableBody"></tbody>
             </table>
           </div>
         </div>
-
-        <!-- CHI TIẾT THƯỞNG PHẠT TỪ FILE EXCEL -->
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🎁 Chi tiết Thưởng / Phạt trong kỳ (từ file Excel)</h2>
-              <p class="muted" id="excelFileInfo">Đang hiển thị dữ liệu mẫu thưởng/phạt</p>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Ngày</th>
-                  <th>SĐT</th>
-                  <th>Nhân sự</th>
-                  <th>Loại</th>
-                  <th>Số tiền</th>
-                  <th>Lý do</th>
-                </tr>
-              </thead>
-              <tbody id="bonusDetailBody"></tbody>
-            </table>
-          </div>
-        </div>
       </section>
 
-      <!-- ==================== SCREEN 3: ADMIN QUẢN LÝ ĐI MUỘN & EXCEL ==================== -->
+      <!-- ==================== SCREEN 3: ADMIN QUẢN LÝ ĐI MUỘN ==================== -->
       <section id="screen-admin" class="screen">
-        <!-- CỔNG PIN ADMIN NHANH -->
+        <!-- CỔNG MẬT KHẨU ADMIN BẢO MẬT (KHÔNG TỰ ĐIỀN, KHÔNG HIỆN GỢI Ý) -->
         <div id="adminLockBox" class="card" style="max-width:420px; margin:24px auto; text-align:center; padding:26px 20px;">
-          <div style="font-size:38px; margin-bottom:8px;">🛡️</div>
-          <h2 style="font-size:19px; margin-bottom:6px;">Khu vực Admin ILove2KEDU</h2>
-          <p class="muted" style="margin-bottom:14px;">Đánh dấu đi muộn / đúng giờ & tải file Excel Thưởng/Phạt</p>
-          <div class="form-group" style="text-align:left;">
-            <label class="form-label" for="adminPinField">Mã PIN Admin</label>
-            <input id="adminPinField" type="password" class="form-control" value="2kedu" placeholder="Nhập PIN..." />
-          </div>
-          <button id="btnUnlockAdmin" type="button" class="btn btn-primary btn-block">🔓 Mở khóa Admin</button>
-          <p class="muted" style="margin-top:10px;">PIN mặc định: <code>2kedu</code></p>
+          <div style="font-size:38px; margin-bottom:8px;">🔒</div>
+          <h2 style="font-size:19px; margin-bottom:6px;">Đăng nhập Quản trị viên</h2>
+          <p class="muted" style="margin-bottom:14px;">Chỉ Admin ILove2KEDU mới có quyền đánh dấu đi muộn và quản lý hệ thống.</p>
+          <form id="adminLoginForm" autocomplete="off">
+            <div class="form-group" style="text-align:left;">
+              <label class="form-label" for="adminPinField">Mật khẩu Admin</label>
+              <input id="adminPinField" type="password" class="form-control" value="" autocomplete="new-password" placeholder="Nhập mật khẩu Admin..." required />
+            </div>
+            <button id="btnUnlockAdmin" type="submit" class="btn btn-primary btn-block">🔓 Xác nhận đăng nhập</button>
+          </form>
         </div>
 
         <!-- GIAO DIỆN ADMIN ĐÃ MỞ KHÓA -->
         <div id="adminContent" style="display:none;">
-          <!-- KHỐI 1: TẢI FILE EXCEL THƯỞNG / PHẠT -->
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">📤 Tải lên File Excel Thưởng / Phạt</h2>
-                <p class="muted">Hỗ trợ <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code> — cột: <code>SĐT</code>, <code>Họ tên</code>, <code>Loại</code> (Thưởng/Phạt), <code>Số tiền</code>, <code>Lý do</code>, <code>Ngày</code></p>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="btnDownloadSampleExcel" type="button" class="btn btn-soft btn-sm">⬇️ Tải file Excel mẫu</button>
-                <button id="btnLockAdmin" type="button" class="btn btn-outline btn-sm">🔒 Khóa Admin</button>
-              </div>
-            </div>
-
-            <div id="excelUploadZone" class="upload-zone">
-              <div style="font-size:30px; margin-bottom:6px;">📊</div>
-              <div><strong>Bấm chọn hoặc kéo thả file Excel Thưởng/Phạt vào đây</strong></div>
-              <div class="muted" style="margin-top:4px;">Tự động khớp nhân viên theo Số điện thoại và cập nhật ngay lên Báo cáo Tuần & Tháng</div>
-              <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" style="display:none;" />
-            </div>
-
-            <div id="excelUploadSummary" class="muted" style="margin-top:10px;"></div>
-          </div>
-
-          <!-- KHỐI 2: ADMIN ĐÁNH DẤU ĐI MUỘN / ĐÚNG GIỜ / ĐI SỚM -->
+          <!-- KHỐI 1: ADMIN ĐÁNH DẤU ĐI MUỘN / ĐÚNG GIỜ / ĐI SỚM -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -1344,18 +1297,19 @@ tbody tr:last-child td {
                   <option value="early">🔵 Đi sớm</option>
                 </select>
                 <button id="btnAdminClearFilter" type="button" class="btn btn-outline btn-sm">Xem tất cả</button>
+                <button id="btnLockAdmin" type="button" class="btn btn-outline btn-sm">🔒 Đăng xuất Admin</button>
               </div>
             </div>
 
             <div id="adminCheckinFeed" class="feed-list"></div>
           </div>
 
-          <!-- KHỐI 3: TÙY CHỌN LIÊN KẾT GOOGLE SHEETS -->
+          <!-- KHỐI 2: TÙY CHỌN LIÊN KẾT GOOGLE SHEETS -->
           <div class="card">
             <div class="card-head">
               <div>
                 <h2 class="card-title">🔗 Liên kết Google Sheets (tuỳ chọn)</h2>
-                <p class="muted">Dán URL Google Apps Script (từ <code>google-apps-script/Code.gs</code>) nếu muốn tự lưu về Google Sheet</p>
+                <p class="muted">Dán URL Google Apps Script (từ <code>Code.gs</code>) để tự động lưu dữ liệu & ảnh về Google Sheet</p>
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1464,10 +1418,12 @@ tbody tr:last-child td {
 
   <script>
 /**
- * Data Store, Báo cáo Tuần/Tháng & Trình đọc/xuất Excel Thưởng/Phạt cho ILove2KEDU
+ * Data Store & Báo cáo Chuyên cần Tuần/Tháng cho ILove2KEDU
  */
 window.ILoveData = (function () {
-  const STORAGE_KEY = 'ilove2kedu_app_state_v1';
+  const STORAGE_KEY = 'ilove2kedu_app_state_v2';
+  // SHA-256 của mật khẩu Admin (không lưu dạng chữ thường trong giao diện hay localStorage)
+  const ADMIN_PASS_HASH = '96f20fad11777c31d779560d87118ce504c0ddb914b9f421ba17ece4cc446953';
 
   function pad(n) {
     return String(n).padStart(2, '0');
@@ -1495,14 +1451,17 @@ window.ILoveData = (function () {
     return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
   }
 
-  function formatVND(amount) {
-    const n = Math.round(Number(amount) || 0);
-    return n.toLocaleString('vi-VN') + 'đ';
+  async function verifyAdminPassword(input) {
+    const clean = String(input || '').trim();
+    if (!clean) return false;
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(clean));
+      const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      return hex === ADMIN_PASS_HASH;
+    }
+    return btoa(clean) === 'MmtrZWR1MQ==';
   }
 
-  /**
-   * Trả về chuỗi tuần chuẩn HTML input[type="week"], VD: "2026-W49"
-   */
   function getISOWeekString(date) {
     const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
     const dayNum = d.getUTCDay() || 7;
@@ -1512,14 +1471,10 @@ window.ILoveData = (function () {
     return `${d.getUTCFullYear()}-W${pad(weekNo)}`;
   }
 
-  /**
-   * Từ chuỗi "YYYY-Www" -> trả về { startYMD, endYMD, label }
-   */
   function getWeekRange(weekStr) {
     const match = String(weekStr || '').match(/^(\d{4})-W(\d{2})$/);
     if (!match) {
-      const today = new Date();
-      return getWeekRange(getISOWeekString(today));
+      return getWeekRange(getISOWeekString(new Date()));
     }
     const year = parseInt(match[1], 10);
     const week = parseInt(match[2], 10);
@@ -1556,30 +1511,32 @@ window.ILoveData = (function () {
         <defs>
           <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#1e3a8a"/>
-            <stop offset="60%" stop-color="#2563eb"/>
-            <stop offset="100%" stop-color="#e11d48"/>
+            <stop offset="65%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
           </linearGradient>
         </defs>
         <rect width="420" height="560" fill="url(#bg)"/>
-        <circle cx="210" cy="185" r="56" fill="rgba(255,255,255,0.22)"/>
-        <path d="M115 330 C115 262 305 262 305 330" fill="rgba(255,255,255,0.22)"/>
-        <rect x="16" y="400" width="388" height="142" rx="16" fill="rgba(15,23,42,0.82)"/>
-        <rect x="16" y="400" width="6" height="142" rx="3" fill="#f43f5e"/>
-        <text x="34" y="438" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="bold">${timeStr}</text>
-        <rect x="280" y="414" width="110" height="24" rx="12" fill="#f43f5e"/>
-        <text x="292" y="431" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">♥ ILove2KEDU</text>
-        <text x="34" y="465" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="14">${dateStr}</text>
-        <text x="34" y="492" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">${user.name} • ${user.role} • ${user.subject} (${user.age}t)</text>
-        <text x="34" y="516" fill="#93c5fd" font-family="Arial, sans-serif" font-size="12">📍 ${locText}</text>
+        <circle cx="210" cy="200" r="58" fill="rgba(255,255,255,0.24)"/>
+        <path d="M115 350 C115 280 305 280 305 350" fill="rgba(255,255,255,0.24)"/>
+        <rect x="12" y="486" width="396" height="62" rx="10" fill="rgba(15,23,42,0.46)"/>
+        <rect x="12" y="492" width="4" height="50" fill="#f43f5e"/>
+        <text x="24" y="506" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">${timeStr} • ${dateStr}</text>
+        <text x="312" y="505" fill="#fda4af" font-family="Arial, sans-serif" font-size="11" font-weight="bold">♥ ILove2KEDU</text>
+        <text x="24" y="524" fill="#f8fafc" font-family="Arial, sans-serif" font-size="11">${user.name} • ${user.role} • ${user.subject} (${user.age}t)</text>
+        <text x="24" y="540" fill="#bae6fd" font-family="Arial, sans-serif" font-size="10.5">📍 ${locText}</text>
       </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
   function buildInitialState() {
     const now = new Date();
-    const today = formatYMD(now);
-    const yesterdayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-    const yesterday = formatYMD(yesterdayDate);
+    const weekRange = getWeekRange(getISOWeekString(now));
+    // Tạo các ngày nằm trong tuần hiện tại để báo cáo tuần & tháng đều hiển thị đẹp ngay
+    const startParts = weekRange.startYMD.split('-').map(Number);
+    const dayOfWeek = (offset) => {
+      const d = new Date(startParts[0], startParts[1] - 1, startParts[2] + offset);
+      return formatYMD(d);
+    };
 
     const accounts = [
       { phone: '0901234501', name: 'Nguyễn Minh Anh', role: 'Giáo viên', subject: 'IELTS', age: 26 },
@@ -1588,74 +1545,50 @@ window.ILoveData = (function () {
       { phone: '0901234504', name: 'Phạm Đức Huy', role: 'Tư vấn tuyển sinh', subject: 'Tuyển sinh', age: 25 }
     ];
 
-    const checkins = [
-      {
-        id: 'TM-DEMO-1',
-        phone: accounts[0].phone,
-        name: accounts[0].name,
-        role: accounts[0].role,
-        subject: accounts[0].subject,
-        age: accounts[0].age,
-        date: today,
-        time: '07:52:14',
-        lat: 21.028511,
-        lng: 105.804817,
-        locationText: 'Trung tâm 2KEDU, Hà Nội',
-        mapsUrl: 'https://www.google.com/maps?q=21.028511,105.804817',
-        status: 'on_time',
-        note: 'Dạy lớp IELTS K15',
-        photoUrl: createDemoSvg(accounts[0], today, '07:52:14', 'Trung tâm 2KEDU, Hà Nội')
-      },
-      {
-        id: 'TM-DEMO-2',
-        phone: accounts[1].phone,
-        name: accounts[1].name,
-        role: accounts[1].role,
-        subject: accounts[1].subject,
-        age: accounts[1].age,
-        date: today,
-        time: '08:19:40',
-        lat: 21.028612,
-        lng: 105.804922,
-        locationText: 'Trung tâm 2KEDU, Hà Nội',
-        mapsUrl: 'https://www.google.com/maps?q=21.028612,105.804922',
-        status: 'late',
-        note: 'Kẹt xe giờ cao điểm',
-        photoUrl: createDemoSvg(accounts[1], today, '08:19:40', 'Trung tâm 2KEDU, Hà Nội')
-      },
-      {
-        id: 'TM-DEMO-3',
-        phone: accounts[2].phone,
-        name: accounts[2].name,
-        role: accounts[2].role,
-        subject: accounts[2].subject,
-        age: accounts[2].age,
-        date: yesterday,
-        time: '07:45:05',
-        lat: 21.02849,
-        lng: 105.80479,
-        locationText: 'Trung tâm 2KEDU, Hà Nội',
-        mapsUrl: 'https://www.google.com/maps?q=21.02849,105.80479',
-        status: 'early',
-        note: 'Chuẩn bị bài giảng',
-        photoUrl: createDemoSvg(accounts[2], yesterday, '07:45:05', 'Trung tâm 2KEDU, Hà Nội')
-      }
-    ];
+    const mkCheck = (id, acc, date, time, status, note) => ({
+      id,
+      phone: acc.phone,
+      name: acc.name,
+      role: acc.role,
+      subject: acc.subject,
+      age: acc.age,
+      date,
+      time,
+      lat: 21.028511,
+      lng: 105.804817,
+      locationText: 'Trung tâm 2KEDU, Hà Nội',
+      mapsUrl: 'https://www.google.com/maps?q=21.028511,105.804817',
+      status,
+      note,
+      photoUrl: createDemoSvg(acc, date, time, 'Trung tâm 2KEDU, Hà Nội')
+    });
 
-    const bonusPenalties = [
-      { id: 'BP-1', date: today, phone: '0901234501', name: 'Nguyễn Minh Anh', type: 'bonus', amount: 300000, reason: 'Học viên đạt 7.5 IELTS' },
-      { id: 'BP-2', date: today, phone: '0901234502', name: 'Trần Quốc Bảo', type: 'penalty', amount: 50000, reason: 'Đi muộn buổi sáng' },
-      { id: 'BP-3', date: yesterday, phone: '0901234503', name: 'Lê Thảo Vy', type: 'bonus', amount: 150000, reason: 'Hỗ trợ lớp xuất sắc' }
+    const checkins = [
+      // Minh Anh: 3 buổi đều đúng giờ -> Ong chăm chỉ
+      mkCheck('TM-D1', accounts[0], dayOfWeek(0), '07:50:12', 'on_time', 'Dạy lớp IELTS K15'),
+      mkCheck('TM-D2', accounts[0], dayOfWeek(1), '07:48:05', 'early', 'Đến sớm chuẩn bị đề'),
+      mkCheck('TM-D3', accounts[0], dayOfWeek(2), '07:55:20', 'on_time', 'Lớp sáng'),
+
+      // Quốc Bảo: 4 buổi đi muộn (> 3 buổi) -> Ong lazy
+      mkCheck('TM-D4', accounts[1], dayOfWeek(0), '08:16:10', 'late', 'Kẹt xe'),
+      mkCheck('TM-D5', accounts[1], dayOfWeek(1), '08:22:45', 'late', 'Ngủ quên'),
+      mkCheck('TM-D6', accounts[1], dayOfWeek(2), '08:14:30', 'late', 'Tắc đường'),
+      mkCheck('TM-D7', accounts[1], dayOfWeek(3), '08:19:00', 'late', 'Đến muộn'),
+
+      // Thảo Vy: 2 buổi đúng giờ -> Ong chăm chỉ
+      mkCheck('TM-D8', accounts[2], dayOfWeek(1), '07:45:00', 'early', 'Chuẩn bị bài giảng'),
+      mkCheck('TM-D9', accounts[2], dayOfWeek(2), '07:57:10', 'on_time', 'Trợ giảng ca sáng'),
+
+      // Đức Huy: 2 buổi, 1 buổi muộn -> Nhắc nhở
+      mkCheck('TM-D10', accounts[3], dayOfWeek(1), '07:59:00', 'on_time', 'Trực tư vấn'),
+      mkCheck('TM-D11', accounts[3], dayOfWeek(2), '08:12:00', 'late', 'Gặp khách ngoài')
     ];
 
     return {
       currentPhone: '',
-      adminPin: '2kedu',
       sheetsUrl: '',
-      excelFileName: 'Dữ liệu mẫu Thưởng/Phạt 2KEDU',
       accounts,
-      checkins,
-      bonusPenalties
+      checkins
     };
   }
 
@@ -1684,191 +1617,25 @@ window.ILoveData = (function () {
   }
 
   /**
-   * Chuẩn hóa ngày từ Excel (Date object, serial number hoặc string dd/mm/yyyy, yyyy-mm-dd)
+   * Xếp loại Ong chăm chỉ / Ong lazy
+   * - Muộn quá 3 buổi (> 3): Ong lazy
+   * - Không có buổi nào muộn (=== 0) & có đi làm: Ong chăm chỉ
    */
-  function parseExcelDate(rawVal) {
-    if (!rawVal) return formatYMD(new Date());
-    if (rawVal instanceof Date && !isNaN(rawVal)) return formatYMD(rawVal);
-
-    if (typeof rawVal === 'number' && rawVal > 20000 && rawVal < 90000) {
-      // Excel serial date
-      const utcDays = Math.floor(rawVal - 25569);
-      const d = new Date(utcDays * 86400 * 1000);
-      return formatYMD(d);
+  function getBeeRating(totalSessions, lateCount) {
+    if (lateCount > 3) {
+      return { type: 'lazy', label: '😴 Ong lazy', cls: 'badge-bee-lazy' };
     }
-
-    const s = String(rawVal).trim();
-    const ymd = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-    if (ymd) return `${ymd[1]}-${pad(ymd[2])}-${pad(ymd[3])}`;
-
-    const dmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-    if (dmy) return `${dmy[3]}-${pad(dmy[2])}-${pad(dmy[1])}`;
-
-    return formatYMD(new Date());
-  }
-
-  function parseMoney(val) {
-    if (typeof val === 'number') return Math.abs(Math.round(val));
-    const digits = String(val || '').replace(/[^\d-]/g, '');
-    return Math.abs(parseInt(digits, 10) || 0);
-  }
-
-  function normalizeKey(k) {
-    return String(k || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/đ/g, 'd')
-      .replace(/[^a-z0-9]/g, '');
-  }
-
-  function findCol(rowObj, candidates) {
-    const keys = Object.keys(rowObj);
-    for (const k of keys) {
-      const nk = normalizeKey(k);
-      if (candidates.some((c) => nk === c || nk.includes(c))) {
-        return rowObj[k];
-      }
+    if (totalSessions === 0) {
+      return { type: 'none', label: '— Chưa đi làm', cls: 'badge-neutral' };
     }
-    return undefined;
-  }
-
-  /**
-   * Đọc file Excel (.xlsx, .xls, .csv) Thưởng / Phạt do Admin tải lên
-   */
-  function parseBonusExcelFile(file, accounts) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          let rows = [];
-          if (window.XLSX) {
-            const data = new Uint8Array(e.target.result);
-            const workbook = window.XLSX.read(data, { type: 'array', cellDates: true });
-            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-            rows = window.XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
-          } else {
-            // Fallback CSV nếu offline không tải được SheetJS CDN
-            const text = new TextDecoder('utf-8').decode(e.target.result);
-            const lines = text.split(/\r?\n/).filter((l) => l.trim());
-            if (lines.length < 2) throw new Error('File trống hoặc không hợp lệ.');
-            const headers = lines[0].split(',').map((h) => h.replace(/^"|"$/g, '').trim());
-            rows = lines.slice(1).map((line) => {
-              const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim());
-              const obj = {};
-              headers.forEach((h, i) => { obj[h] = cols[i] || ''; });
-              return obj;
-            });
-          }
-
-          const parsedItems = [];
-          rows.forEach((row, idx) => {
-            const rawPhone = findCol(row, ['sdt', 'sodienthoai', 'phone', 'dienthoai']);
-            const rawName = findCol(row, ['hoten', 'ten', 'nhanvien', 'name']);
-            const rawDate = findCol(row, ['ngay', 'date', 'thoigian']);
-            const rawReason = findCol(row, ['lydo', 'ghichu', 'noidung', 'reason', 'note']);
-            const rawType = findCol(row, ['loai', 'type', 'hinhthuc']);
-            const rawAmount = findCol(row, ['sotien', 'tien', 'amount', 'muc']);
-            const rawBonusCol = findCol(row, ['thuong', 'tienthuong', 'bonus']);
-            const rawPenaltyCol = findCol(row, ['phat', 'tienphat', 'penalty']);
-
-            let phone = normalizePhone(rawPhone);
-            let name = String(rawName || '').trim();
-
-            // Tự động bổ sung số điện thoại / tên nếu khớp trong danh sách accounts
-            if (!phone && name) {
-              const matched = accounts.find((a) => normalizeKey(a.name) === normalizeKey(name));
-              if (matched) phone = matched.phone;
-            }
-            if (phone && !name) {
-              const matched = accounts.find((a) => normalizePhone(a.phone) === phone);
-              if (matched) name = matched.name;
-            }
-            if (!phone && !name) return;
-
-            const date = parseExcelDate(rawDate);
-            const reason = String(rawReason || '').trim() || 'Theo bảng Excel Admin';
-
-            // Kiểu 1: File có 2 cột riêng "Thưởng" và "Phạt"
-            if (rawType === undefined && (rawBonusCol !== undefined || rawPenaltyCol !== undefined)) {
-              const bAmt = parseMoney(rawBonusCol);
-              const pAmt = parseMoney(rawPenaltyCol);
-              if (bAmt > 0) {
-                parsedItems.push({ id: `EX-${Date.now()}-${idx}-B`, date, phone, name: name || phone, type: 'bonus', amount: bAmt, reason });
-              }
-              if (pAmt > 0) {
-                parsedItems.push({ id: `EX-${Date.now()}-${idx}-P`, date, phone, name: name || phone, type: 'penalty', amount: pAmt, reason });
-              }
-              return;
-            }
-
-            // Kiểu 2: File có cột "Loại" (Thưởng / Phạt) + "Số tiền"
-            const amount = parseMoney(rawAmount);
-            if (amount <= 0) return;
-            const normType = normalizeKey(rawType);
-            const isPenalty = normType.includes('phat') || normType.includes('tru') || normType.includes('penalty') || String(rawAmount).trim().startsWith('-');
-            parsedItems.push({
-              id: `EX-${Date.now()}-${idx}`,
-              date,
-              phone,
-              name: name || phone,
-              type: isPenalty ? 'penalty' : 'bonus',
-              amount,
-              reason
-            });
-          });
-
-          if (!parsedItems.length) {
-            reject(new Error('Không tìm thấy dòng Thưởng/Phạt hợp lệ trong file. Hãy thử tải "File Excel mẫu" để xem định dạng chuẩn!'));
-            return;
-          }
-
-          resolve(parsedItems);
-        } catch (err) {
-          reject(err);
-        }
-      };
-      reader.onerror = () => reject(new Error('Không đọc được file Excel.'));
-      reader.readAsArrayBuffer(file);
-    });
-  }
-
-  /**
-   * Tải xuống file Excel mẫu Thưởng/Phạt cho Admin
-   */
-  function downloadSampleBonusExcel(accounts) {
-    const today = formatYMD(new Date());
-    const sampleData = [
-      { 'Ngày': today, 'SĐT': accounts[0]?.phone || '0901234501', 'Họ tên': accounts[0]?.name || 'Nguyễn Minh Anh', 'Loại': 'Thưởng', 'Số tiền': 300000, 'Lý do': 'Hoàn thành xuất sắc tuần' },
-      { 'Ngày': today, 'SĐT': accounts[1]?.phone || '0901234502', 'Họ tên': accounts[1]?.name || 'Trần Quốc Bảo', 'Loại': 'Phạt', 'Số tiền': 50000, 'Lý do': 'Đi muộn 15 phút' },
-      { 'Ngày': today, 'SĐT': accounts[2]?.phone || '0901234503', 'Họ tên': accounts[2]?.name || 'Lê Thảo Vy', 'Loại': 'Thưởng', 'Số tiền': 200000, 'Lý do': 'Đi sớm & hỗ trợ học viên' }
-    ];
-
-    if (window.XLSX) {
-      const ws = window.XLSX.utils.json_to_sheet(sampleData);
-      ws['!cols'] = [{ wch: 13 }, { wch: 14 }, { wch: 22 }, { wch: 10 }, { wch: 14 }, { wch: 30 }];
-      const wb = window.XLSX.utils.book_new();
-      window.XLSX.utils.book_append_sheet(wb, ws, 'ThuongPhat');
-      window.XLSX.writeFile(wb, 'Mau_Thuong_Phat_ILove2KEDU.xlsx');
-    } else {
-      const headers = ['Ngày', 'SĐT', 'Họ tên', 'Loại', 'Số tiền', 'Lý do'];
-      const lines = [headers.join(',')].concat(
-        sampleData.map((r) => headers.map((h) => `"${r[h]}"`).join(','))
-      );
-      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Mau_Thuong_Phat_ILove2KEDU.csv';
-      a.click();
+    if (lateCount === 0) {
+      return { type: 'busy', label: '🐝 Ong chăm chỉ', cls: 'badge-bee-good' };
     }
+    return { type: 'warn', label: `⚠️ Muộn ${lateCount} buổi`, cls: 'badge-bee-warn' };
   }
 
-  /**
-   * Tổng hợp báo cáo theo Tuần hoặc theo Tháng
-   */
   function buildReport(state, mode, weekStr, monthStr, scope) {
     const periodCheckins = state.checkins.filter((c) => isDateInPeriod(c.date, mode, weekStr, monthStr));
-    const periodBonuses = state.bonusPenalties.filter((b) => isDateInPeriod(b.date, mode, weekStr, monthStr));
 
     const targetAccounts = scope === 'me'
       ? state.accounts.filter((a) => normalizePhone(a.phone) === normalizePhone(state.currentPhone))
@@ -1877,39 +1644,30 @@ window.ILoveData = (function () {
     const rows = targetAccounts.map((acc) => {
       const p = normalizePhone(acc.phone);
       const myChecks = periodCheckins.filter((c) => normalizePhone(c.phone) === p);
-      const myBPs = periodBonuses.filter((b) => normalizePhone(b.phone) === p || normalizeKey(b.name) === normalizeKey(acc.name));
 
       const totalSessions = myChecks.length;
       const onTimeCount = myChecks.filter((c) => c.status === 'on_time' || c.status === 'early').length;
       const lateCount = myChecks.filter((c) => c.status === 'late').length;
-      const bonusTotal = myBPs.filter((b) => b.type === 'bonus').reduce((s, b) => s + b.amount, 0);
-      const penaltyTotal = myBPs.filter((b) => b.type === 'penalty').reduce((s, b) => s + b.amount, 0);
+      const rating = getBeeRating(totalSessions, lateCount);
 
       return {
         account: acc,
         totalSessions,
         onTimeCount,
         lateCount,
-        bonusTotal,
-        penaltyTotal,
-        netAmount: bonusTotal - penaltyTotal
+        rating
       };
     });
-
-    const filteredBonuses = scope === 'me'
-      ? periodBonuses.filter((b) => normalizePhone(b.phone) === normalizePhone(state.currentPhone))
-      : periodBonuses;
 
     return {
       periodLabel: mode === 'week' ? getWeekRange(weekStr).label : `Tháng ${monthStr}`,
       rows,
-      bonuses: filteredBonuses,
       totals: {
         sessions: rows.reduce((s, r) => s + r.totalSessions, 0),
         onTime: rows.reduce((s, r) => s + r.onTimeCount, 0),
         late: rows.reduce((s, r) => s + r.lateCount, 0),
-        bonus: rows.reduce((s, r) => s + r.bonusTotal, 0),
-        penalty: rows.reduce((s, r) => s + r.penaltyTotal, 0)
+        busyBees: rows.filter((r) => r.rating.type === 'busy').length,
+        lazyBees: rows.filter((r) => r.rating.type === 'lazy').length
       }
     };
   }
@@ -1921,12 +1679,10 @@ window.ILoveData = (function () {
       'Chức vụ': r.account.role,
       'Môn': r.account.subject,
       'Tuổi': r.account.age,
-      'Số buổi chấm công': r.totalSessions,
+      'Số buổi đi làm': r.totalSessions,
       'Đúng giờ / Sớm': r.onTimeCount,
-      'Đi muộn': r.lateCount,
-      'Thưởng (VNĐ)': r.bonusTotal,
-      'Phạt (VNĐ)': r.penaltyTotal,
-      'Chênh lệch (VNĐ)': r.netAmount
+      'Số buổi đi muộn': r.lateCount,
+      'Xếp loại': r.rating.label.replace(/^[^\s]+\s/, '')
     }));
 
     if (window.XLSX) {
@@ -1963,13 +1719,11 @@ window.ILoveData = (function () {
     formatYMD,
     formatYM,
     formatHMS,
-    formatVND,
+    verifyAdminPassword,
     getISOWeekString,
     getWeekRange,
     load,
     save,
-    parseBonusExcelFile,
-    downloadSampleBonusExcel,
     buildReport,
     exportReportExcel,
     pushToGoogleSheets
@@ -2067,72 +1821,66 @@ window.TimemarkEngine = (function () {
   }
 
   function roundRect(ctx, x, y, w, h, r) {
+    const rad = Math.max(0, Math.min(r, w / 2, h / 2));
     ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
     ctx.closePath();
   }
 
   /**
-   * Vẽ dấu Timemark sắc nét trực tiếp lên ảnh chấm công
+   * Vẽ dấu Timemark nhỏ gọn, mờ nhẹ ở mép dưới ảnh để không che khuôn mặt/nội dung ảnh
    */
   function drawTimemarkStamp(ctx, w, h, info) {
-    const pad = Math.round(w * 0.035);
+    const pad = Math.round(w * 0.025);
+    const scale = w / 720;
     const boxW = w - pad * 2;
-    const boxH = Math.max(138, Math.round(h * 0.23));
+    const boxH = Math.round(86 * scale);
     const boxX = pad;
     const boxY = h - boxH - pad;
 
-    // Nền thẻ mờ kiểu Timemark
     ctx.save();
-    roundRect(ctx, boxX, boxY, boxW, boxH, 16);
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    // Nền trong suốt nhẹ để vẫn nhìn rõ ảnh phía sau
+    roundRect(ctx, boxX, boxY, boxW, boxH, Math.round(10 * scale));
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.42)';
     ctx.fill();
 
-    // Thanh nhấn màu hồng trái tim ILove2KEDU bên trái
-    roundRect(ctx, boxX, boxY, 7, boxH, 4);
-    ctx.fillStyle = '#f43f5e';
-    ctx.fill();
+    // Đường kẻ nhấn mảnh bên trái (dùng fillRect để không bao giờ bị lỗi bán kính)
+    ctx.fillStyle = 'rgba(244, 63, 94, 0.9)';
+    ctx.fillRect(boxX, boxY + Math.round(8 * scale), Math.max(3, Math.round(4 * scale)), boxH - Math.round(16 * scale));
 
-    const leftX = boxX + 22;
-    const scale = w / 720;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+    ctx.shadowBlur = 3;
 
-    // Giờ to đậm
+    const leftX = boxX + Math.round(14 * scale);
+
+    // Dòng 1: Giờ + Ngày + chữ ILove2KEDU nhỏ gọn góc phải
     ctx.fillStyle = '#ffffff';
-    ctx.font = `800 ${Math.round(42 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    ctx.fillText(info.timeText, leftX, boxY + Math.round(46 * scale));
+    ctx.font = `800 ${Math.round(22 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    ctx.fillText(`${info.timeText}  •  ${info.dateText}`, leftX, boxY + Math.round(27 * scale));
 
-    // Nhãn thương hiệu ♥ ILove2KEDU góc phải thẻ
-    const pillW = Math.round(156 * scale);
-    const pillH = Math.round(30 * scale);
-    const pillX = boxX + boxW - pillW - 14;
-    const pillY = boxY + 14;
-    roundRect(ctx, pillX, pillY, pillW, pillH, 999);
-    ctx.fillStyle = '#f43f5e';
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `700 ${Math.round(16 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    ctx.fillText('♥ ILove2KEDU', pillX + Math.round(16 * scale), pillY + Math.round(21 * scale));
+    ctx.fillStyle = '#fda4af';
+    ctx.font = `700 ${Math.round(13 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    const brandText = '♥ ILove2KEDU';
+    const bw = ctx.measureText(brandText).width;
+    ctx.fillText(brandText, boxX + boxW - bw - Math.round(12 * scale), boxY + Math.round(25 * scale));
 
-    // Ngày tháng
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = `600 ${Math.round(19 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    ctx.fillText(info.dateText, leftX, boxY + Math.round(74 * scale));
+    // Dòng 2: Thông tin nhân sự
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `600 ${Math.round(14 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    const maxUser = 66;
+    const uStr = info.userLine.length > maxUser ? info.userLine.slice(0, maxUser - 1) + '…' : info.userLine;
+    ctx.fillText(uStr, leftX, boxY + Math.round(51 * scale));
 
-    // Thông tin nhân sự
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `700 ${Math.round(18 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    ctx.fillText(info.userLine, leftX, boxY + Math.round(101 * scale));
-
-    // Vị trí GPS
-    ctx.fillStyle = '#93c5fd';
-    ctx.font = `500 ${Math.round(16 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    const maxChars = 62;
-    const locStr = info.gpsLine.length > maxChars ? info.gpsLine.slice(0, maxChars - 1) + '…' : info.gpsLine;
-    ctx.fillText(locStr, leftX, boxY + Math.round(126 * scale));
+    // Dòng 3: Vị trí GPS
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = `500 ${Math.round(13 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
+    const maxLoc = 70;
+    const locStr = info.gpsLine.length > maxLoc ? info.gpsLine.slice(0, maxLoc - 1) + '…' : info.gpsLine;
+    ctx.fillText(locStr, leftX, boxY + Math.round(72 * scale));
 
     ctx.restore();
   }
@@ -2289,7 +2037,7 @@ window.TimemarkEngine = (function () {
     const timeText = Data.formatHMS(now);
     const dateText = `${DAYS_VI[now.getDay()]}, ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
     const userLine = user
-      ? `👤 ${user.name} (${user.phone}) • ${user.role} • ${user.subject} • ${user.age} tuổi`
+      ? `👤 ${user.name} (${user.phone}) • ${user.role} • ${user.subject} • ${user.age}t`
       : '👤 Thành viên ILove2KEDU';
     const gpsLine = currentGps
       ? `📍 ${currentGps.locationText} (${currentGps.lat}, ${currentGps.lng})`
@@ -2351,7 +2099,7 @@ window.TimemarkEngine = (function () {
     TM.stopCamera($('tmVideo'));
     $('tmVideo').style.display = 'none';
     $('tmPlaceholder').style.display = 'none';
-    $('tmLiveOverlay').style.display = 'none'; // Ảnh đã đóng dấu watermark thật rồi
+    $('tmLiveOverlay').style.display = 'none';
     $('tmPreviewImg').src = dataUrl;
     $('tmPreviewImg').style.display = 'block';
     $('shutterRow').style.display = 'none';
@@ -2408,7 +2156,7 @@ window.TimemarkEngine = (function () {
       lng: currentGps.lng,
       locationText: currentGps.locationText,
       mapsUrl: currentGps.mapsUrl,
-      status: 'on_time', // Mặc định Đúng giờ, Admin có thể đánh dấu Đi muộn / Đi sớm
+      status: 'on_time',
       note: $('checkinNote').value.trim(),
       photoUrl: capturedPhotoUrl
     };
@@ -2492,7 +2240,7 @@ window.TimemarkEngine = (function () {
   }
 
   /* ==========================================================================
-   * 4. BÁO CÁO TUẦN / THÁNG + THƯỞNG PHẠT EXCEL
+   * 4. BÁO CÁO TUẦN / THÁNG: SỐ BUỔI ĐI LÀM, SỐ BUỔI MUỘN, ONG CHĂM CHỈ / ONG LAZY
    * ========================================================================== */
   function renderReports() {
     const weekStr = $('repWeekInput').value;
@@ -2503,63 +2251,39 @@ window.TimemarkEngine = (function () {
 
     $('repTotalSessions').textContent = report.totals.sessions;
     $('repPeriodLabel').textContent = report.periodLabel;
-    $('repOnTimeLate').textContent = `${report.totals.onTime} / ${report.totals.late}`;
-    $('repLateSub').textContent = `${report.totals.late} lượt đi muộn`;
-    $('repTotalBonus').textContent = `+${Data.formatVND(report.totals.bonus)}`;
-    $('repTotalPenalty').textContent = `-${Data.formatVND(report.totals.penalty)}`;
-    const net = report.totals.bonus - report.totals.penalty;
-    $('repNetBonus').textContent = `Chênh lệch: ${net >= 0 ? '+' : '-'}${Data.formatVND(Math.abs(net))}`;
-    $('excelFileInfo').textContent = `Nguồn file: ${state.excelFileName || 'Dữ liệu mẫu'}`;
+    $('repTotalLate').textContent = report.totals.late;
+    $('repOnTimeSub').textContent = `${report.totals.onTime} buổi đúng giờ / đi sớm`;
+    $('repBusyBees').textContent = report.totals.busyBees;
+    $('repLazyBees').textContent = report.totals.lazyBees;
 
     if (!report.rows.length) {
-      $('reportTableBody').innerHTML = '<tr><td colspan="8" class="empty">Chưa có dữ liệu nhân sự.</td></tr>';
-    } else {
-      $('reportTableBody').innerHTML = report.rows.map((r) => {
-        const netColor = r.netAmount >= 0 ? 'var(--green)' : 'var(--red)';
-        const netSign = r.netAmount >= 0 ? '+' : '-';
-        return `
-          <tr>
-            <td>
-              <strong>${esc(r.account.name)}</strong>
-              <div class="muted">${esc(r.account.phone)} • ${esc(r.account.age)}t</div>
-            </td>
-            <td>
-              ${esc(r.account.role)}
-              <div class="muted">Môn: ${esc(r.account.subject)}</div>
-            </td>
-            <td><strong>${r.totalSessions}</strong> buổi</td>
-            <td><span class="badge badge-on_time">${r.onTimeCount}</span></td>
-            <td><span class="badge badge-late">${r.lateCount}</span></td>
-            <td style="color:var(--green); font-weight:700;">+${Data.formatVND(r.bonusTotal)}</td>
-            <td style="color:var(--red); font-weight:700;">-${Data.formatVND(r.penaltyTotal)}</td>
-            <td style="color:${netColor}; font-weight:800;">${netSign}${Data.formatVND(Math.abs(r.netAmount))}</td>
-          </tr>
-        `;
-      }).join('');
+      $('reportTableBody').innerHTML = '<tr><td colspan="6" class="empty">Chưa có dữ liệu nhân sự.</td></tr>';
+      return;
     }
 
-    if (!report.bonuses.length) {
-      $('bonusDetailBody').innerHTML = '<tr><td colspan="6" class="empty">Không có khoản Thưởng / Phạt nào trong khoảng thời gian này.</td></tr>';
-    } else {
-      $('bonusDetailBody').innerHTML = report.bonuses.map((b) => `
-        <tr>
-          <td>${esc(b.date)}</td>
-          <td>${esc(b.phone)}</td>
-          <td><strong>${esc(b.name)}</strong></td>
-          <td>${b.type === 'penalty' ? '<span class="badge badge-penalty">Phạt</span>' : '<span class="badge badge-bonus">Thưởng</span>'}</td>
-          <td style="font-weight:800; color:${b.type === 'penalty' ? 'var(--red)' : 'var(--green)'};">
-            ${b.type === 'penalty' ? '-' : '+'}${Data.formatVND(b.amount)}
-          </td>
-          <td>${esc(b.reason)}</td>
-        </tr>
-      `).join('');
-    }
+    $('reportTableBody').innerHTML = report.rows.map((r) => `
+      <tr>
+        <td>
+          <strong>${esc(r.account.name)}</strong>
+          <div class="muted">${esc(r.account.phone)} • ${esc(r.account.age)}t</div>
+        </td>
+        <td>
+          ${esc(r.account.role)}
+          <div class="muted">Môn: ${esc(r.account.subject)}</div>
+        </td>
+        <td><strong>${r.totalSessions}</strong> buổi</td>
+        <td><span class="badge badge-on_time">${r.onTimeCount}</span></td>
+        <td><span class="badge ${r.lateCount > 0 ? 'badge-late' : 'badge-neutral'}">${r.lateCount}</span></td>
+        <td><span class="badge ${r.rating.cls}">${r.rating.label}</span></td>
+      </tr>
+    `).join('');
   }
 
   /* ==========================================================================
-   * 5. ADMIN: ĐÁNH DẤU ĐI MUỘN & TẢI FILE EXCEL THƯỞNG/PHẠT
+   * 5. ADMIN: CHỈ MỞ KHI NHẬP ĐÚNG MẬT KHẨU BẢO MẬT
    * ========================================================================== */
   function renderAdminFeed() {
+    if (!isAdminUnlocked) return;
     $('sheetsUrlInput').value = state.sheetsUrl || '';
     const fDate = $('adminFilterDate').value;
     const fStatus = $('adminFilterStatus').value;
@@ -2602,6 +2326,10 @@ window.TimemarkEngine = (function () {
   }
 
   async function markCheckinStatus(id, status) {
+    if (!isAdminUnlocked) {
+      toast('Bạn cần đăng nhập quyền Admin để thao tác!', 'error');
+      return;
+    }
     const target = state.checkins.find((c) => c.id === id);
     if (!target) return;
     target.status = status;
@@ -2618,24 +2346,6 @@ window.TimemarkEngine = (function () {
     renderReports();
     const label = status === 'late' ? 'Đi muộn' : (status === 'early' ? 'Đi sớm' : 'Đúng giờ');
     toast(`Đã đánh dấu "${label}" cho ${target.name}`, 'success');
-  }
-
-  async function handleExcelUpload(file) {
-    if (!file) return;
-    try {
-      const items = await Data.parseBonusExcelFile(file, state.accounts);
-      state.bonusPenalties = items;
-      state.excelFileName = `${file.name} (${items.length} dòng)`;
-      Data.save(state);
-
-      const totalB = items.filter((i) => i.type === 'bonus').reduce((s, i) => s + i.amount, 0);
-      const totalP = items.filter((i) => i.type === 'penalty').reduce((s, i) => s + i.amount, 0);
-      $('excelUploadSummary').innerHTML = `✅ Đã nhập <strong>${items.length} dòng</strong> từ <strong>${esc(file.name)}</strong> — Tổng Thưởng: <strong style="color:var(--green);">+${Data.formatVND(totalB)}</strong> | Tổng Phạt: <strong style="color:var(--red);">-${Data.formatVND(totalP)}</strong>`;
-      renderReports();
-      toast(`Đã tải file Excel "${file.name}" (${items.length} dòng Thưởng/Phạt)!`, 'success');
-    } catch (err) {
-      toast(err.message, 'error');
-    }
   }
 
   function renderMembersTable() {
@@ -2663,14 +2373,24 @@ window.TimemarkEngine = (function () {
 
     const titles = {
       camera: 'Timemark Điểm Danh',
-      reports: 'Báo cáo Tuần / Tháng & Thưởng Phạt',
-      admin: 'Admin • Đi muộn & File Excel',
+      reports: 'Báo cáo Chuyên cần Tuần / Tháng',
+      admin: 'Quản trị viên ILove2KEDU',
       profile: 'Tài khoản ILove2KEDU'
     };
     $('topSubTitle').textContent = titles[name] || 'ILove2KEDU';
 
     if (name === 'reports') renderReports();
-    if (name === 'admin' && isAdminUnlocked) renderAdminFeed();
+    if (name === 'admin') {
+      if (isAdminUnlocked) {
+        $('adminLockBox').style.display = 'none';
+        $('adminContent').style.display = 'block';
+        renderAdminFeed();
+      } else {
+        $('adminLockBox').style.display = 'block';
+        $('adminContent').style.display = 'none';
+        $('adminPinField').value = '';
+      }
+    }
     if (name === 'profile') {
       renderProfileUI();
       renderMembersTable();
@@ -2741,9 +2461,19 @@ window.TimemarkEngine = (function () {
       enterApp();
     });
 
-    // Switch account / Logout
-    $('btnSwitchAccount').addEventListener('click', showAuthScreen);
+    // Switch account / Logout (khóa luôn phiên Admin nếu đang mở)
+    const lockAdminSession = () => {
+      isAdminUnlocked = false;
+      $('adminContent').style.display = 'none';
+      $('adminLockBox').style.display = 'block';
+      $('adminPinField').value = '';
+    };
+    $('btnSwitchAccount').addEventListener('click', () => {
+      lockAdminSession();
+      showAuthScreen();
+    });
     $('btnLogout').addEventListener('click', () => {
+      lockAdminSession();
       state.currentPhone = '';
       Data.save(state);
       showAuthScreen();
@@ -2814,47 +2544,25 @@ window.TimemarkEngine = (function () {
       toast('Đã xuất báo cáo Excel!', 'success');
     });
 
-    // Admin unlock / lock
-    const unlockAdmin = () => {
-      if ($('adminPinField').value.trim() === (state.adminPin || '2kedu')) {
+    // Admin login form (bảo mật, không tự điền)
+    $('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inputVal = $('adminPinField').value;
+      const ok = await Data.verifyAdminPassword(inputVal);
+      $('adminPinField').value = '';
+      if (ok) {
         isAdminUnlocked = true;
         $('adminLockBox').style.display = 'none';
         $('adminContent').style.display = 'block';
         renderAdminFeed();
-        toast('Đã mở khóa Admin ILove2KEDU!', 'success');
+        toast('Đăng nhập Quản trị viên thành công!', 'success');
       } else {
-        toast('Sai mã PIN Admin!', 'error');
+        toast('Mật khẩu Admin không đúng!', 'error');
       }
-    };
-    $('btnUnlockAdmin').addEventListener('click', unlockAdmin);
-    $('adminPinField').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') unlockAdmin();
     });
     $('btnLockAdmin').addEventListener('click', () => {
-      isAdminUnlocked = false;
-      $('adminContent').style.display = 'none';
-      $('adminLockBox').style.display = 'block';
-    });
-
-    // Excel Upload Zone
-    $('excelUploadZone').addEventListener('click', () => $('excelFileInput').click());
-    $('excelUploadZone').addEventListener('dragover', (e) => {
-      e.preventDefault();
-      $('excelUploadZone').style.borderColor = '#2563eb';
-    });
-    $('excelUploadZone').addEventListener('drop', (e) => {
-      e.preventDefault();
-      const file = e.dataTransfer.files && e.dataTransfer.files[0];
-      if (file) handleExcelUpload(file);
-    });
-    $('excelFileInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) handleExcelUpload(file);
-      e.target.value = '';
-    });
-    $('btnDownloadSampleExcel').addEventListener('click', () => {
-      Data.downloadSampleBonusExcel(state.accounts);
-      toast('Đã tải file Excel mẫu Thưởng/Phạt!', 'success');
+      lockAdminSession();
+      toast('Đã đăng xuất khỏi quyền Admin.', 'info');
     });
 
     // Admin filters & Sheets URL
@@ -2866,6 +2574,7 @@ window.TimemarkEngine = (function () {
       renderAdminFeed();
     });
     $('btnSaveSheetsUrl').addEventListener('click', () => {
+      if (!isAdminUnlocked) return;
       state.sheetsUrl = $('sheetsUrlInput').value.trim();
       Data.save(state);
       toast(state.sheetsUrl ? 'Đã lưu liên kết Google Sheets!' : 'Đã tắt liên kết Google Sheets.', 'success');
@@ -2898,6 +2607,7 @@ window.TimemarkEngine = (function () {
 
       const delBtn = e.target.closest('[data-del-checkin]');
       if (delBtn) {
+        if (!isAdminUnlocked) return;
         if (!window.confirm('Xóa lượt chấm công này?')) return;
         state.checkins = state.checkins.filter((c) => c.id !== delBtn.dataset.delCheckin);
         Data.save(state);
@@ -2933,6 +2643,7 @@ window.TimemarkEngine = (function () {
     const now = new Date();
     $('repWeekInput').value = Data.getISOWeekString(now);
     $('repMonthInput').value = Data.formatYM(now);
+    $('adminPinField').value = '';
 
     startTimemarkClock();
     bindEvents();
