@@ -1426,9 +1426,9 @@ tbody tr:last-child td {
  * Data Store & Báo cáo Chuyên cần Tuần/Tháng cho ILove2KEDU
  */
 window.ILoveData = (function () {
-  const STORAGE_KEY = 'ilove2kedu_app_state_v2';
-  // URL Google Apps Script chung của trung tâm 2KEDU (nếu gắn ở đây thì mọi điện thoại tự đồng bộ luôn)
-  const DEFAULT_SHEETS_URL = '';
+  const STORAGE_KEY = 'ilove2kedu_app_state_v3';
+  // URL Google Apps Script chung của trung tâm 2KEDU (tất cả điện thoại nhân viên & Admin tự đồng bộ 2 chiều)
+  const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycby5WUgXppZ6CxhE7atYujAJiTqNV5_2Li_ifIv4a6xza583ZB_iEucXi1Oqw5dRDqLI7g/exec';
   // SHA-256 của mật khẩu Admin (không lưu dạng chữ thường trong giao diện hay localStorage)
   const ADMIN_PASS_HASH = '96f20fad11777c31d779560d87118ce504c0ddb914b9f421ba17ece4cc446953';
 
@@ -1536,6 +1536,16 @@ window.ILoveData = (function () {
   }
 
   function buildInitialState() {
+    // Khi đã kết nối Google Sheets chung của trung tâm 2KEDU, bắt đầu sạch sẽ từ dữ liệu thật trên Google Sheet
+    if (DEFAULT_SHEETS_URL) {
+      return {
+        currentPhone: '',
+        sheetsUrl: DEFAULT_SHEETS_URL,
+        accounts: [],
+        checkins: []
+      };
+    }
+
     const now = new Date();
     const weekRange = getWeekRange(getISOWeekString(now));
     // Tạo các ngày nằm trong tuần hiện tại để báo cáo tuần & tháng đều hiển thị đẹp ngay
@@ -2087,6 +2097,13 @@ window.TimemarkEngine = (function () {
    * 1. TRANG CHỦ: TẠO TÀI KHOẢN & ĐĂNG NHẬP SĐT
    * ========================================================================== */
   function renderQuickAccounts() {
+    const wrapper = $('quickAccountChips').closest('.quick-accounts');
+    if (state.sheetsUrl && state.sheetsUrl.startsWith('http')) {
+      // Ở chế độ dữ liệu thật đồng bộ Google Sheet, ẩn danh sách chọn nhanh để tránh chọn nhầm tài khoản người khác
+      if (wrapper) wrapper.style.display = 'none';
+      return;
+    }
+    if (wrapper) wrapper.style.display = state.accounts.length ? 'block' : 'none';
     $('quickAccountChips').innerHTML = state.accounts.slice(0, 6).map((a) => `
       <button type="button" class="quick-chip" data-quick-phone="${esc(a.phone)}">
         ${esc(a.name)} • ${esc(a.phone)}
@@ -2603,11 +2620,15 @@ window.TimemarkEngine = (function () {
       enterApp();
     });
 
-    // Login by Phone
-    $('loginForm').addEventListener('submit', (e) => {
+    // Login by Phone (tự đồng bộ từ Google Sheets nếu máy mới chưa có cache)
+    $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const phone = Data.normalizePhone($('loginPhone').value);
-      const found = state.accounts.find((a) => Data.normalizePhone(a.phone) === phone);
+      let found = state.accounts.find((a) => Data.normalizePhone(a.phone) === phone);
+      if (!found && state.sheetsUrl) {
+        await syncFromCloud(false);
+        found = state.accounts.find((a) => Data.normalizePhone(a.phone) === phone);
+      }
       if (!found) {
         toast('Số điện thoại chưa đăng ký! Hãy chọn tab "Tạo tài khoản mới".', 'error');
         return;
