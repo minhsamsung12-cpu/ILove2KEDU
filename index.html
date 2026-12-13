@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ILove2KEDU • Điểm danh Timemark, Checklist & Đánh giá ABCD</title>
+  <title>ILove2KEDU • Điểm danh Timemark, Checklist & Báo cáo Tuần</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <!-- SheetJS xuất file Excel chốt lương (.xlsx) ngay trên trình duyệt -->
+  <!-- SheetJS xuất file Excel (.xlsx) ngay trên trình duyệt -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
@@ -25,9 +25,9 @@
     <div class="auth-card">
       <div class="logo-hero">
         <div class="logo-badge">♥</div>
-        <div class="version-pill">EdTech Platform • v2.0</div>
+        <div class="version-pill">EdTech Platform • v2.1</div>
         <h1>ILove<span class="heart">2KEDU</span></h1>
-        <p>Điểm danh Timemark • Checklist Lớp học • Đánh giá Huy hiệu ABCD</p>
+        <p>Điểm danh Timemark • Checklist Tiến trình • Báo cáo Tuần & ABCD</p>
       </div>
 
       <div class="auth-tabs">
@@ -116,7 +116,6 @@
     <main class="main-wrap">
       <!-- ==================== SCREEN 1: ĐIỂM DANH & CHECKLIST ==================== -->
       <section id="screen-camera" class="screen active">
-        <!-- DẢI TRẠNG THÁI NHANH TRÊN ĐIỆN THOẠI -->
         <div class="mobile-welcome-strip">
           <div class="mws-left">
             <div class="mws-greeting">Xin chào, <strong id="homeUserName">Nhân viên</strong> 👋</div>
@@ -149,7 +148,7 @@
                   <div id="wmLiveTime" class="tm-wm-time">08:00:00</div>
                   <div class="tm-wm-brand">♥ ILove2KEDU</div>
                 </div>
-                <div id="wmLiveDate" class="tm-wm-date">Chủ nhật, 13/12/2026</div>
+                <div id="wmLiveDate" class="tm-wm-date">Chủ nhật, 14/12/2026</div>
                 <div class="tm-wm-meta">
                   <div id="wmLiveUser">👤 Thành viên 2KEDU</div>
                   <div id="wmLiveGps">📍 Đang định vị GPS...</div>
@@ -178,7 +177,6 @@
 
               <div id="camHintText" class="cam-hint-text">Bấm nút tròn ở giữa để mở Camera & chụp ảnh chấm công</div>
 
-              <!-- ĐỊNH VỊ & GHI CHÚ GỌN GÀNG NGAY TRONG THẺ ĐIỂM DANH -->
               <div class="tm-quick-meta">
                 <div id="gpsDetailCard" class="gps-card">
                   <div class="gps-card-row">
@@ -189,13 +187,13 @@
                 </div>
 
                 <div class="form-group" style="margin-bottom:0;">
-                  <input id="checkinNote" type="text" class="form-control" placeholder="📝 Ghi chú ca làm (VD: Trợ giảng lớp Toán 12...)" />
+                  <input id="checkinNote" type="text" class="form-control" placeholder="📝 Ghi chú ca làm thêm (tuỳ chọn)..." />
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CỘT 2: CHECKLIST BUỔI TRƯỚC BẠN ĐÃ? + LỊCH SỬ CÁ NHÂN -->
+          <!-- CỘT 2: TIẾN TRÌNH HỌC TẬP + CHECKLIST BUỔI TRƯỚC BẠN ĐÃ? + LỊCH SỬ -->
           <div class="home-right-col">
             <!-- BANNER KHI ĐƯỢC ADMIN MIỄN CHECKLIST -->
             <div id="checklistExemptCard" class="card exempt-banner-card" style="display:none;">
@@ -209,14 +207,28 @@
               </div>
             </div>
 
-            <!-- THẺ CHECKLIST 15 MỤC HIỆN Ở TRANG CHỦ -->
+            <!-- THẺ TIẾN TRÌNH HỌC TẬP & CHECKLIST HIỆN Ở TRANG CHỦ -->
             <div id="homeChecklistCard" class="card checklist-card">
               <div class="cl-header">
                 <div>
-                  <div class="cl-eyebrow">KIỂM TRA CÔNG VIỆC</div>
+                  <div class="cl-eyebrow">BƯỚC 1: ĐIỀN TIẾN TRÌNH • BƯỚC 2: TICK CHECKLIST</div>
                   <h2 class="card-title">📋 Checklist: Buổi trước bạn đã?</h2>
                 </div>
                 <button id="btnHomeToggleAllChecklist" type="button" class="btn btn-soft btn-xs">Chọn tất cả</button>
+              </div>
+
+              <!-- Ô BẮT BUỘC ĐIỀN TIẾN TRÌNH HỌC TẬP TRƯỚC KHI MỞ KHÓA TICK -->
+              <div class="lesson-progress-box" id="homeProgressBox">
+                <label class="form-label" for="homeLessonProgress">📖 Tiến trình học tập (Điền bài đang học đến trước khi tick) *</label>
+                <input
+                  id="homeLessonProgress"
+                  type="text"
+                  class="form-control"
+                  placeholder="VD: Toán 12 - Bài 3: Cực trị hàm số (đến dạng 2)..."
+                />
+                <div id="homeProgressGateHint" class="progress-gate-hint locked">
+                  🔒 Hãy nhập bài đang học đến ở ô trên trước để mở khóa tick Checklist bên dưới.
+                </div>
               </div>
 
               <div class="cl-progress-wrap">
@@ -233,7 +245,7 @@
             <div class="card">
               <div class="card-head">
                 <h2 class="card-title">🕒 Lượt điểm danh & Đánh giá gần đây</h2>
-                <button id="btnEditMyProfile" type="button" class="btn btn-ghost btn-xs">✏️ Hồ sơ</button>
+                <button id="btnEditMyProfile" type="button" class="btn btn-soft btn-xs">📝 Báo cáo Tuần & Hồ sơ</button>
               </div>
               <div id="myProfileStrip" class="profile-strip" style="margin-bottom:12px;"></div>
               <div id="myRecentFeed" class="feed-list"></div>
@@ -337,10 +349,8 @@
             </div>
           </div>
 
-          <!-- HIỂN THỊ THẺ TỐI ƯU CHO ĐIỆN THOẠI -->
           <div id="reportMobileCards" class="report-mobile-cards"></div>
 
-          <!-- HIỂN THỊ BẢNG ĐẦY ĐỦ CHO MÀN HÌNH LỚN -->
           <div class="table-wrap desktop-report-table">
             <table>
               <thead>
@@ -366,7 +376,7 @@
         <div id="adminLockBox" class="card admin-lock-card">
           <div class="lock-icon-circle">🛡️</div>
           <h2>Đăng nhập Quản trị viên</h2>
-          <p class="muted" style="margin-bottom:16px;">Chỉ Admin 2KEDU mới có quyền đánh giá ABCD, phân quyền Checklist và duyệt chấm công.</p>
+          <p class="muted" style="margin-bottom:16px;">Chỉ Admin 2KEDU mới có quyền đánh giá ABCD, thêm mục Checklist (+), xem Báo cáo tuần & Góp ý ẩn danh.</p>
           <form id="adminLoginForm" autocomplete="off">
             <div class="form-group" style="text-align:left;">
               <label class="form-label" for="adminPinField">Mật khẩu Admin</label>
@@ -378,11 +388,11 @@
 
         <!-- NỘI DUNG ADMIN SAU KHI MỞ KHÓA -->
         <div id="adminContent" style="display:none;">
-          <!-- THANH TÁC VỤ NHANH & SUB-TABS TỐI ƯU ĐIỆN THOẠI -->
           <div class="admin-top-bar">
             <div class="admin-subtabs">
-              <button type="button" class="admin-subtab active" data-admin-tab="evaluate">⭐ Duyệt & Chấm ABCD</button>
-              <button type="button" class="admin-subtab" data-admin-tab="checklist">📋 Báo cáo Chưa làm & Quyền</button>
+              <button type="button" class="admin-subtab active" data-admin-tab="evaluate">⭐ Duyệt & ABCD</button>
+              <button type="button" class="admin-subtab" data-admin-tab="checklist">📋 Checklist (+)</button>
+              <button type="button" class="admin-subtab" data-admin-tab="weekly">📝 Báo cáo Tuần (+)</button>
               <button type="button" class="admin-subtab" data-admin-tab="settings">📍 Vị trí 20m & Sheets</button>
             </div>
             <div class="admin-quick-btns">
@@ -391,12 +401,12 @@
             </div>
           </div>
 
-          <!-- SUB-TAB 1: DUYỆT CHẤM CÔNG + XEM CHECKLIST + ĐÁNH GIÁ ABCD -->
+          <!-- SUB-TAB 1: DUYỆT CHẤM CÔNG + XEM TIẾN TRÌNH & CHECKLIST + ĐÁNH GIÁ ABCD -->
           <div id="adminPane-evaluate" class="admin-pane active">
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">⭐ Duyệt chấm công & Đánh giá ABCD trong ngày</h2>
+                  <h2 class="card-title">⭐ Duyệt chấm công, Tiến trình học tập & Đánh giá ABCD</h2>
                   <p class="muted">Chấm điểm 1 chạm cho 3 tiêu chí: Vệ sinh lớp học • Hỗ trợ học viên • Hỗ trợ giáo viên</p>
                 </div>
               </div>
@@ -421,18 +431,41 @@
             </div>
           </div>
 
-          <!-- SUB-TAB 2: BÁO CÁO MỤC CHƯA LÀM & PHÂN QUYỀN AI PHẢI TICK / AI ĐƯỢC BỎ QUA -->
+          <!-- SUB-TAB 2: TỰ THÊM CHECKLIST (+), BÁO CÁO MỤC CHƯA LÀM & PHÂN QUYỀN -->
           <div id="adminPane-checklist" class="admin-pane">
-            <!-- KHỐI A: BÁO CÁO NHỮNG PHẦN NHÂN VIÊN CHƯA LÀM -->
+            <!-- KHỐI MỚI: ADMIN TỰ THÊM / SỬA / XÓA MỤC CHECKLIST (NÚT +) -->
+            <div class="card plus-builder-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">➕ Quản lý & Tự thêm việc cần làm vào Checklist</h2>
+                  <p class="muted">Thêm việc mới hoặc bấm ✏️ sửa tên / 🗑️ xóa việc — tự động cập nhật sang điện thoại tất cả nhân viên</p>
+                </div>
+              </div>
+
+              <form id="addChecklistItemForm" class="plus-add-row">
+                <input id="newClLabelInput" type="text" class="form-control" placeholder="Nhập tên việc cần làm mới (VD: Kiểm tra máy chiếu)..." required />
+                <select id="newClGroupSelect" class="form-control plus-group-select">
+                  <option value="study">📚 Học tập & Báo cáo</option>
+                  <option value="hygiene">🧹 Vệ sinh & Trật tự lớp</option>
+                  <option value="safety">🔒 An toàn khi ra về</option>
+                  <option value="other">📌 Công việc bổ sung</option>
+                </select>
+                <button type="submit" class="btn btn-primary">➕ Thêm việc</button>
+              </form>
+
+              <div id="adminChecklistBuilderList" class="builder-items-list"></div>
+            </div>
+
+            <!-- KHỐI B: BÁO CÁO NHỮNG PHẦN NHÂN VIÊN CHƯA LÀM -->
             <div class="card">
               <div class="card-head">
                 <div>
                   <h2 class="card-title">⚠️ Báo cáo các mục Checklist nhân viên CHƯA LÀM</h2>
-                  <p class="muted">Thống kê chi tiết những đầu việc nhân viên bỏ trống khi ấn điểm danh</p>
+                  <p class="muted">Thống kê chi tiết những đầu việc nhân viên bỏ trống kèm Tiến trình bài học đã khai báo</p>
                 </div>
               </div>
 
-              <div class=" admin-filter-grid" style="margin-bottom:14px;">
+              <div class="admin-filter-grid" style="margin-bottom:14px;">
                 <input id="missingFilterDate" type="date" class="form-control" />
                 <select id="missingFilterStaff" class="form-control">
                   <option value="">👤 Tất cả nhân viên</option>
@@ -445,7 +478,7 @@
               <div id="adminMissingList" class="missing-entries-list"></div>
             </div>
 
-            <!-- KHỐI B: PHÂN QUYỀN NHÂN VIÊN PHẢI TICK / ĐƯỢC BỎ QUA -->
+            <!-- KHỐI C: PHÂN QUYỀN NHÂN VIÊN PHẢI TICK / ĐƯỢC BỎ QUA -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -462,9 +495,62 @@
             </div>
           </div>
 
-          <!-- SUB-TAB 3: TỌA ĐỘ 2KEDU (< 20M = ĐÃ ĐẾN 2KEDU) & GOOGLE SHEETS -->
+          <!-- SUB-TAB 3: TỔNG HỢP BÁO CÁO TUẦN, HÒM THƯ GÓP Ý ẨN DANH & NÚT (+) THÊM MỤC -->
+          <div id="adminPane-weekly" class="admin-pane">
+            <!-- BẢNG TỔNG HỢP BÁO CÁO TUẦN CỦA NHÂN SỰ -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">📊 Tổng hợp Báo cáo Tuần của Nhân sự</h2>
+                  <p class="muted">Theo dõi số buổi dạy, dạy bù, nghỉ, đi muộn, biến động học sinh và sĩ số K10/K11/K12</p>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <input id="adminWeeklyFilterInput" type="week" class="form-control period-input" />
+                  <button id="btnExportWeeklyExcel" type="button" class="btn btn-emerald btn-sm">⬇️ Xuất Excel Tuần</button>
+                </div>
+              </div>
+
+              <div id="adminWeeklyReportsList" class="weekly-cards-grid"></div>
+            </div>
+
+            <!-- HÒM THƯ GÓP Ý ẨN DANH -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">🕵️ Hòm thư Góp ý Ẩn danh cho Trung tâm</h2>
+                  <p class="muted">Nội dung góp ý được ẩn danh 100% để nhân sự thoải mái chia sẻ xây dựng 2KEDU</p>
+                </div>
+                <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; cursor:pointer;">
+                  <input id="adminAnonAllWeeksCheck" type="checkbox" checked /> Xem tất cả các tuần
+                </label>
+              </div>
+              <div id="adminAnonFeedbackList" class="anon-feedback-list"></div>
+            </div>
+
+            <!-- KHỐI DẤU (+) CHỈNH SỬA / THÊM MỤC BÁO CÁO TUẦN Ở ADMIN -->
+            <div class="card plus-builder-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">➕ Chỉnh sửa / Thêm mục mới vào Báo cáo Tuần</h2>
+                  <p class="muted">Bấm dấu <strong>➕</strong> để thêm câu hỏi/chỉ tiêu mới cho nhân sự điền hàng tuần ở mục Tài khoản</p>
+                </div>
+              </div>
+
+              <form id="addWeeklyFieldForm" class="plus-add-row">
+                <input id="newWfLabelInput" type="text" class="form-control" placeholder="Nhập tên mục báo cáo tuần cần thêm (VD: Sĩ số lớp 9 hiện tại)..." required />
+                <select id="newWfTypeSelect" class="form-control plus-group-select">
+                  <option value="number">🔢 Kiểu Số liệu</option>
+                  <option value="text">✍️ Kiểu Chữ viết</option>
+                </select>
+                <button type="submit" class="btn btn-primary">➕ Thêm mục</button>
+              </form>
+
+              <div id="adminWeeklyBuilderList" class="builder-items-list"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 4: TỌA ĐỘ 2KEDU (< 20M = ĐÃ ĐẾN 2KEDU) & GOOGLE SHEETS -->
           <div id="adminPane-settings" class="admin-pane">
-            <!-- CÀI ĐẶT ĐỊNH VỊ 20M -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -495,7 +581,6 @@
               <button id="btnSaveCenterCoords" type="button" class="btn btn-primary btn-sm">💾 Lưu tọa độ 2KEDU & Đồng bộ</button>
             </div>
 
-            <!-- KẾT NỐI GOOGLE SHEETS CŨ -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -513,11 +598,52 @@
         </div>
       </section>
 
-      <!-- ==================== SCREEN 4: HỒ SƠ & THÀNH VIÊN ==================== -->
+      <!-- ==================== SCREEN 4: TÀI KHOẢN & BÁO CÁO TUẦN ==================== -->
       <section id="screen-profile" class="screen">
+        <!-- MỤC MỚI: BÁO CÁO TUẦN CỦA NHÂN SỰ + GÓP Ý ẨN DANH -->
+        <div class="card weekly-report-card">
+          <div class="card-head">
+            <div>
+              <div class="cl-eyebrow">BÁO CÁO ĐỊNH KỲ CUỐI TUẦN</div>
+              <h2 class="card-title">📝 Báo cáo Tuần của Nhân sự</h2>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input id="staffWeeklyWeekInput" type="week" class="form-control period-input" />
+              <span id="staffWeeklyStatusBadge" class="badge badge-neutral">⏳ Chưa nộp</span>
+            </div>
+          </div>
+
+          <form id="staffWeeklyReportForm">
+            <div id="staffWeeklyDynamicFields" class="weekly-fields-grid"></div>
+
+            <!-- GÓP Ý ẨN DANH CHO TRUNG TÂM -->
+            <div class="anon-box">
+              <label class="form-label" for="staffAnonFeedbackInput">
+                🕵️ Góp ý cho trung tâm (Ẩn danh):
+              </label>
+              <textarea
+                id="staffAnonFeedbackInput"
+                rows="3"
+                class="form-control"
+                placeholder="Nhập ý kiến đóng góp, đề xuất cơ sở vật chất, học liệu... (không bắt buộc)"
+              ></textarea>
+              <div class="anon-hint">
+                🔒 <strong>Bảo mật ẩn danh 100%:</strong> Góp ý này được hệ thống tách riêng hoàn toàn — Admin chỉ nhận nội dung góp ý, không hiển thị tên hay số điện thoại người gửi.
+              </div>
+            </div>
+
+            <button id="btnSubmitWeeklyReport" type="submit" class="btn btn-primary btn-block btn-lg">
+              📨 Gửi Báo cáo Tuần
+            </button>
+          </form>
+
+          <div id="myWeeklyHistoryBox" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- THÔNG TIN HỒ SƠ CÁ NHÂN -->
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">👤 Hồ sơ cá nhân của bạn</h2>
+            <h2 class="card-title">👤 Thông tin Hồ sơ cá nhân</h2>
             <button id="btnLogout" type="button" class="btn btn-outline btn-sm">🚪 Đăng xuất</button>
           </div>
           <form id="editProfileForm">
@@ -545,7 +671,7 @@
               <label class="form-label">Tuổi</label>
               <input id="profAge" type="number" inputmode="numeric" min="16" max="75" class="form-control" required />
             </div>
-            <button type="submit" class="btn btn-primary">💾 Lưu thông tin cá nhân</button>
+            <button type="submit" class="btn btn-outline">💾 Lưu cập nhật hồ sơ</button>
           </form>
         </div>
 
@@ -594,19 +720,33 @@
   </div>
 
   <!-- ==================================================================== -->
-  <!-- BOTTOM-SHEET MODAL XÁC NHẬN CHECKLIST KHI ẤN ĐIỂM DANH TRÊN ĐIỆN THOẠI -->
+  <!-- BOTTOM-SHEET MODAL XÁC NHẬN TIẾN TRÌNH & CHECKLIST KHI ẤN ĐIỂM DANH  -->
   <!-- ==================================================================== -->
   <div id="checklistModal" class="modal-backdrop sheet-backdrop">
     <div class="modal sheet-modal">
       <div class="sheet-handle"></div>
       <div class="cl-header">
         <div>
-          <div class="cl-eyebrow">XÁC NHẬN TRƯỚC KHI GỬI ĐIỂM DANH</div>
+          <div class="cl-eyebrow">ĐIỀN TIẾN TRÌNH & TICK CHECKLIST TRƯỚC KHI GỬI</div>
           <h3 class="card-title">📋 Checklist: Buổi trước bạn đã?</h3>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
           <button id="btnModalToggleAllChecklist" type="button" class="btn btn-soft btn-xs">Chọn tất cả</button>
           <button id="btnCloseChecklistModal" type="button" class="btn btn-ghost btn-xs">✕</button>
+        </div>
+      </div>
+
+      <!-- Ô BẮT BUỘC ĐIỀN TIẾN TRÌNH HỌC TẬP TRONG MODAL -->
+      <div class="lesson-progress-box" style="margin-bottom:10px;">
+        <label class="form-label" for="modalLessonProgress">📖 Tiến trình học tập (Điền bài đang học đến trước khi tick) *</label>
+        <input
+          id="modalLessonProgress"
+          type="text"
+          class="form-control"
+          placeholder="VD: Toán 12 - Bài 3: Cực trị hàm số (đến dạng 2)..."
+        />
+        <div id="modalProgressGateHint" class="progress-gate-hint locked">
+          🔒 Hãy nhập bài đang học đến ở ô trên trước để mở khóa tick Checklist.
         </div>
       </div>
 
@@ -623,13 +763,13 @@
 
       <div class="sheet-footer-actions">
         <button id="btnConfirmChecklistAndSend" type="button" class="btn btn-primary btn-block btn-lg">
-          🚀 Xác nhận Checklist & Gửi Điểm Danh
+          🚀 Xác nhận Tiến trình, Checklist & Gửi Điểm Danh
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL PHÓNG TO ẢNH TIMEMARK & CHI TIẾT CHECKLIST -->
+  <!-- MODAL PHÓNG TO ẢNH TIMEMARK -->
   <div id="photoModal" class="modal-backdrop">
     <div class="modal">
       <div class="card-head">
