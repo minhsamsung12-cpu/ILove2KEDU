@@ -1,16 +1,17 @@
 /**
- * Data Store, Checklist 15 mục, Đánh giá ABCD & Báo cáo Huy hiệu Lương cho ILove2KEDU v2.0
+ * Data Store, Checklist Động + Tiến trình học tập, Báo cáo Tuần & Đánh giá ABCD cho ILove2KEDU v2.1
  * Giữ nguyên 100% tương thích dữ liệu & liên kết Google Sheets cũ (ilove2kedu_app_state_v3)
  */
 window.ILoveData = (function () {
   const STORAGE_KEY = 'ilove2kedu_app_state_v3';
-  // URL Google Apps Script chung của trung tâm 2KEDU (giữ nguyên liên kết dữ liệu cũ)
   const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycby5WUgXppZ6CxhE7atYujAJiTqNV5_2Li_ifIv4a6xza583ZB_iEucXi1Oqw5dRDqLI7g/exec';
   // SHA-256 của mật khẩu Admin bảo mật (không lưu dạng chữ thường trong mã nguồn)
   const ADMIN_PASS_HASH = '62b3f3d4be6e3fac7be3fe4f699b24446204be23cd13479c8546a148356ef4d9';
 
   const META_CONFIG_ID = '__2K_CONFIG__';
   const META_EVAL_PREFIX = '__2K_EVALS_';
+  const META_WREP_PREFIX = '__2K_WREP_';
+  const META_ANON_ID = '__2K_ANON_FB__';
 
   const DEFAULT_CENTER = {
     lat: 21.028511,
@@ -19,23 +20,25 @@ window.ILoveData = (function () {
   };
 
   /**
-   * 15 mục "Checklist: Buổi trước bạn đã?" chia 3 nhóm trực quan trên điện thoại
+   * Các nhóm Checklist hiển thị trực quan trên điện thoại
    */
   const CHECKLIST_GROUPS = [
     { id: 'study', icon: '📚', title: 'Học tập & Báo cáo', color: 'blue' },
     { id: 'hygiene', icon: '🧹', title: 'Vệ sinh & Trật tự lớp', color: 'emerald' },
-    { id: 'safety', icon: '🔒', title: 'An toàn khi ra về', color: 'rose' }
+    { id: 'safety', icon: '🔒', title: 'An toàn khi ra về', color: 'rose' },
+    { id: 'other', icon: '📌', title: 'Công việc bổ sung', color: 'indigo' }
   ];
 
-  const CHECKLIST_ITEMS = [
-    // Nhóm 1: Học tập & Báo cáo (5 mục)
+  /**
+   * 15 mục Checklist mặc định ban đầu (Admin có thể tự thêm/sửa/xóa bằng nút + trên web)
+   */
+  const DEFAULT_CHECKLIST_ITEMS = [
     { bit: 0, id: 'check_hw', group: 'study', label: 'Kiểm tra BTVN' },
     { bit: 1, id: 'check_notebook', group: 'study', label: 'Kiểm tra vở' },
     { bit: 2, id: 'session_report', group: 'study', label: 'Làm báo cáo buổi học' },
     { bit: 3, id: 'remind_hw_before', group: 'study', label: 'Nhắc BTVN trước buổi học' },
     { bit: 4, id: 'remind_hw_after', group: 'study', label: 'Nhắc BTVN sau buổi học' },
 
-    // Nhóm 2: Vệ sinh & Trật tự lớp (7 mục)
     { bit: 5, id: 'arrange_bikes', group: 'hygiene', label: 'Sắp xếp xe' },
     { bit: 6, id: 'slippers_rack', group: 'hygiene', label: 'Nhắc để dép lên kệ' },
     { bit: 7, id: 'sweep_class', group: 'hygiene', label: 'Quét dọn lớp' },
@@ -44,13 +47,25 @@ window.ILoveData = (function () {
     { bit: 10, id: 'clean_board', group: 'hygiene', label: 'Lau bảng trước và sau buổi học' },
     { bit: 11, id: 'wash_rag', group: 'hygiene', label: 'Giặt giẻ trước và sau buổi học' },
 
-    // Nhóm 3: An toàn khi ra về (3 mục)
     { bit: 12, id: 'turn_off_power', group: 'safety', label: 'Tắt thiết bị điện' },
     { bit: 13, id: 'close_gate', group: 'safety', label: 'Đóng cổng' },
     { bit: 14, id: 'close_door', group: 'safety', label: 'Đóng cửa khi ra về' }
   ];
 
-  const FULL_CHECKLIST_MASK = (1 << CHECKLIST_ITEMS.length) - 1; // 32767
+  /**
+   * Các trường mặc định của mục Báo cáo Tuần ở tab Tài khoản (Admin có thể bấm + thêm mục mới)
+   */
+  const DEFAULT_WEEKLY_FIELDS = [
+    { id: 'sessions_taught', label: 'Số buổi dạy trong tuần', type: 'number', placeholder: 'VD: 6' },
+    { id: 'makeup_sessions', label: 'Số buổi dạy bù', type: 'number', placeholder: 'VD: 1' },
+    { id: 'absent_sessions', label: 'Số buổi nghỉ', type: 'number', placeholder: 'VD: 0' },
+    { id: 'late_sessions', label: 'Số buổi đi làm muộn', type: 'number', placeholder: 'VD: 0' },
+    { id: 'dropped_students', label: 'Số học sinh nghỉ học hẳn', type: 'number', placeholder: 'VD: 0' },
+    { id: 'new_students', label: 'Số học sinh xin học mới', type: 'number', placeholder: 'VD: 2' },
+    { id: 'grade10_count', label: 'Sĩ số lớp 10 hiện tại', type: 'number', placeholder: 'VD: 25' },
+    { id: 'grade11_count', label: 'Sĩ số lớp 11 hiện tại', type: 'number', placeholder: 'VD: 30' },
+    { id: 'grade12_count', label: 'Sĩ số lớp 12 hiện tại', type: 'number', placeholder: 'VD: 28' }
+  ];
 
   /**
    * 3 tiêu chí Admin đánh giá nhân viên trong ngày theo thang ABCD
@@ -144,25 +159,142 @@ window.ILoveData = (function () {
   }
 
   /* ==========================================================================
-   * CHECKLIST BITMASK & MÃ HÓA TƯƠNG THÍCH CỘT GHI CHÚ GOOGLE SHEETS CŨ
+   * QUẢN LÝ CẤU HÌNH ĐỘNG: CHECKLIST (+) & TRƯỜNG BÁO CÁO TUẦN (+)
    * ========================================================================== */
-  function idsToBitmask(checkedIds) {
-    const set = new Set(checkedIds || []);
-    let mask = 0;
-    CHECKLIST_ITEMS.forEach((item) => {
-      if (set.has(item.id)) mask |= (1 << item.bit);
-    });
-    return mask;
+  function ensureConfig(state) {
+    if (!state.config || typeof state.config !== 'object') {
+      state.config = {};
+    }
+    if (typeof state.config.defaultChecklistRequired !== 'boolean') {
+      state.config.defaultChecklistRequired = true;
+    }
+    if (!state.config.checklistMap || typeof state.config.checklistMap !== 'object') {
+      state.config.checklistMap = {};
+    }
+    if (!Array.isArray(state.config.checklistItems) || state.config.checklistItems.length === 0) {
+      state.config.checklistItems = DEFAULT_CHECKLIST_ITEMS.map((item) => ({
+        id: item.id,
+        group: item.group,
+        label: item.label
+      }));
+    }
+    if (!Array.isArray(state.config.weeklyReportFields) || state.config.weeklyReportFields.length === 0) {
+      state.config.weeklyReportFields = DEFAULT_WEEKLY_FIELDS.map((f) => Object.assign({}, f));
+    }
+    if (!state.evaluations || typeof state.evaluations !== 'object') {
+      state.evaluations = {};
+    }
+    if (!state.weeklyReports || typeof state.weeklyReports !== 'object') {
+      state.weeklyReports = {};
+    }
+    if (!Array.isArray(state.anonymousFeedbacks)) {
+      state.anonymousFeedbacks = [];
+    }
+    if (!Array.isArray(state.deletedAnonIds)) {
+      state.deletedAnonIds = [];
+    }
+    return state.config;
   }
 
-  function bitmaskToDetail(mask, exempt) {
+  function getChecklistItems(state) {
+    const cfg = ensureConfig(state);
+    return cfg.checklistItems;
+  }
+
+  function addChecklistItem(state, label, group) {
+    const cfg = ensureConfig(state);
+    const clean = String(label || '').trim();
+    if (!clean) return null;
+    const validGroup = CHECKLIST_GROUPS.some((g) => g.id === group) ? group : 'other';
+    const item = {
+      id: `cl_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}`,
+      group: validGroup,
+      label: clean
+    };
+    cfg.checklistItems.push(item);
+    cfg.updatedAt = Date.now();
+    return item;
+  }
+
+  function updateChecklistItem(state, id, newLabel, newGroup) {
+    const cfg = ensureConfig(state);
+    const target = cfg.checklistItems.find((i) => i.id === id);
+    if (!target) return false;
+    const clean = String(newLabel || '').trim();
+    if (clean) target.label = clean;
+    if (newGroup && CHECKLIST_GROUPS.some((g) => g.id === newGroup)) {
+      target.group = newGroup;
+    }
+    cfg.updatedAt = Date.now();
+    return true;
+  }
+
+  function removeChecklistItem(state, id) {
+    const cfg = ensureConfig(state);
+    if (cfg.checklistItems.length <= 1) return false;
+    const before = cfg.checklistItems.length;
+    cfg.checklistItems = cfg.checklistItems.filter((i) => i.id !== id);
+    if (cfg.checklistItems.length !== before) {
+      cfg.updatedAt = Date.now();
+      return true;
+    }
+    return false;
+  }
+
+  function getWeeklyReportFields(state) {
+    const cfg = ensureConfig(state);
+    return cfg.weeklyReportFields;
+  }
+
+  function addWeeklyReportField(state, label, type) {
+    const cfg = ensureConfig(state);
+    const clean = String(label || '').trim();
+    if (!clean) return null;
+    const fieldType = type === 'text' ? 'text' : 'number';
+    const field = {
+      id: `wf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}`,
+      label: clean,
+      type: fieldType,
+      placeholder: fieldType === 'number' ? 'Nhập số...' : 'Nhập nội dung...'
+    };
+    cfg.weeklyReportFields.push(field);
+    cfg.updatedAt = Date.now();
+    return field;
+  }
+
+  function updateWeeklyReportField(state, id, newLabel) {
+    const cfg = ensureConfig(state);
+    const target = cfg.weeklyReportFields.find((f) => f.id === id);
+    if (!target) return false;
+    const clean = String(newLabel || '').trim();
+    if (!clean) return false;
+    target.label = clean;
+    cfg.updatedAt = Date.now();
+    return true;
+  }
+
+  function removeWeeklyReportField(state, id) {
+    const cfg = ensureConfig(state);
+    if (cfg.weeklyReportFields.length <= 1) return false;
+    const before = cfg.weeklyReportFields.length;
+    cfg.weeklyReportFields = cfg.weeklyReportFields.filter((f) => f.id !== id);
+    if (cfg.weeklyReportFields.length !== before) {
+      cfg.updatedAt = Date.now();
+      return true;
+    }
+    return false;
+  }
+
+  /* ==========================================================================
+   * MÃ HÓA TIẾN TRÌNH HỌC TẬP + CHECKLIST ĐỘNG VÀO GHI CHÚ GOOGLE SHEETS
+   * ========================================================================== */
+  function legacyBitmaskToDetail(mask, exempt) {
     if (exempt) {
       return {
         hasChecklist: true,
         exempt: true,
-        mask: 0,
         doneCount: 0,
-        totalCount: CHECKLIST_ITEMS.length,
+        totalCount: DEFAULT_CHECKLIST_ITEMS.length,
         pct: 100,
         doneItems: [],
         missingItems: []
@@ -171,60 +303,92 @@ window.ILoveData = (function () {
     const safeMask = Number(mask) || 0;
     const doneItems = [];
     const missingItems = [];
-    CHECKLIST_ITEMS.forEach((item) => {
-      if ((safeMask & (1 << item.bit)) !== 0) doneItems.push(item);
-      else missingItems.push(item);
+    DEFAULT_CHECKLIST_ITEMS.forEach((item) => {
+      if ((safeMask & (1 << item.bit)) !== 0) doneItems.push({ id: item.id, label: item.label });
+      else missingItems.push({ id: item.id, label: item.label });
     });
-    const totalCount = CHECKLIST_ITEMS.length;
+    const totalCount = DEFAULT_CHECKLIST_ITEMS.length;
     const doneCount = doneItems.length;
-    const pct = Math.round((doneCount / totalCount) * 100);
     return {
       hasChecklist: true,
       exempt: false,
-      mask: safeMask,
       doneCount,
       totalCount,
-      pct,
+      pct: Math.round((doneCount / totalCount) * 100),
       doneItems,
       missingItems
     };
   }
 
-  /**
-   * Ghép thông tin Checklist dễ đọc cho file Excel/Google Sheet cũ + mã compact {#2K:...}
-   */
-  function encodeNoteWithChecklist(userNote, checkedIds, exempt) {
-    const clean = String(userNote || '').trim();
-    if (exempt) {
-      const meta = JSON.stringify({ ex: 1 });
-      const human = '[Checklist: Được miễn]';
-      return `${clean ? clean + ' | ' : ''}${human} {#2K:${meta}}`;
+  function encodeNoteWithChecklist(stateOrNote, arg2, arg3, arg4, arg5) {
+    // Hỗ trợ gọi kiểu mới: (state, userNote, lessonProgress, checkedIds, exempt)
+    // Và tương thích ngược kiểu cũ: (userNote, checkedIds, exempt)
+    let items = DEFAULT_CHECKLIST_ITEMS;
+    let userNote = '';
+    let lessonProgress = '';
+    let checkedIds = [];
+    let exempt = false;
+
+    if (stateOrNote && typeof stateOrNote === 'object' && !Array.isArray(stateOrNote)) {
+      items = getChecklistItems(stateOrNote);
+      userNote = arg2;
+      lessonProgress = arg3;
+      checkedIds = arg4;
+      exempt = Boolean(arg5);
+    } else {
+      userNote = stateOrNote;
+      checkedIds = arg2;
+      exempt = Boolean(arg3);
     }
-    const mask = idsToBitmask(checkedIds);
-    const detail = bitmaskToDetail(mask, false);
-    const missingNames = detail.missingItems.map((i) => i.label);
-    const human = missingNames.length === 0
-      ? `[Checklist: Đủ ${detail.doneCount}/${detail.totalCount}]`
-      : `[Checklist: ${detail.doneCount}/${detail.totalCount} - Chưa làm: ${missingNames.join(', ')}]`;
-    const meta = JSON.stringify({ cl: mask });
-    return `${clean ? clean + ' | ' : ''}${human} {#2K:${meta}}`;
+
+    const cleanNote = String(userNote || '').trim();
+    const cleanProg = String(lessonProgress || '').trim();
+    const parts = [];
+    if (cleanNote) parts.push(cleanNote);
+    if (cleanProg) parts.push(`[Tiến trình: ${cleanProg}]`);
+
+    if (exempt) {
+      parts.push('[Checklist: Được miễn]');
+      const meta = JSON.stringify({ v: 2, ex: 1, prog: cleanProg });
+      return `${parts.join(' | ')} {#2K:${meta}}`;
+    }
+
+    const set = new Set(checkedIds || []);
+    const doneLabels = [];
+    const missingLabels = [];
+    items.forEach((item) => {
+      if (set.has(item.id)) doneLabels.push(item.label);
+      else missingLabels.push(item.label);
+    });
+
+    const humanCl = missingLabels.length === 0
+      ? `[Checklist: Đủ ${doneLabels.length}/${items.length}]`
+      : `[Checklist: ${doneLabels.length}/${items.length} - Chưa làm: ${missingLabels.join(', ')}]`;
+    parts.push(humanCl);
+
+    const meta = JSON.stringify({
+      v: 2,
+      prog: cleanProg,
+      d: doneLabels.length,
+      t: items.length,
+      miss: missingLabels,
+      done: doneLabels
+    });
+    return `${parts.join(' | ')} {#2K:${meta}}`;
   }
 
-  /**
-   * Tách ghi chú gốc của nhân viên và khôi phục chi tiết 15 mục Checklist từ dữ liệu Google Sheet
-   */
   function parseNoteAndChecklist(rawNote) {
     const str = String(rawNote || '');
     const tagIdx = str.lastIndexOf('{#2K:');
     if (tagIdx === -1) {
       return {
         cleanNote: str.trim(),
+        lessonProgress: '',
         checklist: {
           hasChecklist: false,
           exempt: false,
-          mask: 0,
           doneCount: 0,
-          totalCount: CHECKLIST_ITEMS.length,
+          totalCount: DEFAULT_CHECKLIST_ITEMS.length,
           pct: null,
           doneItems: [],
           missingItems: []
@@ -241,30 +405,73 @@ window.ILoveData = (function () {
     }
 
     let before = str.slice(0, tagIdx).trim();
-    // Gỡ phần tóm tắt tự động "[Checklist: ...]" để không bị lặp trên giao diện web
-    before = before.replace(/\s*\|\s*\[Checklist:[^\]]*\]\s*$/, '').replace(/^\[Checklist:[^\]]*\]\s*$/, '').trim();
+    before = before
+      .replace(/\s*\|\s*\[Checklist:[^\]]*\]\s*$/, '')
+      .replace(/^\[Checklist:[^\]]*\]\s*$/, '')
+      .replace(/\s*\|\s*\[Tiến trình:[^\]]*\]\s*$/, '')
+      .replace(/^\[Tiến trình:[^\]]*\]\s*\|\s*/, '')
+      .replace(/^\[Tiến trình:[^\]]*\]\s*$/, '')
+      .trim();
+
+    if (parsedMeta && parsedMeta.v === 2) {
+      const lessonProgress = String(parsedMeta.prog || '').trim();
+      if (parsedMeta.ex === 1) {
+        return {
+          cleanNote: before,
+          lessonProgress,
+          checklist: {
+            hasChecklist: true,
+            exempt: true,
+            doneCount: 0,
+            totalCount: 0,
+            pct: 100,
+            doneItems: [],
+            missingItems: []
+          }
+        };
+      }
+      const doneItems = (parsedMeta.done || []).map((lbl, idx) => ({ id: `d_${idx}`, label: lbl }));
+      const missingItems = (parsedMeta.miss || []).map((lbl, idx) => ({ id: `m_${idx}`, label: lbl }));
+      const totalCount = Number(parsedMeta.t) || (doneItems.length + missingItems.length) || 1;
+      const doneCount = Number(parsedMeta.d != null ? parsedMeta.d : doneItems.length);
+      return {
+        cleanNote: before,
+        lessonProgress,
+        checklist: {
+          hasChecklist: true,
+          exempt: false,
+          doneCount,
+          totalCount,
+          pct: Math.round((doneCount / totalCount) * 100),
+          doneItems,
+          missingItems
+        }
+      };
+    }
 
     if (parsedMeta && parsedMeta.ex === 1) {
       return {
         cleanNote: before,
-        checklist: bitmaskToDetail(0, true)
+        lessonProgress: '',
+        checklist: legacyBitmaskToDetail(0, true)
       };
     }
     if (parsedMeta && typeof parsedMeta.cl === 'number') {
       return {
         cleanNote: before,
-        checklist: bitmaskToDetail(parsedMeta.cl, false)
+        lessonProgress: '',
+        checklist: legacyBitmaskToDetail(parsedMeta.cl, false)
       };
     }
 
     return {
       cleanNote: before,
+      lessonProgress: '',
       checklist: {
         hasChecklist: false,
         exempt: false,
-        mask: 0,
         doneCount: 0,
-        totalCount: CHECKLIST_ITEMS.length,
+        totalCount: DEFAULT_CHECKLIST_ITEMS.length,
         pct: null,
         doneItems: [],
         missingItems: []
@@ -277,8 +484,117 @@ window.ILoveData = (function () {
     const parsed = parseNoteAndChecklist(copy.rawNote != null ? copy.rawNote : copy.note);
     copy.rawNote = copy.rawNote != null ? copy.rawNote : (copy.note || '');
     copy.cleanNote = parsed.cleanNote;
+    copy.lessonProgress = parsed.lessonProgress || '';
     copy.checklist = parsed.checklist;
     return copy;
+  }
+
+  /* ==========================================================================
+   * BÁO CÁO TUẦN CỦA NHÂN SỰ & GÓP Ý ẨN DANH
+   * ========================================================================== */
+  function getWeeklyReportKey(weekStr, phone) {
+    return `${weekStr}__${normalizePhone(phone)}`;
+  }
+
+  function getMyWeeklyReport(state, weekStr, phone) {
+    ensureConfig(state);
+    return state.weeklyReports[getWeeklyReportKey(weekStr, phone)] || null;
+  }
+
+  function saveStaffWeeklyReport(state, user, weekStr, fieldValues, anonymousText) {
+    ensureConfig(state);
+    const p = normalizePhone(user.phone);
+    const key = getWeeklyReportKey(weekStr, p);
+    const fields = getWeeklyReportFields(state);
+    const labelsSnapshot = {};
+    fields.forEach((f) => {
+      labelsSnapshot[f.id] = f.label;
+    });
+
+    const record = {
+      key,
+      week: weekStr,
+      phone: p,
+      name: user.name,
+      role: user.role,
+      subject: user.subject,
+      values: Object.assign({}, fieldValues),
+      labelsSnapshot,
+      updatedAt: Date.now()
+    };
+    state.weeklyReports[key] = record;
+
+    // Lưu góp ý hoàn toàn ẩn danh (KHÔNG lưu tên, KHÔNG lưu SĐT, ID ngẫu nhiên độc lập)
+    let addedAnon = false;
+    const cleanAnon = String(anonymousText || '').trim();
+    if (cleanAnon) {
+      const now = new Date();
+      state.anonymousFeedbacks.unshift({
+        id: `ANON_${Math.random().toString(36).slice(2, 10)}_${now.getTime().toString(36).slice(-4)}`,
+        week: weekStr,
+        dateText: formatYMD(now),
+        message: cleanAnon,
+        createdAt: now.getTime()
+      });
+      if (state.anonymousFeedbacks.length > 150) {
+        state.anonymousFeedbacks = state.anonymousFeedbacks.slice(0, 150);
+      }
+      addedAnon = true;
+    }
+
+    return { record, addedAnon };
+  }
+
+  function getWeeklyReportsByWeek(state, weekStr) {
+    ensureConfig(state);
+    return Object.values(state.weeklyReports || {})
+      .filter((r) => r && r.week === weekStr)
+      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  }
+
+  function getAnonymousFeedbacks(state, weekStr) {
+    ensureConfig(state);
+    const delSet = new Set(state.deletedAnonIds || []);
+    return (state.anonymousFeedbacks || [])
+      .filter((fb) => fb && !delSet.has(fb.id) && (!weekStr || fb.week === weekStr))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  function deleteAnonymousFeedback(state, anonId) {
+    ensureConfig(state);
+    if (!state.deletedAnonIds.includes(anonId)) {
+      state.deletedAnonIds.push(anonId);
+    }
+    state.anonymousFeedbacks = (state.anonymousFeedbacks || []).filter((f) => f.id !== anonId);
+  }
+
+  function exportWeeklyReportsExcel(state, weekStr) {
+    const fields = getWeeklyReportFields(state);
+    const list = getWeeklyReportsByWeek(state, weekStr);
+    const exportRows = list.map((r) => {
+      const row = {
+        'Tuần': r.week,
+        'Số điện thoại': r.phone,
+        'Họ và tên': r.name,
+        'Chức vụ': r.role,
+        'Môn / Bộ phận': r.subject
+      };
+      fields.forEach((f) => {
+        row[f.label] = r.values && r.values[f.id] != null && r.values[f.id] !== '' ? r.values[f.id] : 0;
+      });
+      return row;
+    });
+
+    if (!exportRows.length) {
+      exportRows.push({ 'Thông báo': `Chưa có báo cáo tuần ${weekStr}` });
+    }
+
+    if (window.XLSX) {
+      const ws = window.XLSX.utils.json_to_sheet(exportRows);
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, 'BaoCaoTuan_2KEDU');
+      window.XLSX.writeFile(wb, `BaoCaoTuan_ILove2KEDU_${weekStr}.xlsx`);
+    }
   }
 
   /* ==========================================================================
@@ -372,24 +688,8 @@ window.ILoveData = (function () {
   }
 
   /* ==========================================================================
-   * CẤU HÌNH PHÂN QUYỀN CHECKLIST & TỌA ĐỘ 2KEDU (< 20M = ĐÃ ĐẾN 2KEDU)
+   * PHÂN QUYỀN CHECKLIST & TỌA ĐỘ 2KEDU (< 20M = ĐÃ ĐẾN 2KEDU)
    * ========================================================================== */
-  function ensureConfig(state) {
-    if (!state.config || typeof state.config !== 'object') {
-      state.config = {};
-    }
-    if (typeof state.config.defaultChecklistRequired !== 'boolean') {
-      state.config.defaultChecklistRequired = true;
-    }
-    if (!state.config.checklistMap || typeof state.config.checklistMap !== 'object') {
-      state.config.checklistMap = {};
-    }
-    if (!state.evaluations || typeof state.evaluations !== 'object') {
-      state.evaluations = {};
-    }
-    return state.config;
-  }
-
   function isChecklistRequired(state, phone) {
     const cfg = ensureConfig(state);
     const p = normalizePhone(phone);
@@ -408,12 +708,6 @@ window.ILoveData = (function () {
     cfg.updatedAt = Date.now();
   }
 
-  /**
-   * Tự động xác định tọa độ trung tâm 2KEDU:
-   * 1. Ưu tiên tọa độ do Admin ghim chính thức
-   * 2. Nếu chưa ghim, tự động lấy trung vị (median) tọa độ thực tế từ các lượt đã chấm công ở trung tâm
-   * 3. Fallback tọa độ mặc định
-   */
   function resolveCenterCoords(state) {
     const cfg = ensureConfig(state);
     if (cfg.centerPinned && typeof cfg.centerLat === 'number' && typeof cfg.centerLng === 'number') {
@@ -457,7 +751,7 @@ window.ILoveData = (function () {
   }
 
   /* ==========================================================================
-   * KHỞI TẠO & LƯU TRỮ LOCALSTORAGE (GIỮ NGUYÊN DỮ LIỆU CŨ)
+   * KHỞI TẠO & LƯU LOCALSTORAGE
    * ========================================================================== */
   function buildInitialState() {
     return {
@@ -466,9 +760,14 @@ window.ILoveData = (function () {
       accounts: [],
       checkins: [],
       evaluations: {},
+      weeklyReports: {},
+      anonymousFeedbacks: [],
+      deletedAnonIds: [],
       config: {
         defaultChecklistRequired: true,
         checklistMap: {},
+        checklistItems: DEFAULT_CHECKLIST_ITEMS.map((i) => ({ id: i.id, group: i.group, label: i.label })),
+        weeklyReportFields: DEFAULT_WEEKLY_FIELDS.map((f) => Object.assign({}, f)),
         centerLat: null,
         centerLng: null,
         centerPinned: false,
@@ -488,6 +787,9 @@ window.ILoveData = (function () {
         stateObj = Object.assign(base, parsed);
         stateObj.config = Object.assign(base.config, parsed.config || {});
         stateObj.evaluations = Object.assign({}, parsed.evaluations || {});
+        stateObj.weeklyReports = Object.assign({}, parsed.weeklyReports || {});
+        stateObj.anonymousFeedbacks = Array.isArray(parsed.anonymousFeedbacks) ? parsed.anonymousFeedbacks : [];
+        stateObj.deletedAnonIds = Array.isArray(parsed.deletedAnonIds) ? parsed.deletedAnonIds : [];
       }
     } catch (e) {
       console.warn('LocalStorage error:', e);
@@ -573,6 +875,16 @@ window.ILoveData = (function () {
     return Array.from(mergedMap.values());
   }
 
+  function countMyLateInWeek(state, phone, weekStr) {
+    const p = normalizePhone(phone);
+    if (!p) return 0;
+    return (state.checkins || []).filter((c) =>
+      normalizePhone(c.phone) === p &&
+      c.status === 'late' &&
+      isDateInPeriod(c.date, 'week', weekStr, '')
+    ).length;
+  }
+
   function buildReport(state, mode, weekStr, monthStr, scope, searchQuery) {
     ensureConfig(state);
     const periodCheckins = (state.checkins || []).filter((c) =>
@@ -603,14 +915,12 @@ window.ILoveData = (function () {
       const lateCount = myChecks.filter((c) => c.status === 'late').length;
       const rating = getBeeRating(totalSessions, lateCount);
 
-      // Tổng hợp Checklist
       let checklistCount = 0;
       let checklistDoneSum = 0;
       let checklistTotalPossible = 0;
       let missingTaskCount = 0;
       let exemptCount = 0;
 
-      // Tổng hợp Đánh giá ABCD
       const hygieneScores = [];
       const studentScores = [];
       const teacherScores = [];
@@ -684,7 +994,6 @@ window.ILoveData = (function () {
       };
     });
 
-    // Sắp xếp người có điểm ABCD cao và số buổi đi làm nhiều lên trước
     rows.sort((a, b) => {
       const sa = a.avgOverall != null ? a.avgOverall : -1;
       const sb = b.avgOverall != null ? b.avgOverall : -1;
@@ -715,9 +1024,6 @@ window.ILoveData = (function () {
     };
   }
 
-  /**
-   * Báo cáo chi tiết các mục Checklist nhân viên CHƯA LÀM cho Admin
-   */
   function buildMissingChecklistReport(state, filterDate, filterPhone) {
     const normFilterPhone = filterPhone ? normalizePhone(filterPhone) : '';
     const target = (state.checkins || []).filter((c) => {
@@ -747,6 +1053,7 @@ window.ILoveData = (function () {
           role: c.role,
           date: c.date,
           time: c.time,
+          lessonProgress: c.lessonProgress || '',
           doneCount: cl.doneCount,
           totalCount: cl.totalCount,
           missingItems: cl.missingItems
@@ -811,7 +1118,7 @@ window.ILoveData = (function () {
   }
 
   /* ==========================================================================
-   * ĐỒNG BỘ 2 CHIỀU GOOGLE SHEETS (GIỮ NGUYÊN FILE SHEETS CŨ, KHÔNG MẤT DỮ LIỆU)
+   * ĐỒNG BỘ 2 CHIỀU GOOGLE SHEETS (GIỮ NGUYÊN DỮ LIỆU CŨ)
    * ========================================================================== */
   async function fetchFromGoogleSheets(scriptUrl) {
     if (!scriptUrl || !scriptUrl.startsWith('http')) return null;
@@ -839,11 +1146,6 @@ window.ILoveData = (function () {
     return data;
   }
 
-  /**
-   * Nhập dữ liệu tải về từ Google Sheets:
-   * - Giữ toàn bộ tài khoản & lượt chấm công cũ
-   * - Đọc cấu hình phân quyền Checklist (__2K_CONFIG__) & bảng đánh giá ABCD (__2K_EVALS_*)
-   */
   function ingestRemoteData(state, remote, currentUser) {
     ensureConfig(state);
     if (remote && Array.isArray(remote.accounts)) {
@@ -858,27 +1160,12 @@ window.ILoveData = (function () {
       state.accounts = Array.from(map.values());
     }
 
-    if (remote && remote.config && typeof remote.config === 'object') {
-      if ((remote.config.updatedAt || 0) >= (state.config.updatedAt || 0)) {
-        state.config = Object.assign({}, state.config, remote.config);
-      }
-    }
-
-    if (remote && remote.evaluations && typeof remote.evaluations === 'object') {
-      Object.keys(remote.evaluations).forEach((cid) => {
-        const remEv = remote.evaluations[cid];
-        const locEv = state.evaluations[cid];
-        if (!locEv || (remEv.updatedAt || 0) >= (locEv.updatedAt || 0)) {
-          state.evaluations[cid] = remEv;
-        }
-      });
-    }
-
     if (remote && Array.isArray(remote.checkins)) {
       const normalCheckins = [];
       remote.checkins.forEach((row) => {
         const rid = String((row && row.id) || '');
         if (!rid) return;
+
         if (rid === META_CONFIG_ID) {
           try {
             const parsedCfg = JSON.parse(row.note || '{}');
@@ -888,6 +1175,7 @@ window.ILoveData = (function () {
           } catch (_) {}
           return;
         }
+
         if (rid.startsWith(META_EVAL_PREFIX)) {
           try {
             const parsedEvals = JSON.parse(row.note || '{}');
@@ -901,16 +1189,51 @@ window.ILoveData = (function () {
           } catch (_) {}
           return;
         }
+
+        if (rid.startsWith(META_WREP_PREFIX)) {
+          try {
+            const parsedReps = JSON.parse(row.note || '{}');
+            Object.keys(parsedReps).forEach((rKey) => {
+              const remRep = parsedReps[rKey];
+              const locRep = state.weeklyReports[rKey];
+              if (remRep && (!locRep || (remRep.updatedAt || 0) >= (locRep.updatedAt || 0))) {
+                state.weeklyReports[rKey] = remRep;
+              }
+            });
+          } catch (_) {}
+          return;
+        }
+
+        if (rid === META_ANON_ID) {
+          try {
+            const parsedAnon = JSON.parse(row.note || '{}');
+            const remDeleted = Array.isArray(parsedAnon.deletedIds) ? parsedAnon.deletedIds : [];
+            const mergedDeleted = Array.from(new Set((state.deletedAnonIds || []).concat(remDeleted)));
+            state.deletedAnonIds = mergedDeleted;
+            const delSet = new Set(mergedDeleted);
+
+            const mapAnon = new Map();
+            (state.anonymousFeedbacks || []).forEach((f) => {
+              if (f && f.id && !delSet.has(f.id)) mapAnon.set(f.id, f);
+            });
+            (parsedAnon.items || []).forEach((f) => {
+              if (f && f.id && !delSet.has(f.id)) mapAnon.set(f.id, f);
+            });
+            state.anonymousFeedbacks = Array.from(mapAnon.values())
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+              .slice(0, 150);
+          } catch (_) {}
+          return;
+        }
+
         normalCheckins.push(hydrateCheckin(row));
       });
       state.checkins = normalCheckins;
     }
+
+    ensureConfig(state);
   }
 
-  /**
-   * Đồng bộ một bản ghi cấu hình / đánh giá ABCD lên Google Sheets hiện tại
-   * (Hoạt động tương thích 100% với cả Apps Script cũ lẫn mới, không tạo tài khoản rác)
-   */
   async function upsertMetaRowOnSheets(scriptUrl, metaId, jsonObj) {
     if (!scriptUrl || !scriptUrl.startsWith('http')) return;
     try {
@@ -929,7 +1252,7 @@ window.ILoveData = (function () {
         status: 'on_time',
         lat: '',
         lng: '',
-        locationText: 'Đồng bộ cấu hình & đánh giá ABCD',
+        locationText: 'Đồng bộ dữ liệu mở rộng ILove2KEDU',
         mapsUrl: '',
         photoUrl: '',
         note: JSON.stringify(jsonObj)
@@ -939,6 +1262,7 @@ window.ILoveData = (function () {
 
   async function syncConfigToCloud(state) {
     if (!state.sheetsUrl) return;
+    ensureConfig(state);
     await upsertMetaRowOnSheets(state.sheetsUrl, META_CONFIG_ID, state.config);
   }
 
@@ -951,7 +1275,6 @@ window.ILoveData = (function () {
         monthPayload[c.id] = state.evaluations[c.id];
       }
     });
-    // Bao gồm cả các evaluation mới vừa chấm nếu chưa lọc theo tháng
     Object.keys(state.evaluations).forEach((cid) => {
       const ev = state.evaluations[cid];
       if (ev && ev.ym === ym) {
@@ -961,10 +1284,36 @@ window.ILoveData = (function () {
     await upsertMetaRowOnSheets(state.sheetsUrl, `${META_EVAL_PREFIX}${ym}`, monthPayload);
   }
 
+  async function syncWeeklyReportToCloud(state, weekStr, includeAnon) {
+    if (!state.sheetsUrl) return;
+    ensureConfig(state);
+    const weekPayload = {};
+    Object.keys(state.weeklyReports).forEach((k) => {
+      const r = state.weeklyReports[k];
+      if (r && r.week === weekStr) {
+        weekPayload[k] = r;
+      }
+    });
+    await upsertMetaRowOnSheets(state.sheetsUrl, `${META_WREP_PREFIX}${weekStr}`, weekPayload);
+
+    if (includeAnon) {
+      await syncAnonFeedbackToCloud(state);
+    }
+  }
+
+  async function syncAnonFeedbackToCloud(state) {
+    if (!state.sheetsUrl) return;
+    ensureConfig(state);
+    await upsertMetaRowOnSheets(state.sheetsUrl, META_ANON_ID, {
+      items: (state.anonymousFeedbacks || []).slice(0, 150),
+      deletedIds: (state.deletedAnonIds || []).slice(-200)
+    });
+  }
+
   return {
     CHECKLIST_GROUPS,
-    CHECKLIST_ITEMS,
-    FULL_CHECKLIST_MASK,
+    DEFAULT_CHECKLIST_ITEMS,
+    DEFAULT_WEEKLY_FIELDS,
     EVAL_CRITERIA,
     GRADE_POINTS,
     normalizePhone,
@@ -974,9 +1323,24 @@ window.ILoveData = (function () {
     verifyAdminPassword,
     getISOWeekString,
     getWeekRange,
+    getChecklistItems,
+    addChecklistItem,
+    updateChecklistItem,
+    removeChecklistItem,
+    getWeeklyReportFields,
+    addWeeklyReportField,
+    updateWeeklyReportField,
+    removeWeeklyReportField,
     encodeNoteWithChecklist,
     parseNoteAndChecklist,
     hydrateCheckin,
+    getMyWeeklyReport,
+    saveStaffWeeklyReport,
+    getWeeklyReportsByWeek,
+    getAnonymousFeedbacks,
+    deleteAnonymousFeedback,
+    exportWeeklyReportsExcel,
+    countMyLateInWeek,
     getPayrollBadge,
     getSingleEvalSummary,
     isChecklistRequired,
@@ -992,6 +1356,8 @@ window.ILoveData = (function () {
     pushToGoogleSheets,
     ingestRemoteData,
     syncConfigToCloud,
-    syncEvaluationToCloud
+    syncEvaluationToCloud,
+    syncWeeklyReportToCloud,
+    syncAnonFeedbackToCloud
   };
 })();

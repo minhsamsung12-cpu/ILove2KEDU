@@ -1,6 +1,7 @@
 /**
- * ILove2KEDU v2.0 App Controller
- * Tối ưu điện thoại • Checklist 15 mục • Admin Đánh giá ABCD & Huy hiệu Lương • Định vị < 20m = Đã đến 2KEDU
+ * ILove2KEDU v2.1 App Controller
+ * Tối ưu điện thoại • Khóa Tiến trình học tập trước khi tick Checklist (+)
+ * Báo cáo Tuần nhân sự + Góp ý ẩn danh (+) • Admin ABCD & Huy hiệu Lương • GPS < 20m = Đã đến 2KEDU
  */
 (function () {
   const Data = window.ILoveData;
@@ -10,11 +11,12 @@
   let state = Data.load();
   let currentGps = null;
   let capturedPhotoUrl = '';
-  let reportMode = 'month'; // Mặc định mở tab Theo Tháng để xem Huy hiệu Lương ABCD ngay
+  let reportMode = 'month';
   let isAdminUnlocked = false;
   let activeAdminTab = 'evaluate';
 
-  // Trạng thái Checklist hiện tại của nhân viên trên trang chủ
+  // Trạng thái Tiến trình học tập & Checklist hiện tại trên trang chủ
+  let currentLessonProgress = '';
   let selectedChecklistIds = new Set();
   let optionalChecklistOpened = false;
   let syncEvalTimer = null;
@@ -97,7 +99,7 @@
     const copyBtn = $('btnCopyShareLink');
     if (statusEl) {
       statusEl.innerHTML = connected
-        ? '<strong style="color:var(--emerald-dark);">🟢 Đang giữ nguyên liên kết với file Google Sheets chung!</strong> Dữ liệu cũ, Checklist & Đánh giá ABCD tự động đồng bộ đa thiết bị.'
+        ? '<strong style="color:var(--emerald-dark);">🟢 Đang giữ nguyên liên kết với file Google Sheets chung!</strong> Dữ liệu cũ, Checklist (+), Báo cáo Tuần (+) & Đánh giá ABCD tự động đồng bộ đa thiết bị.'
         : '<strong style="color:var(--amber-dark);">🟡 Chưa kết nối Google Sheets!</strong> Hiện chỉ lưu trên trình duyệt máy này.';
     }
     if (copyBtn) {
@@ -118,16 +120,22 @@
         Data.ingestRemoteData(state, remote, getCurrentUser());
         Data.save(state);
 
-        // Cập nhật lại khoảng cách 20m tới 2KEDU nếu tọa độ gốc vừa đồng bộ về
         if (currentGps) {
           currentGps = TM.applyCenterProximity(currentGps, Data.resolveCenterCoords(state));
           renderGpsUI();
         }
 
+        // Loại bỏ những ID checklist đã bị Admin xóa (nếu có)
+        const activeIds = new Set(Data.getChecklistItems(state).map((i) => i.id));
+        Array.from(selectedChecklistIds).forEach((id) => {
+          if (!activeIds.has(id)) selectedChecklistIds.delete(id);
+        });
+
         renderQuickAccounts();
         renderChecklistUI();
         renderMyRecentFeed();
         renderReports();
+        renderStaffWeeklyForm();
         renderMembersTable();
         populateStaffFilters();
         if (isAdminUnlocked) {
@@ -162,6 +170,7 @@
     optionalChecklistOpened = false;
     updateSyncStatusUI();
     renderProfileUI();
+    renderStaffWeeklyForm();
     renderChecklistUI();
     renderMyRecentFeed();
     renderReports();
@@ -265,11 +274,51 @@
   }
 
   /* ==========================================================================
-   * 3. CHECKLIST 15 MỤC "BUỔI TRƯỚC BẠN ĐÃ?" (TRANG CHỦ & MODAL KHI ẤN ĐIỂM DANH)
+   * 3. KHÓA ĐIỀN TIẾN TRÌNH HỌC TẬP TRƯỚC KHI TICK CHECKLIST ĐỘNG
    * ========================================================================== */
+  function updateProgressGateVisuals() {
+    const hasProg = currentLessonProgress.trim().length > 0;
+
+    if (document.activeElement !== $('homeLessonProgress')) {
+      $('homeLessonProgress').value = currentLessonProgress;
+    }
+    if (document.activeElement !== $('modalLessonProgress')) {
+      $('modalLessonProgress').value = currentLessonProgress;
+    }
+
+    $('homeProgressBox').classList.toggle('unlocked', hasProg);
+    const modalBox = $('modalLessonProgress').closest('.lesson-progress-box');
+    if (modalBox) modalBox.classList.toggle('unlocked', hasProg);
+
+    $('homeChecklistGroups').classList.toggle('is-locked', !hasProg);
+    $('modalChecklistGroups').classList.toggle('is-locked', !hasProg);
+
+    const unlockedMsg = '🔓 Đã điền tiến trình học tập — mời bạn tick các đầu việc đã làm bên dưới!';
+    const lockedMsg = '🔒 Hãy điền bài đang học đến ở ô trên trước để mở khóa tick Checklist.';
+
+    $('homeProgressGateHint').className = `progress-gate-hint ${hasProg ? 'unlocked' : 'locked'}`;
+    $('homeProgressGateHint').textContent = hasProg ? unlockedMsg : lockedMsg;
+    $('modalProgressGateHint').className = `progress-gate-hint ${hasProg ? 'unlocked' : 'locked'}`;
+    $('modalProgressGateHint').textContent = hasProg ? unlockedMsg : lockedMsg;
+  }
+
+  function ensureProgressBeforeTick() {
+    if (currentLessonProgress.trim().length > 0) return true;
+    toast('📖 Vui lòng điền Tiến trình bài đang học đến trước khi tick Checklist!', 'warning');
+    const modalOpen = $('checklistModal').classList.contains('open');
+    const targetInput = modalOpen ? $('modalLessonProgress') : $('homeLessonProgress');
+    if (targetInput) {
+      targetInput.focus();
+      targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return false;
+  }
+
   function buildChecklistGroupsHtml() {
+    const allItems = Data.getChecklistItems(state);
     return Data.CHECKLIST_GROUPS.map((grp) => {
-      const grpItems = Data.CHECKLIST_ITEMS.filter((i) => i.group === grp.id);
+      const grpItems = allItems.filter((i) => i.group === grp.id);
+      if (!grpItems.length) return '';
       const doneInGrp = grpItems.filter((i) => selectedChecklistIds.has(i.id)).length;
       return `
         <div class="cl-group-box cl-group-${esc(grp.id)}">
@@ -308,28 +357,36 @@
       homeCard.style.display = 'block';
     }
 
-    const total = Data.CHECKLIST_ITEMS.length;
+    const activeItems = Data.getChecklistItems(state);
+    const activeIdSet = new Set(activeItems.map((i) => i.id));
+    Array.from(selectedChecklistIds).forEach((id) => {
+      if (!activeIdSet.has(id)) selectedChecklistIds.delete(id);
+    });
+
+    const total = activeItems.length || 1;
     const done = selectedChecklistIds.size;
     const pct = Math.round((done / total) * 100);
-    const allSelected = done === total;
+    const allSelected = done === activeItems.length && activeItems.length > 0;
 
     const html = buildChecklistGroupsHtml();
     $('homeChecklistGroups').innerHTML = html;
     $('modalChecklistGroups').innerHTML = html;
 
     $('homeClProgressBar').style.width = `${pct}%`;
-    $('homeClProgressText').textContent = `${done}/${total} hoàn thành (${pct}%)`;
+    $('homeClProgressText').textContent = `${done}/${activeItems.length} hoàn thành (${pct}%)`;
     $('modalClProgressBar').style.width = `${pct}%`;
-    $('modalClProgressText').textContent = `${done}/${total} hoàn thành (${pct}%)`;
+    $('modalClProgressText').textContent = `${done}/${activeItems.length} hoàn thành (${pct}%)`;
 
     $('btnHomeToggleAllChecklist').textContent = allSelected ? 'Bỏ chọn hết' : 'Chọn tất cả';
     $('btnModalToggleAllChecklist').textContent = allSelected ? 'Bỏ chọn hết' : 'Chọn tất cả';
 
-    const missingItems = Data.CHECKLIST_ITEMS.filter((i) => !selectedChecklistIds.has(i.id));
+    updateProgressGateVisuals();
+
+    const missingItems = activeItems.filter((i) => !selectedChecklistIds.has(i.id));
     const noticeEl = $('modalMissingNotice');
     if (missingItems.length === 0) {
       noticeEl.className = 'missing-live-notice all-good';
-      noticeEl.innerHTML = '🎉 Tuyệt vời! Bạn đã hoàn thành đầy đủ 15/15 đầu việc buổi trước.';
+      noticeEl.innerHTML = `🎉 Tuyệt vời! Bạn đã hoàn thành đủ ${activeItems.length}/${activeItems.length} đầu việc.`;
     } else {
       const previewMissing = missingItems.slice(0, 4).map((i) => i.label).join(', ');
       const more = missingItems.length > 4 ? ` và ${missingItems.length - 4} mục khác` : '';
@@ -339,6 +396,7 @@
   }
 
   function toggleChecklistItem(itemId) {
+    if (!ensureProgressBeforeTick()) return;
     if (selectedChecklistIds.has(itemId)) {
       selectedChecklistIds.delete(itemId);
     } else {
@@ -348,10 +406,12 @@
   }
 
   function toggleAllChecklist() {
-    if (selectedChecklistIds.size === Data.CHECKLIST_ITEMS.length) {
+    if (!ensureProgressBeforeTick()) return;
+    const items = Data.getChecklistItems(state);
+    if (selectedChecklistIds.size === items.length) {
       selectedChecklistIds.clear();
     } else {
-      Data.CHECKLIST_ITEMS.forEach((i) => selectedChecklistIds.add(i.id));
+      items.forEach((i) => selectedChecklistIds.add(i.id));
     }
     renderChecklistUI();
   }
@@ -407,11 +467,6 @@
     toast('Đã chụp ảnh Timemark!', 'success');
   }
 
-  /**
-   * Khi nhân viên bấm "Ấn Điểm Danh Ngay":
-   * - Nếu thuộc nhóm Phải tick Checklist: bật Bottom-Sheet xác nhận "Checklist: Buổi trước bạn đã?"
-   * - Nếu được Admin cho phép bỏ qua: gửi điểm danh ngay lập tức!
-   */
   function handlePressCheckinBtn() {
     const user = getCurrentUser();
     if (!user) return;
@@ -430,10 +485,12 @@
     if (required || optionalChecklistOpened) {
       renderChecklistUI();
       $('checklistModal').classList.add('open');
+      if (!currentLessonProgress.trim()) {
+        setTimeout(() => $('modalLessonProgress').focus(), 120);
+      }
       return;
     }
 
-    // Nhân viên được miễn Checklist -> gửi luôn
     executeCheckinSubmit(true);
   }
 
@@ -441,15 +498,26 @@
     const user = getCurrentUser();
     if (!user || !capturedPhotoUrl || !currentGps) return;
 
+    if (!isExempt && !currentLessonProgress.trim()) {
+      toast('📖 Vui lòng điền Tiến trình học tập (bài đang học đến) trước khi xác nhận!', 'error');
+      $('modalLessonProgress').focus();
+      return;
+    }
+
     $('checklistModal').classList.remove('open');
 
-    // Đảm bảo kiểm tra lại khoảng cách 20m lần cuối
     const checkedGps = TM.applyCenterProximity(currentGps, Data.resolveCenterCoords(state));
     const finalLocationText = checkedGps.isAt2KEdu ? 'Đã đến 2KEDU' : checkedGps.locationText;
 
     const userCleanNote = $('checkinNote').value.trim();
     const checkedArray = Array.from(selectedChecklistIds);
-    const encodedNote = Data.encodeNoteWithChecklist(userCleanNote, checkedArray, Boolean(isExempt));
+    const encodedNote = Data.encodeNoteWithChecklist(
+      state,
+      userCleanNote,
+      currentLessonProgress.trim(),
+      checkedArray,
+      Boolean(isExempt)
+    );
 
     const now = new Date();
     const rawRecord = {
@@ -493,6 +561,7 @@
       Data.save(state);
 
       $('checkinNote').value = '';
+      currentLessonProgress = '';
       selectedChecklistIds.clear();
       optionalChecklistOpened = false;
       resetCameraToIdle();
@@ -506,6 +575,7 @@
       state.checkins.unshift(hydrated);
       Data.save(state);
       $('checkinNote').value = '';
+      currentLessonProgress = '';
       selectedChecklistIds.clear();
       resetCameraToIdle();
       renderChecklistUI();
@@ -519,7 +589,7 @@
   }
 
   /* ==========================================================================
-   * 5. HỒ SƠ & LỊCH SỬ CÁ NHÂN TRANG CHỦ
+   * 5. HỒ SƠ, BÁO CÁO TUẦN Ở TAB TÀI KHOẢN & LỊCH SỬ CÁ NHÂN
    * ========================================================================== */
   function renderProfileUI() {
     const user = getCurrentUser();
@@ -537,6 +607,76 @@
     $('profRole').value = user.role;
     $('profSubject').value = user.subject;
     $('profAge').value = user.age || 22;
+  }
+
+  function renderStaffWeeklyForm() {
+    const user = getCurrentUser();
+    if (!user) return;
+    const weekStr = $('staffWeeklyWeekInput').value || Data.getISOWeekString(new Date());
+    const fields = Data.getWeeklyReportFields(state);
+    const existing = Data.getMyWeeklyReport(state, weekStr, user.phone);
+
+    const badgeEl = $('staffWeeklyStatusBadge');
+    if (existing) {
+      badgeEl.className = 'badge badge-on_time';
+      badgeEl.textContent = '✅ Đã nộp tuần này';
+      $('btnSubmitWeeklyReport').textContent = '🔄 Cập nhật Báo cáo Tuần';
+    } else {
+      badgeEl.className = 'badge badge-bee-warn';
+      badgeEl.textContent = '⏳ Chưa nộp tuần này';
+      $('btnSubmitWeeklyReport').textContent = '📨 Gửi Báo cáo Tuần';
+    }
+
+    const autoLate = Data.countMyLateInWeek(state, user.phone, weekStr);
+
+    $('staffWeeklyDynamicFields').innerHTML = fields.map((f) => {
+      let val = '';
+      if (existing && existing.values && existing.values[f.id] != null) {
+        val = existing.values[f.id];
+      } else if (!existing && f.id === 'late_sessions' && autoLate > 0) {
+        val = autoLate;
+      }
+      const isNum = f.type !== 'text';
+      return `
+        <div class="weekly-field-item">
+          <label class="form-label" for="wfInput_${esc(f.id)}">${esc(f.label)}:</label>
+          <input
+            id="wfInput_${esc(f.id)}"
+            data-wf-input="${esc(f.id)}"
+            type="${isNum ? 'number' : 'text'}"
+            ${isNum ? 'inputmode="numeric" min="0"' : ''}
+            class="form-control"
+            value="${esc(val)}"
+            placeholder="${esc(f.placeholder || (isNum ? '0' : 'Nhập...'))}"
+            required
+          />
+        </div>
+      `;
+    }).join('');
+
+    // Hiển thị các tuần gần đây chính nhân viên này đã nộp
+    const myHistory = Object.values(state.weeklyReports || {})
+      .filter((r) => r && Data.normalizePhone(r.phone) === Data.normalizePhone(user.phone))
+      .sort((a, b) => String(b.week || '').localeCompare(String(a.week || '')))
+      .slice(0, 3);
+
+    if (!myHistory.length) {
+      $('myWeeklyHistoryBox').innerHTML = '';
+    } else {
+      $('myWeeklyHistoryBox').innerHTML = `
+        <div style="border-top:1px solid var(--border-soft); padding-top:11px;">
+          <div style="font-size:12.5px; font-weight:800; color:var(--muted); margin-bottom:7px;">📌 Báo cáo tuần bạn đã gửi gần đây:</div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            ${myHistory.map((h) => `
+              <div class="admin-cl-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <strong>📅 ${esc(Data.getWeekRange(h.week).label)}</strong>
+                <span class="badge badge-on_time">Đã lưu (${Object.keys(h.values || {}).length} chỉ tiêu)</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
   }
 
   function renderChecklistMiniTag(c) {
@@ -579,6 +719,7 @@
               </div>
               ${getStatusBadge(c.status)}
             </div>
+            ${c.lessonProgress ? `<div class="progress-pill-tag">📖 Tiến trình: ${esc(c.lessonProgress)}</div>` : ''}
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">
               ${renderChecklistMiniTag(c)}
               ${evSum ? `<span class="badge ${evSum.badge.cls}">⭐ Admin chấm: Hạng ${evSum.grade}</span>` : ''}
@@ -592,7 +733,7 @@
   }
 
   /* ==========================================================================
-   * 6. BÁO CÁO CUỐI THÁNG & HUY HIỆU LƯƠNG ABCD (THẺ MOBILE + BẢNG DESKTOP)
+   * 6. BÁO CÁO CUỐI THÁNG & HUY HIỆU LƯƠNG ABCD
    * ========================================================================== */
   function renderReports() {
     const weekStr = $('repWeekInput').value;
@@ -620,7 +761,6 @@
       return;
     }
 
-    // 1. Giao diện Thẻ tối ưu cho Điện thoại
     $('reportMobileCards').innerHTML = report.rows.map((r) => {
       const clText = r.checklistPct != null
         ? `${r.checklistPct}% hoàn thành (${r.missingTaskCount} mục thiếu)`
@@ -669,12 +809,11 @@
               ${getGradeChipHtml(r.letterTeacher)}
             </div>
           </div>
-          ${r.avgOverall != null ? `<div class="muted" style="text-align:right; margin-top:7px; font-size:11.5px;">Điểm TB tháng: <strong>${r.avgOverall}/4.0</strong> (${r.evalSessionCount} buổi được chấm)</div>` : ''}
+          ${r.avgOverall != null ? `<div class="muted" style="text-align:right; margin-top:7px; font-size:11.5px;">Điểm TB: <strong>${r.avgOverall}/4.0</strong> (${r.evalSessionCount} buổi được chấm)</div>` : ''}
         </div>
       `;
     }).join('');
 
-    // 2. Bảng đầy đủ cho Màn hình lớn (PC / Tablet ngang)
     $('reportTableBody').innerHTML = report.rows.map((r) => {
       const clCell = r.checklistPct != null
         ? `
@@ -707,7 +846,7 @@
   }
 
   /* ==========================================================================
-   * 7. QUẢN TRỊ VIÊN ADMIN: CHẤM ABCD, BÁO CÁO CHƯA LÀM, PHÂN QUYỀN & GPS 20M
+   * 7. QUẢN TRỊ VIÊN ADMIN: ABCD, CHECKLIST (+), BÁO CÁO TUẦN (+) & GPS 20M
    * ========================================================================== */
   function populateStaffFilters() {
     const accounts = Data.getAllMergedAccounts(state);
@@ -738,20 +877,26 @@
     if (!isAdminUnlocked) return;
     renderAdminFeed();
     renderAdminChecklistAndPermissions();
+    renderAdminWeeklyAndAnon();
     renderAdminSettings();
   }
 
   function renderAdminChecklistBox(c) {
+    const progHtml = c.lessonProgress
+      ? `<div style="margin-bottom:6px;"><span class="progress-pill-tag">📖 Tiến trình học tập: ${esc(c.lessonProgress)}</span></div>`
+      : '';
+
     const cl = c.checklist;
     if (!cl || !cl.hasChecklist) {
-      return `<div class="admin-cl-box"><span class="muted">📋 Lượt điểm danh cũ (trước khi áp dụng Checklist 15 mục)</span></div>`;
+      return `<div class="admin-cl-box">${progHtml}<span class="muted">📋 Lượt điểm danh cũ (trước khi áp dụng Checklist)</span></div>`;
     }
     if (cl.exempt) {
-      return `<div class="admin-cl-box"><span class="badge badge-early">⏭️ Nhân viên được Admin miễn tick Checklist</span></div>`;
+      return `<div class="admin-cl-box">${progHtml}<span class="badge badge-early">⏭️ Nhân viên được Admin miễn tick Checklist</span></div>`;
     }
     if (cl.missingItems.length === 0) {
       return `
         <div class="admin-cl-box cl-ok">
+          ${progHtml}
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
             <strong style="color:var(--emerald-dark);">✅ Checklist buổi trước: Hoàn thành đủ ${cl.doneCount}/${cl.totalCount} mục</strong>
             <button type="button" class="btn btn-ghost btn-xs" data-toggle-cl-detail="${esc(c.id)}">Xem chi tiết</button>
@@ -765,6 +910,7 @@
 
     return `
       <div class="admin-cl-box cl-missing">
+        ${progHtml}
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
           <strong style="color:#be123c;">⚠️ Đã làm ${cl.doneCount}/${cl.totalCount} • Chưa làm ${cl.missingItems.length} mục:</strong>
           ${cl.doneItems.length ? `<button type="button" class="btn btn-ghost btn-xs" data-toggle-cl-detail="${esc(c.id)}">Xem ${cl.doneCount} mục đã làm</button>` : ''}
@@ -811,7 +957,6 @@
       return `
         <div class="admin-eval-card">
           <div class="admin-eval-grid">
-            <!-- BÊN TRÁI: THÔNG TIN CHẤM CÔNG + ẢNH + CHECKLIST CHƯA LÀM -->
             <div class="admin-checkin-side">
               <div class="admin-photo-row">
                 <img class="admin-thumb" src="${esc(c.photoUrl)}" alt="Ảnh" data-photo-id="${esc(c.id)}" />
@@ -843,7 +988,6 @@
               ${renderAdminChecklistBox(c)}
             </div>
 
-            <!-- BÊN PHẢI: ĐÁNH GIÁ NHÂN VIÊN TRONG NGÀY THEO ABCD -->
             <div class="abcd-panel">
               <div class="abcd-panel-head">
                 <span class="abcd-panel-title">⭐ Đánh giá nhân viên (ABCD)</span>
@@ -895,7 +1039,6 @@
     if (!rec) return;
 
     const existing = state.evaluations[checkinId] || {};
-    // Bấm lại cùng chữ cái đang chọn sẽ bỏ chọn, bấm chữ khác sẽ cập nhật
     const nextVal = existing[critKey] === gradeLetter ? '' : gradeLetter;
     const commentInput = $(`evalComment-${checkinId}`);
 
@@ -911,7 +1054,6 @@
     renderMyRecentFeed();
     renderReports();
 
-    // Gom các thao tác bấm liên tiếp trong 1.2s để đồng bộ mượt lên Google Sheets
     clearTimeout(syncEvalTimer);
     const targetDate = rec.date;
     syncEvalTimer = setTimeout(async () => {
@@ -949,6 +1091,27 @@
   function renderAdminChecklistAndPermissions() {
     if (!isAdminUnlocked) return;
 
+    // 0. Trình quản lý dấu (+) tự thêm / sửa / xóa mục Checklist
+    const items = Data.getChecklistItems(state);
+    const groupMap = {};
+    Data.CHECKLIST_GROUPS.forEach((g) => { groupMap[g.id] = `${g.icon} ${g.title}`; });
+
+    $('adminChecklistBuilderList').innerHTML = items.map((item, idx) => `
+      <div class="builder-row">
+        <div class="builder-row-left">
+          <span class="badge badge-neutral">${idx + 1}</span>
+          <div>
+            <div class="builder-row-title">${esc(item.label)}</div>
+            <div class="muted" style="font-size:11px;">${esc(groupMap[item.group] || '📌 Công việc bổ sung')}</div>
+          </div>
+        </div>
+        <div class="builder-row-actions">
+          <button type="button" class="btn btn-soft btn-xs" data-edit-cl-id="${esc(item.id)}" title="Sửa tên việc">✏️</button>
+          <button type="button" class="btn btn-outline btn-xs" data-del-cl-id="${esc(item.id)}" title="Xóa việc này">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+
     // 1. Báo cáo mục chưa làm
     const mDate = $('missingFilterDate').value;
     const mStaff = $('missingFilterStaff').value;
@@ -961,7 +1124,7 @@
       </div>
       <div class="ms-pill-box">
         <strong style="color:var(--emerald-dark);">${mRep.fullSessions}</strong>
-        <span>Đủ 15/15 mục</span>
+        <span>Đủ 100% mục</span>
       </div>
       <div class="ms-pill-box">
         <strong style="color:var(--red);">${mRep.incompleteSessions}</strong>
@@ -994,6 +1157,7 @@
             </div>
             <span class="badge badge-late">Chưa làm ${item.missingItems.length}/${item.totalCount} mục</span>
           </div>
+          ${item.lessonProgress ? `<div class="progress-pill-tag" style="margin-top:6px;">📖 Tiến trình: ${esc(item.lessonProgress)}</div>` : ''}
           <div class="missing-tags-wrap">
             ${item.missingItems.map((m) => `<span class="missing-tag">❌ ${esc(m.label)}</span>`).join('')}
           </div>
@@ -1026,6 +1190,79 @@
         </div>
       `;
     }).join('');
+  }
+
+  /* ==========================================================================
+   * ADMIN SUB-TAB 3: BÁO CÁO TUẦN NHÂN SỰ, GÓP Ý ẨN DANH & NÚT (+) THÊM MỤC
+   * ========================================================================== */
+  function renderAdminWeeklyAndAnon() {
+    if (!isAdminUnlocked) return;
+    const weekStr = $('adminWeeklyFilterInput').value || Data.getISOWeekString(new Date());
+    const fields = Data.getWeeklyReportFields(state);
+    const reports = Data.getWeeklyReportsByWeek(state, weekStr);
+
+    if (!reports.length) {
+      $('adminWeeklyReportsList').innerHTML = `<div class="empty">Chưa có nhân sự nào gửi Báo cáo Tuần cho <strong>${esc(Data.getWeekRange(weekStr).label)}</strong>.</div>`;
+    } else {
+      $('adminWeeklyReportsList').innerHTML = reports.map((r) => `
+        <div class="wrep-admin-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong style="font-size:15px;">${esc(r.name)}</strong>
+              <span class="muted">(${esc(r.phone)})</span>
+              <div class="muted">${esc(r.role)} • ${esc(r.subject)}</div>
+            </div>
+            <span class="badge badge-early">${esc(r.week)}</span>
+          </div>
+
+          <div class="wrep-metrics-grid">
+            ${fields.map((f) => {
+              const v = r.values && r.values[f.id] != null && r.values[f.id] !== '' ? r.values[f.id] : '—';
+              return `
+                <div class="wrep-metric-pill">
+                  <small>${esc(f.label)}</small>
+                  <strong>${esc(v)}</strong>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Hòm thư Góp ý Ẩn danh
+    const allWeeks = $('adminAnonAllWeeksCheck').checked;
+    const feedbacks = Data.getAnonymousFeedbacks(state, allWeeks ? '' : weekStr);
+    if (!feedbacks.length) {
+      $('adminAnonFeedbackList').innerHTML = '<div class="empty">Chưa có góp ý ẩn danh nào trong hòm thư.</div>';
+    } else {
+      $('adminAnonFeedbackList').innerHTML = feedbacks.map((fb) => `
+        <div class="anon-feedback-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="badge badge-neutral">🕵️ Ẩn danh • ${esc(fb.week)} (${esc(fb.dateText || '')})</span>
+            <button type="button" class="btn btn-ghost btn-xs" data-del-anon-id="${esc(fb.id)}" title="Xóa góp ý đã đọc">🗑️</button>
+          </div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--text); white-space:pre-wrap;">${esc(fb.message)}</div>
+        </div>
+      `).join('');
+    }
+
+    // Trình quản lý dấu (+) thêm / sửa / xóa mục Báo cáo Tuần
+    $('adminWeeklyBuilderList').innerHTML = fields.map((f, idx) => `
+      <div class="builder-row">
+        <div class="builder-row-left">
+          <span class="badge badge-neutral">${idx + 1}</span>
+          <div>
+            <div class="builder-row-title">${esc(f.label)}</div>
+            <div class="muted" style="font-size:11px;">${f.type === 'text' ? '✍️ Kiểu chữ viết' : '🔢 Kiểu số liệu'}</div>
+          </div>
+        </div>
+        <div class="builder-row-actions">
+          <button type="button" class="btn btn-soft btn-xs" data-edit-wf-id="${esc(f.id)}" title="Sửa tên mục">✏️</button>
+          <button type="button" class="btn btn-outline btn-xs" data-del-wf-id="${esc(f.id)}" title="Xóa mục này">🗑️</button>
+        </div>
+      </div>
+    `).join('');
   }
 
   async function toggleStaffChecklistPermission(phone) {
@@ -1095,7 +1332,6 @@
       ${myDistHtml}
     `;
 
-    // Đổ danh sách các lượt chấm công có tọa độ thật để Admin có thể chọn làm gốc 1 chạm
     const withCoords = state.checkins.filter((c) => typeof c.lat === 'number' && typeof c.lng === 'number' && !isNaN(c.lat)).slice(0, 15);
     $('selectCheckinCoords').innerHTML = ['<option value="">📌 Hoặc chọn tọa độ từ lượt chấm công có sẵn...</option>'].concat(
       withCoords.map((c) => `<option value="${c.lat},${c.lng}">${esc(c.name)} • ${esc(c.date)} ${esc(c.time)} (${c.lat}, ${c.lng})</option>`)
@@ -1194,7 +1430,7 @@
       camera: 'Điểm danh & Checklist',
       reports: 'Huy hiệu & Lương ABCD',
       admin: 'Quản trị viên 2KEDU',
-      profile: 'Hồ sơ & Nhân sự'
+      profile: 'Tài khoản & Báo cáo Tuần'
     };
     $('topSubTitle').textContent = titles[name] || 'ILove2KEDU';
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1222,7 +1458,9 @@
     }
     if (name === 'profile') {
       renderProfileUI();
+      renderStaffWeeklyForm();
       renderMembersTable();
+      syncFromCloud(false);
     }
   }
 
@@ -1355,6 +1593,16 @@
     });
     $('btnSubmitPhoto').addEventListener('click', handlePressCheckinBtn);
 
+    // Ô Tiến trình học tập đồng bộ tức thì giữa Trang chủ & Modal
+    $('homeLessonProgress').addEventListener('input', (e) => {
+      currentLessonProgress = e.target.value;
+      updateProgressGateVisuals();
+    });
+    $('modalLessonProgress').addEventListener('input', (e) => {
+      currentLessonProgress = e.target.value;
+      updateProgressGateVisuals();
+    });
+
     // Checklist Interactions
     $('btnHomeToggleAllChecklist').addEventListener('click', toggleAllChecklist);
     $('btnModalToggleAllChecklist').addEventListener('click', toggleAllChecklist);
@@ -1370,6 +1618,43 @@
     });
     $('btnConfirmChecklistAndSend').addEventListener('click', () => {
       executeCheckinSubmit(false);
+    });
+
+    // Staff Weekly Report Form (Tab Tài khoản)
+    $('staffWeeklyWeekInput').addEventListener('change', renderStaffWeeklyForm);
+    $('staffWeeklyReportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const weekStr = $('staffWeeklyWeekInput').value || Data.getISOWeekString(new Date());
+      const values = {};
+      document.querySelectorAll('[data-wf-input]').forEach((inp) => {
+        const fid = inp.dataset.wfInput;
+        values[fid] = inp.type === 'number' ? (inp.value === '' ? 0 : Number(inp.value)) : inp.value.trim();
+      });
+      const anonMsg = $('staffAnonFeedbackInput').value.trim();
+
+      const btn = $('btnSubmitWeeklyReport');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang gửi báo cáo...';
+
+      const res = Data.saveStaffWeeklyReport(state, user, weekStr, values, anonMsg);
+      $('staffAnonFeedbackInput').value = '';
+      Data.save(state);
+      renderStaffWeeklyForm();
+      if (isAdminUnlocked) renderAdminWeeklyAndAnon();
+
+      try {
+        await Data.syncWeeklyReportToCloud(state, weekStr, res.addedAnon);
+        toast(res.addedAnon
+          ? '✅ Đã gửi Báo cáo Tuần & Góp ý ẩn danh thành công!'
+          : '✅ Đã gửi Báo cáo Tuần thành công!', 'success');
+      } catch (err) {
+        toast(`Đã lưu trên máy (chưa đồng bộ Google Sheet: ${err.message})`, 'warning');
+      } finally {
+        btn.disabled = false;
+        renderStaffWeeklyForm();
+      }
     });
 
     // Reports & Badges
@@ -1441,6 +1726,50 @@
 
     document.querySelectorAll('.admin-subtab').forEach((btn) => {
       btn.addEventListener('click', () => switchAdminSubtab(btn.dataset.adminTab));
+    });
+
+    // Admin (+) Thêm việc mới vào Checklist
+    $('addChecklistItemForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const label = $('newClLabelInput').value.trim();
+      const grp = $('newClGroupSelect').value;
+      if (!label) return;
+      Data.addChecklistItem(state, label, grp);
+      $('newClLabelInput').value = '';
+      Data.save(state);
+      renderAdminChecklistAndPermissions();
+      renderChecklistUI();
+      toast(`➕ Đã thêm "${label}" vào Checklist!`, 'success');
+      try {
+        await Data.syncConfigToCloud(state);
+      } catch (_) {}
+    });
+
+    // Admin (+) Thêm mục mới vào Báo cáo Tuần
+    $('addWeeklyFieldForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const label = $('newWfLabelInput').value.trim();
+      const type = $('newWfTypeSelect').value;
+      if (!label) return;
+      Data.addWeeklyReportField(state, label, type);
+      $('newWfLabelInput').value = '';
+      Data.save(state);
+      renderAdminWeeklyAndAnon();
+      renderStaffWeeklyForm();
+      toast(`➕ Đã thêm mục "${label}" vào Báo cáo Tuần!`, 'success');
+      try {
+        await Data.syncConfigToCloud(state);
+      } catch (_) {}
+    });
+
+    $('adminWeeklyFilterInput').addEventListener('change', renderAdminWeeklyAndAnon);
+    $('adminAnonAllWeeksCheck').addEventListener('change', renderAdminWeeklyAndAnon);
+    $('btnExportWeeklyExcel').addEventListener('click', () => {
+      const w = $('adminWeeklyFilterInput').value || Data.getISOWeekString(new Date());
+      Data.exportWeeklyReportsExcel(state, w);
+      toast(`Đã xuất Excel Báo cáo Tuần (${w})!`, 'success');
     });
 
     // Admin Filters
@@ -1536,11 +1865,101 @@
       toast('Đã lưu thông tin cá nhân!', 'success');
     });
 
-    // Delegated Clicks (Checklist toggle, ABCD grading, Mark status, Delete, Lightbox)
+    // Delegated Clicks
     document.body.addEventListener('click', async (e) => {
       const clItem = e.target.closest('[data-cl-toggle]');
       if (clItem) {
         toggleChecklistItem(clItem.dataset.clToggle);
+        return;
+      }
+
+      // Admin sửa / xóa mục Checklist (+)
+      const editClBtn = e.target.closest('[data-edit-cl-id]');
+      if (editClBtn) {
+        if (!isAdminUnlocked) return;
+        const cid = editClBtn.dataset.editClId;
+        const found = Data.getChecklistItems(state).find((i) => i.id === cid);
+        if (!found) return;
+        const nextLabel = window.prompt('Sửa tên việc cần làm trong Checklist:', found.label);
+        if (nextLabel && nextLabel.trim()) {
+          Data.updateChecklistItem(state, cid, nextLabel.trim(), found.group);
+          Data.save(state);
+          renderAdminChecklistAndPermissions();
+          renderChecklistUI();
+          toast('Đã cập nhật mục Checklist!', 'success');
+          try { await Data.syncConfigToCloud(state); } catch (_) {}
+        }
+        return;
+      }
+
+      const delClBtn = e.target.closest('[data-del-cl-id]');
+      if (delClBtn) {
+        if (!isAdminUnlocked) return;
+        const cid = delClBtn.dataset.delClId;
+        const found = Data.getChecklistItems(state).find((i) => i.id === cid);
+        if (!found) return;
+        if (!window.confirm(`Xóa mục "${found.label}" khỏi Checklist?`)) return;
+        if (!Data.removeChecklistItem(state, cid)) {
+          toast('Cần giữ lại ít nhất 1 mục trong Checklist!', 'warning');
+          return;
+        }
+        selectedChecklistIds.delete(cid);
+        Data.save(state);
+        renderAdminChecklistAndPermissions();
+        renderChecklistUI();
+        toast('Đã xóa mục khỏi Checklist!', 'info');
+        try { await Data.syncConfigToCloud(state); } catch (_) {}
+        return;
+      }
+
+      // Admin sửa / xóa mục Báo cáo Tuần (+)
+      const editWfBtn = e.target.closest('[data-edit-wf-id]');
+      if (editWfBtn) {
+        if (!isAdminUnlocked) return;
+        const fid = editWfBtn.dataset.editWfId;
+        const found = Data.getWeeklyReportFields(state).find((f) => f.id === fid);
+        if (!found) return;
+        const nextLabel = window.prompt('Sửa tên mục Báo cáo Tuần:', found.label);
+        if (nextLabel && nextLabel.trim()) {
+          Data.updateWeeklyReportField(state, fid, nextLabel.trim());
+          Data.save(state);
+          renderAdminWeeklyAndAnon();
+          renderStaffWeeklyForm();
+          toast('Đã cập nhật mục Báo cáo Tuần!', 'success');
+          try { await Data.syncConfigToCloud(state); } catch (_) {}
+        }
+        return;
+      }
+
+      const delWfBtn = e.target.closest('[data-del-wf-id]');
+      if (delWfBtn) {
+        if (!isAdminUnlocked) return;
+        const fid = delWfBtn.dataset.delWfId;
+        const found = Data.getWeeklyReportFields(state).find((f) => f.id === fid);
+        if (!found) return;
+        if (!window.confirm(`Xóa mục "${found.label}" khỏi biểu mẫu Báo cáo Tuần?`)) return;
+        if (!Data.removeWeeklyReportField(state, fid)) {
+          toast('Cần giữ lại ít nhất 1 mục trong Báo cáo Tuần!', 'warning');
+          return;
+        }
+        Data.save(state);
+        renderAdminWeeklyAndAnon();
+        renderStaffWeeklyForm();
+        toast('Đã xóa mục khỏi Báo cáo Tuần!', 'info');
+        try { await Data.syncConfigToCloud(state); } catch (_) {}
+        return;
+      }
+
+      // Admin xóa góp ý ẩn danh đã đọc
+      const delAnonBtn = e.target.closest('[data-del-anon-id]');
+      if (delAnonBtn) {
+        if (!isAdminUnlocked) return;
+        if (!window.confirm('Xóa góp ý ẩn danh này khỏi hòm thư?')) return;
+        Data.deleteAnonymousFeedback(state, delAnonBtn.dataset.delAnonId);
+        Data.save(state);
+        renderAdminWeeklyAndAnon();
+        toast('Đã xóa góp ý ẩn danh.', 'info');
+        try { await Data.syncAnonFeedbackToCloud(state); } catch (_) {}
         return;
       }
 
@@ -1610,6 +2029,7 @@
             ${renderChecklistMiniTag(rec)}
             ${evSum ? `<span class="badge ${evSum.badge.cls}">⭐ Hạng ${evSum.grade} (${evSum.avg}đ)</span>` : ''}
           </div>
+          ${rec.lessonProgress ? `<div class="progress-pill-tag" style="margin-bottom:6px;">📖 Tiến trình: ${esc(rec.lessonProgress)}</div>` : ''}
           <div>${esc(rec.role)} • Môn: ${esc(rec.subject)} • 📍 <strong>${esc(rec.locationText)}</strong>
           ${rec.mapsUrl ? ` • <a href="${esc(rec.mapsUrl)}" target="_blank" style="color:var(--primary); font-weight:700;">Google Maps</a>` : ''}</div>
           ${rec.cleanNote ? `<div style="margin-top:4px;">📝 ${esc(rec.cleanNote)}</div>` : ''}
@@ -1626,7 +2046,10 @@
 
   function init() {
     const now = new Date();
-    $('repWeekInput').value = Data.getISOWeekString(now);
+    const curWeek = Data.getISOWeekString(now);
+    $('repWeekInput').value = curWeek;
+    $('staffWeeklyWeekInput').value = curWeek;
+    $('adminWeeklyFilterInput').value = curWeek;
     $('repMonthInput').value = Data.formatYM(now);
     $('adminPinField').value = '';
 
