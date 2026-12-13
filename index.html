@@ -2,1025 +2,36 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ILove2KEDU • Điểm danh Timemark & Báo cáo Chuyên cần</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ILove2KEDU • Điểm danh Timemark, Checklist & Đánh giá ABCD</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ILove2KEDU" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-:root {
-  --primary: #2563eb;
-  --primary-dark: #1e40af;
-  --primary-soft: #eff6ff;
-  --heart: #f43f5e;
-  --heart-soft: #fff1f2;
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --border: #e5eaf2;
-  --text: #0f172a;
-  --muted: #64748b;
-  --green: #16a34a;
-  --green-soft: #dcfce7;
-  --red: #dc2626;
-  --red-soft: #fee2e2;
-  --amber: #d97706;
-  --amber-soft: #fef3c7;
-  --radius: 18px;
-  --radius-sm: 12px;
-  --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ==================== AUTH / HOME ONBOARDING ==================== */
-.auth-screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px 16px;
-  background:
-    radial-gradient(circle at 12% 15%, rgba(244, 63, 94, 0.12), transparent 36%),
-    radial-gradient(circle at 88% 85%, rgba(37, 99, 235, 0.14), transparent 40%),
-    var(--bg);
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 470px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 28px 24px;
-  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
-}
-
-.logo-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.logo-badge {
-  width: 60px;
-  height: 60px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 55%, var(--heart) 100%);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  font-weight: 800;
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
-  margin-bottom: 12px;
-}
-
-.logo-hero h1 {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-}
-
-.logo-hero h1 .heart {
-  color: var(--heart);
-}
-
-.logo-hero p {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.auth-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 4px;
-  border-radius: 13px;
-  margin-bottom: 18px;
-  gap: 4px;
-}
-
-.auth-tab {
-  border: none;
-  background: transparent;
-  padding: 9px 10px;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.auth-tab.active {
-  background: #fff;
-  color: var(--primary);
-  box-shadow: var(--shadow-sm);
-}
-
-.quick-accounts {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--border);
-}
-
-.quick-accounts-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-}
-
-.quick-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.quick-chip {
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  border-radius: 999px;
-  padding: 6px 11px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  transition: all 0.15s;
-}
-
-.quick-chip:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: var(--primary-soft);
-}
-
-/* ==================== MAIN APP SHELL ==================== */
-.app-shell {
-  display: none;
-  min-height: 100vh;
-  padding-bottom: 86px;
-}
-
-.app-shell.active {
-  display: block;
-}
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.topbar-inner {
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.top-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.top-brand-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--primary), var(--heart));
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 14px;
-}
-
-.top-brand strong {
-  font-size: 16px;
-  font-weight: 800;
-  display: block;
-  line-height: 1.15;
-}
-
-.top-brand small {
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.user-pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 10px 5px 12px;
-  font-size: 12.5px;
-}
-
-.user-pill strong {
-  color: var(--text);
-}
-
-.main-wrap {
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 18px 16px;
-}
-
-.screen {
-  display: none;
-  animation: fadeUp 0.2s ease;
-}
-
-.screen.active {
-  display: block;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ==================== TIMEMARK CAMERA STUDIO ==================== */
-.timemark-layout {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 18px;
-  align-items: start;
-}
-
-@media (max-width: 820px) {
-  .timemark-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-.tm-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-
-.tm-viewport {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  max-height: 540px;
-  background: #0b1120;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tm-viewport video,
-.tm-viewport img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.tm-viewport video.mirrored {
-  transform: scaleX(-1);
-}
-
-.tm-placeholder {
-  text-align: center;
-  color: #cbd5e1;
-  padding: 24px;
-}
-
-.tm-placeholder .cam-emoji {
-  font-size: 44px;
-  margin-bottom: 8px;
-}
-
-/* Live Timemark Watermark Overlay (gọn nhẹ, trong suốt, không che ảnh) */
-.tm-watermark-overlay {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  pointer-events: none;
-  background: rgba(15, 23, 42, 0.38);
-  backdrop-filter: blur(3px);
-  border-left: 3px solid rgba(244, 63, 94, 0.85);
-  border-radius: 10px;
-  padding: 6px 10px;
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
-}
-
-.tm-wm-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 2px;
-}
-
-.tm-wm-time {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.3px;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.tm-wm-brand {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(244, 63, 94, 0.75);
-  color: #fff;
-}
-
-.tm-wm-date {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #f1f5f9;
-  margin-bottom: 2px;
-}
-
-.tm-wm-meta {
-  font-size: 10px;
-  color: #e2e8f0;
-  display: grid;
-  gap: 1px;
-  line-height: 1.3;
-}
-
-.tm-top-bar {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  z-index: 3;
-}
-
-.tm-pill {
-  background: rgba(15, 23, 42, 0.68);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
-  padding: 6px 11px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-/* Timemark Shutter Control Bar */
-.tm-controls {
-  padding: 16px 18px 18px;
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.shutter-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 12px;
-}
-
-.shutter-btn {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  border: 4px solid var(--primary);
-  background: #fff;
-  padding: 5px;
-  cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
-}
-
-.shutter-btn:hover {
-  transform: scale(1.05);
-}
-
-.shutter-btn:active {
-  transform: scale(0.95);
-}
-
-.shutter-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--heart));
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-size: 24px;
-}
-
-.side-cam-btn {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 18px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: all 0.15s;
-}
-
-.side-cam-btn:hover {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-}
-
-/* ==================== CARDS, FORMS, BUTTONS ==================== */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
-  box-shadow: var(--shadow);
-}
-
-.card + .card {
-  margin-top: 16px;
-}
-
-.card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-}
-
-.card-title {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.form-group {
-  margin-bottom: 13px;
-}
-
-.form-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 5px;
-}
-
-.form-control {
-  width: 100%;
-  padding: 10px 13px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--text);
-  background: #fff;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
-
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 11px;
-}
-
-@media (max-width: 520px) {
-  .form-grid-2 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 10px 15px;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  transition: all 0.15s;
-  text-decoration: none;
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-dark);
-}
-
-.btn-heart {
-  background: linear-gradient(135deg, var(--primary), var(--heart));
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.22);
-}
-
-.btn-heart:hover:not(:disabled) {
-  filter: brightness(1.05);
-}
-
-.btn-success {
-  background: var(--green);
-  color: #fff;
-}
-
-.btn-outline {
-  background: #fff;
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.btn-outline:hover:not(:disabled) {
-  background: var(--surface-2);
-  border-color: #cbd5e1;
-}
-
-.btn-soft {
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
-.btn-sm {
-  padding: 6px 11px;
-  font-size: 12px;
-  border-radius: 9px;
-}
-
-.btn-block {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 14.5px;
-}
-
-/* Badges */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.badge-on_time { background: var(--green-soft); color: #166534; }
-.badge-late { background: var(--red-soft); color: #991b1b; }
-.badge-early { background: #e0f2fe; color: #075985; }
-.badge-bee-good { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-.badge-bee-lazy { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-.badge-bee-warn { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
-.badge-neutral { background: #f1f5f9; color: #475569; }
-
-/* Profile Summary Strip */
-.profile-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.profile-tag {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 6px 10px;
-  font-size: 12.5px;
-}
-
-.profile-tag strong {
-  color: var(--primary-dark);
-}
-
-/* GPS status card */
-.gps-card {
-  background: var(--surface-2);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-}
-
-.gps-card.ready {
-  border-color: #86efac;
-  background: #f0fdf4;
-}
-
-/* ==================== REPORTS & STATS ==================== */
-.period-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.seg-switch {
-  display: inline-flex;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 4px;
-  gap: 4px;
-}
-
-.seg-btn {
-  border: none;
-  background: transparent;
-  padding: 7px 14px;
-  border-radius: 9px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.seg-btn.active {
-  background: var(--primary);
-  color: #fff;
-}
-
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-@media (max-width: 760px) {
-  .stat-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 15px 16px;
-  box-shadow: var(--shadow-sm);
-}
-
-.stat-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.stat-val {
-  font-size: 22px;
-  font-weight: 800;
-  margin-top: 4px;
-  line-height: 1.15;
-}
-
-.stat-sub {
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.val-blue { color: var(--primary); }
-.val-green { color: var(--green); }
-.val-red { color: var(--red); }
-.val-amber { color: var(--amber); }
-
-/* ==================== FEED / ADMIN CARDS ==================== */
-.feed-list {
-  display: grid;
-  gap: 12px;
-}
-
-.checkin-item {
-  display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 14px;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: var(--surface);
-  align-items: start;
-}
-
-@media (max-width: 520px) {
-  .checkin-item {
-    grid-template-columns: 76px 1fr;
-    gap: 10px;
-  }
-}
-
-.checkin-thumb {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  cursor: pointer;
-}
-
-.item-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.item-actions {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-
-.mark-btn {
-  border: 1.5px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  padding: 5px 10px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: inherit;
-  transition: all 0.14s;
-}
-
-.mark-btn.active-on_time {
-  background: var(--green);
-  border-color: var(--green);
-  color: #fff;
-}
-
-.mark-btn.active-late {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-}
-
-.mark-btn.active-early {
-  background: #0284c7;
-  border-color: #0284c7;
-  color: #fff;
-}
-
-/* ==================== EXCEL UPLOAD ZONE ==================== */
-.upload-zone {
-  border: 2px dashed #93c5fd;
-  background: var(--primary-soft);
-  border-radius: 16px;
-  padding: 20px 16px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.upload-zone:hover {
-  border-color: var(--primary);
-  background: #dbeafe;
-}
-
-/* Tables */
-.table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-thead th {
-  background: var(--surface-2);
-  color: var(--muted);
-  font-weight: 700;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  padding: 10px 12px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-
-tbody td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-
-tbody tr:last-child td {
-  border-bottom: none;
-}
-
-/* ==================== BOTTOM NAVIGATION BAR ==================== */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--border);
-  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
-}
-
-.bottom-nav-inner {
-  max-width: 680px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 6px 8px;
-}
-
-.bnav-btn {
-  border: none;
-  background: transparent;
-  padding: 7px 4px;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  transition: all 0.15s;
-}
-
-.bnav-btn .ico {
-  font-size: 20px;
-  line-height: 1;
-}
-
-.bnav-btn.active {
-  color: var(--primary);
-  background: var(--primary-soft);
-}
-
-/* Modal & Toast */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.62);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 100;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal {
-  background: #fff;
-  border-radius: 20px;
-  width: 100%;
-  max-width: 520px;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-}
-
-.toast-box {
-  position: fixed;
-  top: 70px;
-  right: 16px;
-  z-index: 200;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 340px;
-}
-
-.toast {
-  background: #0f172a;
-  color: #fff;
-  padding: 11px 15px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
-}
-
-.toast.success { background: var(--green); }
-.toast.error { background: var(--red); }
-.toast.warning { background: var(--amber); }
-
-.empty {
-  text-align: center;
-  padding: 28px 16px;
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-</style>
-  <!-- SheetJS đọc & xuất file Excel (.xlsx, .xls, .csv) ngay trên trình duyệt -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- SheetJS xuất file Excel chốt lương (.xlsx) ngay trên trình duyệt -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 
   <!-- ==================================================================== -->
-  <!-- TRANG CHỦ: TẠO TÀI KHOẢN / ĐĂNG NHẬP BẰNG SỐ ĐIỆN THOẠI              -->
+  <!-- TRANG ĐĂNG KÝ / ĐĂNG NHẬP BẰNG SỐ ĐIỆN THOẠI                         -->
   <!-- ==================================================================== -->
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div class="logo-hero">
         <div class="logo-badge">♥</div>
+        <div class="version-pill">EdTech Platform • v2.0</div>
         <h1>ILove<span class="heart">2KEDU</span></h1>
-        <p>Chấm công chụp ảnh Timemark • Vị trí GPS • Báo cáo Tuần & Tháng</p>
+        <p>Điểm danh Timemark • Checklist Lớp học • Đánh giá Huy hiệu ABCD</p>
       </div>
 
       <div class="auth-tabs">
-        <button id="tabRegisterBtn" type="button" class="auth-tab active">✨ Tạo tài khoản mới</button>
+        <button id="tabRegisterBtn" type="button" class="auth-tab active">✨ Tạo tài khoản</button>
         <button id="tabLoginBtn" type="button" class="auth-tab">📱 Đăng nhập SĐT</button>
       </div>
 
@@ -1029,7 +40,7 @@ tbody tr:last-child td {
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label" for="regPhone">Số điện thoại *</label>
-            <input id="regPhone" type="tel" class="form-control" placeholder="09xxxxxxxx" required />
+            <input id="regPhone" type="tel" inputmode="numeric" class="form-control" placeholder="09xxxxxxxx" required />
           </div>
           <div class="form-group">
             <label class="form-label" for="regName">Họ và tên *</label>
@@ -1041,97 +52,107 @@ tbody tr:last-child td {
           <div class="form-group">
             <label class="form-label" for="regRole">Chức vụ *</label>
             <select id="regRole" class="form-control" required>
-              <option value="Giáo viên">Giáo viên</option>
               <option value="Trợ giảng">Trợ giảng</option>
-              <option value="Tư vấn tuyển sinh">Tư vấn tuyển sinh</option>
+              <option value="Giáo viên">Giáo viên</option>
               <option value="Vận hành lớp học">Vận hành lớp học</option>
+              <option value="Tư vấn tuyển sinh">Tư vấn tuyển sinh</option>
               <option value="Kế toán - Hành chính">Kế toán - Hành chính</option>
               <option value="Quản lý">Quản lý</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="regSubject">Môn *</label>
-            <input id="regSubject" type="text" class="form-control" placeholder="Toán, IELTS, Lý, Hóa..." required />
+            <label class="form-label" for="regSubject">Môn / Bộ phận *</label>
+            <input id="regSubject" type="text" class="form-control" placeholder="Toán, Lý, Hóa, IELTS..." required />
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="regAge">Tuổi *</label>
-          <input id="regAge" type="number" min="16" max="75" class="form-control" placeholder="VD: 25" required />
+          <input id="regAge" type="number" inputmode="numeric" min="16" max="75" class="form-control" placeholder="VD: 22" required />
         </div>
 
-        <button type="submit" class="btn btn-heart btn-block">🚀 Tạo tài khoản & Vào điểm danh</button>
+        <button type="submit" class="btn btn-heart btn-block btn-lg">🚀 Tạo tài khoản & Vào điểm danh</button>
       </form>
 
       <!-- FORM ĐĂNG NHẬP NHANH BẰNG SĐT -->
       <form id="loginForm" style="display:none;">
         <div class="form-group">
-          <label class="form-label" for="loginPhone">Nhập số điện thoại đã đăng ký</label>
-          <input id="loginPhone" type="tel" class="form-control" placeholder="VD: 0901234501" required />
+          <label class="form-label" for="loginPhone">Số điện thoại đã đăng ký</label>
+          <input id="loginPhone" type="tel" inputmode="numeric" class="form-control" placeholder="Nhập SĐT của bạn..." required />
         </div>
-        <button type="submit" class="btn btn-primary btn-block">🔓 Đăng nhập ngay</button>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">🔓 Đăng nhập ngay</button>
       </form>
 
-      <!-- TÀI KHOẢN DÙNG THỬ NHANH -->
+      <!-- TÀI KHOẢN MẪU KHI CHƯA NỐI SHEETS -->
       <div class="quick-accounts">
-        <div class="quick-accounts-title">Bấm chọn nhanh tài khoản mẫu 2KEDU</div>
+        <div class="quick-accounts-title">Chọn nhanh tài khoản</div>
         <div id="quickAccountChips" class="quick-chips"></div>
       </div>
     </div>
   </section>
 
   <!-- ==================================================================== -->
-  <!-- ỨNG DỤNG CHÍNH SAU KHI ĐĂNG NHẬP                                     -->
+  <!-- ỨNG DỤNG CHÍNH (TỐI ƯU ƯU TIÊN ĐIỆN THOẠI)                           -->
   <!-- ==================================================================== -->
   <div id="appShell" class="app-shell">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="top-brand">
           <div class="top-brand-icon">♥</div>
-          <div>
-            <strong>ILove2KEDU</strong>
-            <small id="topSubTitle">Timemark Điểm Danh</small>
+          <div class="top-brand-text">
+            <strong>ILove<span>2KEDU</span></strong>
+            <small id="topSubTitle">Điểm danh & Checklist</small>
           </div>
         </div>
 
         <div class="user-pill">
-          <span>👤 <strong id="topUserName">Nhân viên</strong></span>
-          <button id="btnSwitchAccount" type="button" class="btn btn-outline btn-sm">Đổi TK</button>
+          <span class="user-avatar-mini" id="topUserAvatar">2K</span>
+          <strong id="topUserName" class="user-name-trunc">Nhân viên</strong>
+          <button id="btnSwitchAccount" type="button" class="btn btn-ghost btn-xs">Đổi TK</button>
         </div>
       </div>
     </header>
 
     <main class="main-wrap">
-      <!-- ==================== SCREEN 1: CAMERA TIMEMARK ==================== -->
+      <!-- ==================== SCREEN 1: ĐIỂM DANH & CHECKLIST ==================== -->
       <section id="screen-camera" class="screen active">
+        <!-- DẢI TRẠNG THÁI NHANH TRÊN ĐIỆN THOẠI -->
+        <div class="mobile-welcome-strip">
+          <div class="mws-left">
+            <div class="mws-greeting">Xin chào, <strong id="homeUserName">Nhân viên</strong> 👋</div>
+            <div id="homeRoleSub" class="mws-sub">Trợ giảng • 2KEDU</div>
+          </div>
+          <span id="myTodayBadge" class="badge badge-on_time">0 lượt hôm nay</span>
+        </div>
+
         <div class="timemark-layout">
-          <!-- KHUNG CAMERA KIỂU TIMEMARK -->
+          <!-- CỘT 1: KHUNG CAMERA TIMEMARK -->
           <div class="tm-card">
             <div class="tm-viewport">
               <div class="tm-top-bar">
-                <span id="camGpsStatusPill" class="tm-pill">📍 Đang lấy GPS...</span>
-                <button id="btnRefreshGpsTop" type="button" class="tm-pill">🔄 Định vị lại</button>
+                <span id="camGpsStatusPill" class="tm-pill">📍 Đang dò GPS...</span>
+                <button id="btnRefreshGpsTop" type="button" class="tm-pill tm-pill-btn">🔄 Định vị lại</button>
               </div>
 
               <video id="tmVideo" class="mirrored" autoplay playsinline muted style="display:none;"></video>
               <img id="tmPreviewImg" alt="Ảnh chấm công Timemark" style="display:none;" />
 
               <div id="tmPlaceholder" class="tm-placeholder">
-                <div class="cam-emoji">📸</div>
-                <div><strong>Bấm nút chụp tròn bên dưới</strong> để mở Camera</div>
-                <div style="font-size:12px; opacity:0.75; margin-top:4px;">Hoặc bấm biểu tượng 🖼️ để chụp bằng camera điện thoại</div>
+                <div class="cam-emoji-ring">📸</div>
+                <div class="cam-title">Chụp ảnh Điểm danh Timemark</div>
+                <div class="cam-desc">Bấm nút tròn bên dưới để mở Camera trực tiếp hoặc bấm 🖼️ để chụp từ máy</div>
               </div>
 
-              <!-- DẤU THỜI GIAN & VỊ TRÍ LIVE KIỂU TIMEMARK -->
+              <!-- WATERMARK TRỰC TIẾP -->
               <div id="tmLiveOverlay" class="tm-watermark-overlay">
                 <div class="tm-wm-top">
                   <div id="wmLiveTime" class="tm-wm-time">08:00:00</div>
                   <div class="tm-wm-brand">♥ ILove2KEDU</div>
                 </div>
-                <div id="wmLiveDate" class="tm-wm-date">Thứ Năm, 03/12/2026</div>
+                <div id="wmLiveDate" class="tm-wm-date">Chủ nhật, 13/12/2026</div>
                 <div class="tm-wm-meta">
-                  <div id="wmLiveUser">👤 Nguyễn Minh Anh • Giáo viên • IELTS</div>
-                  <div id="wmLiveGps">📍 Đang thu thập vị trí GPS...</div>
+                  <div id="wmLiveUser">👤 Thành viên 2KEDU</div>
+                  <div id="wmLiveGps">📍 Đang định vị GPS...</div>
                 </div>
               </div>
             </div>
@@ -1139,123 +160,198 @@ tbody tr:last-child td {
             <canvas id="tmCanvas" style="display:none;"></canvas>
             <input id="tmFileInput" type="file" accept="image/*" capture="user" style="display:none;" />
 
-            <!-- THANH NÚT CHỤP ẢNH -->
+            <!-- NÚT ĐIỀU KHIỂN CHỤP & ẤN ĐIỂM DANH -->
             <div class="tm-controls">
               <div id="shutterRow" class="shutter-row">
-                <button id="btnFileCam" type="button" class="side-cam-btn" title="Chụp bằng camera máy / Chọn ảnh">🖼️</button>
-                <button id="btnShutter" type="button" class="shutter-btn" title="Mở Camera / Chụp ảnh Timemark">
+                <button id="btnFileCam" type="button" class="side-cam-btn" title="Chụp bằng camera điện thoại">🖼️</button>
+                <button id="btnShutter" type="button" class="shutter-btn" title="Mở Camera / Chụp ảnh">
                   <div class="shutter-inner" id="shutterIcon">📷</div>
                 </button>
                 <button id="btnFlipCam" type="button" class="side-cam-btn" title="Đổi camera trước/sau">🔄</button>
               </div>
 
               <!-- HIỆN KHI ĐÃ CHỤP ẢNH -->
-              <div id="afterCaptureBar" style="display:none; width:100%; gap:10px;" class="form-grid-2">
-                <button id="btnRetake" type="button" class="btn btn-outline btn-block">↺ Chụp lại</button>
-                <button id="btnSubmitPhoto" type="button" class="btn btn-heart btn-block">✅ Gửi điểm danh</button>
+              <div id="afterCaptureBar" style="display:none;" class="after-capture-bar">
+                <button id="btnRetake" type="button" class="btn btn-outline">↺ Chụp lại</button>
+                <button id="btnSubmitPhoto" type="button" class="btn btn-heart btn-pulse">✅ Ấn Điểm Danh Ngay</button>
               </div>
 
-              <div id="camHintText" class="muted">Bấm nút tròn ở giữa để mở Camera & chụp ảnh chấm công</div>
+              <div id="camHintText" class="cam-hint-text">Bấm nút tròn ở giữa để mở Camera & chụp ảnh chấm công</div>
+
+              <!-- ĐỊNH VỊ & GHI CHÚ GỌN GÀNG NGAY TRONG THẺ ĐIỂM DANH -->
+              <div class="tm-quick-meta">
+                <div id="gpsDetailCard" class="gps-card">
+                  <div class="gps-card-row">
+                    <strong id="gpsTitleBadge" style="font-size:13px;">📍 Trạng thái vị trí</strong>
+                    <button id="btnRefreshGps" type="button" class="btn btn-outline btn-xs">Lấy lại GPS</button>
+                  </div>
+                  <div id="gpsDetailText" class="muted" style="margin-top:4px; font-size:12.5px;">Đang định vị...</div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                  <input id="checkinNote" type="text" class="form-control" placeholder="📝 Ghi chú ca làm (VD: Trợ giảng lớp Toán 12...)" />
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- CỘT THÔNG TIN TÀI KHOẢN & LỊCH SỬ HÔM NAY -->
-          <div>
-            <div class="card">
-              <div class="card-head">
-                <h2 class="card-title">👤 Hồ sơ của bạn</h2>
-                <button id="btnEditMyProfile" type="button" class="btn btn-soft btn-sm">✏️ Sửa hồ sơ</button>
-              </div>
-              <div id="myProfileStrip" class="profile-strip"></div>
-
-              <div id="gpsDetailCard" class="gps-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                  <strong style="font-size:13.5px;">📍 Vị trí thu thập được</strong>
-                  <button id="btnRefreshGps" type="button" class="btn btn-outline btn-sm">Lấy lại GPS</button>
+          <!-- CỘT 2: CHECKLIST BUỔI TRƯỚC BẠN ĐÃ? + LỊCH SỬ CÁ NHÂN -->
+          <div class="home-right-col">
+            <!-- BANNER KHI ĐƯỢC ADMIN MIỄN CHECKLIST -->
+            <div id="checklistExemptCard" class="card exempt-banner-card" style="display:none;">
+              <div class="exempt-banner-inner">
+                <div>
+                  <span class="badge badge-early">⏭️ Được bỏ qua Checklist</span>
+                  <div style="font-size:13.5px; font-weight:600; margin-top:6px;">Admin đã cài đặt tài khoản của bạn không bắt buộc tick Checklist buổi trước.</div>
+                  <div class="muted" style="margin-top:2px;">Bạn có thể chụp ảnh và gửi điểm danh ngay!</div>
                 </div>
-                <div id="gpsDetailText" class="muted" style="margin-top:6px;">Đang định vị...</div>
-              </div>
-
-              <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label" for="checkinNote">Ghi chú buổi làm (tuỳ chọn)</label>
-                <input id="checkinNote" type="text" class="form-control" placeholder="VD: Dạy ca sáng lớp Toán 12..." />
+                <button id="btnShowOptionalChecklist" type="button" class="btn btn-soft btn-xs">Tự mở Checklist</button>
               </div>
             </div>
 
+            <!-- THẺ CHECKLIST 15 MỤC HIỆN Ở TRANG CHỦ -->
+            <div id="homeChecklistCard" class="card checklist-card">
+              <div class="cl-header">
+                <div>
+                  <div class="cl-eyebrow">KIỂM TRA CÔNG VIỆC</div>
+                  <h2 class="card-title">📋 Checklist: Buổi trước bạn đã?</h2>
+                </div>
+                <button id="btnHomeToggleAllChecklist" type="button" class="btn btn-soft btn-xs">Chọn tất cả</button>
+              </div>
+
+              <div class="cl-progress-wrap">
+                <div class="cl-progress-track">
+                  <div id="homeClProgressBar" class="cl-progress-fill" style="width:0%;"></div>
+                </div>
+                <div id="homeClProgressText" class="cl-progress-label">0/15 hoàn thành (0%)</div>
+              </div>
+
+              <div id="homeChecklistGroups" class="cl-groups-container"></div>
+            </div>
+
+            <!-- LỊCH SỬ ĐIỂM DANH & ĐÁNH GIÁ GẦN ĐÂY CỦA BẠN -->
             <div class="card">
               <div class="card-head">
-                <h2 class="card-title">🕒 Điểm danh gần đây của bạn</h2>
-                <span id="myTodayBadge" class="badge badge-on_time">0 lượt hôm nay</span>
+                <h2 class="card-title">🕒 Lượt điểm danh & Đánh giá gần đây</h2>
+                <button id="btnEditMyProfile" type="button" class="btn btn-ghost btn-xs">✏️ Hồ sơ</button>
               </div>
+              <div id="myProfileStrip" class="profile-strip" style="margin-bottom:12px;"></div>
               <div id="myRecentFeed" class="feed-list"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SCREEN 2: BÁO CÁO TUẦN / THÁNG ==================== -->
+      <!-- ==================== SCREEN 2: BÁO CÁO & HUY HIỆU LƯƠNG ABCD ==================== -->
       <section id="screen-reports" class="screen">
         <div class="period-bar">
           <div class="seg-switch">
-            <button id="repModeWeek" type="button" class="seg-btn active">📅 Theo Tuần</button>
-            <button id="repModeMonth" type="button" class="seg-btn">🗓️ Theo Tháng</button>
+            <button id="repModeMonth" type="button" class="seg-btn active">🗓️ Theo Tháng</button>
+            <button id="repModeWeek" type="button" class="seg-btn">📅 Theo Tuần</button>
           </div>
 
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <input id="repWeekInput" type="week" class="form-control" style="width:auto;" />
-            <input id="repMonthInput" type="month" class="form-control" style="width:auto; display:none;" />
-            <button id="btnSyncReports" type="button" class="btn btn-soft btn-sm">🔄 Tải dữ liệu mới</button>
-            <button id="btnExportReportExcel" type="button" class="btn btn-outline btn-sm">⬇️ Xuất Excel</button>
+          <div class="period-actions">
+            <input id="repMonthInput" type="month" class="form-control period-input" />
+            <input id="repWeekInput" type="week" class="form-control period-input" style="display:none;" />
+            <button id="btnSyncReports" type="button" class="btn btn-soft btn-sm">🔄 Làm mới</button>
+            <button id="btnExportReportExcel" type="button" class="btn btn-emerald btn-sm">⬇️ Xuất Excel Chốt Lương</button>
+          </div>
+        </div>
+
+        <!-- 4 THẺ HUY HIỆU XẾP HẠNG TRẢ LƯƠNG CUỐI THÁNG (ABCD) -->
+        <div class="rank-showcase-grid">
+          <div class="rank-showcase-card rank-card-a">
+            <div class="rank-icon-3d">💎</div>
+            <div class="rank-card-body">
+              <div class="rank-card-title">Hạng A • Kim Cương Xuất Sắc</div>
+              <div class="rank-card-desc">Thưởng tối đa • Điểm TB ≥ 3.6</div>
+            </div>
+            <div id="repCountRankA" class="rank-card-count">0</div>
+          </div>
+
+          <div class="rank-showcase-card rank-card-b">
+            <div class="rank-icon-3d">🥇</div>
+            <div class="rank-card-body">
+              <div class="rank-card-title">Hạng B • Ngôi Sao Tận Tâm</div>
+              <div class="rank-card-desc">Thưởng tốt • Điểm TB ≥ 2.8</div>
+            </div>
+            <div id="repCountRankB" class="rank-card-count">0</div>
+          </div>
+
+          <div class="rank-showcase-card rank-card-c">
+            <div class="rank-icon-3d">🥈</div>
+            <div class="rank-card-body">
+              <div class="rank-card-title">Hạng C • Ong Cần Cù</div>
+              <div class="rank-card-desc">Đạt chuẩn lương • Điểm TB ≥ 2.0</div>
+            </div>
+            <div id="repCountRankC" class="rank-card-count">0</div>
+          </div>
+
+          <div class="rank-showcase-card rank-card-d">
+            <div class="rank-icon-3d">⚠️</div>
+            <div class="rank-card-body">
+              <div class="rank-card-title">Hạng D • Cần Cố Gắng</div>
+              <div class="rank-card-desc">Nhắc nhở / Xem xét • Điểm TB &lt; 2.0</div>
+            </div>
+            <div id="repCountRankD" class="rank-card-count">0</div>
           </div>
         </div>
 
         <!-- THẺ TỔNG KẾT CHUYÊN CẦN -->
         <div class="stat-grid">
           <div class="stat-card">
-            <div class="stat-label">Tổng buổi đi làm</div>
+            <div class="stat-label">Tổng buổi làm</div>
             <div id="repTotalSessions" class="stat-val val-blue">0</div>
-            <div id="repPeriodLabel" class="stat-sub">Tuần này</div>
+            <div id="repPeriodLabel" class="stat-sub">Tháng này</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Số buổi đi muộn</div>
+            <div class="stat-label">Số buổi muộn</div>
             <div id="repTotalLate" class="stat-val val-red">0</div>
-            <div id="repOnTimeSub" class="stat-sub">0 buổi đúng giờ / đi sớm</div>
+            <div id="repOnTimeSub" class="stat-sub">0 đúng giờ / sớm</div>
           </div>
           <div class="stat-card">
             <div class="stat-label">🐝 Ong chăm chỉ</div>
             <div id="repBusyBees" class="stat-val val-green">0</div>
-            <div class="stat-sub">Không có buổi nào đi muộn</div>
+            <div class="stat-sub">0 buổi đi muộn</div>
           </div>
           <div class="stat-card">
             <div class="stat-label">😴 Ong lazy</div>
             <div id="repLazyBees" class="stat-val val-amber">0</div>
-            <div class="stat-sub">Đi muộn quá 3 buổi</div>
+            <div class="stat-sub">Muộn &gt; 3 buổi</div>
           </div>
         </div>
 
-        <!-- BẢNG TỔNG HỢP CHUYÊN CẦN THEO TUẦN / THÁNG -->
+        <!-- BẢNG & THẺ MOBILE TỔNG HỢP ĐÁNH GIÁ ABCD + CHECKLIST + CHUYÊN CẦN -->
         <div class="card">
-          <div class="card-head">
+          <div class="card-head report-filter-head">
             <div>
-              <h2 class="card-title">📊 Báo cáo số buổi đi làm & đi muộn</h2>
-              <p class="muted">Không muộn buổi nào: <strong>🐝 Ong chăm chỉ</strong> • Muộn quá 3 buổi: <strong>😴 Ong lazy</strong></p>
+              <h2 class="card-title">📊 Tổng hợp Đánh giá ABCD & Huy hiệu trả lương</h2>
+              <p class="muted">Quy đổi: <strong>A = 4đ • B = 3đ • C = 2đ • D = 1đ</strong> (Vệ sinh lớp • Hỗ trợ HV • Hỗ trợ GV)</p>
             </div>
-            <select id="repScopeSelect" class="form-control" style="width:auto;">
-              <option value="all">Tất cả nhân sự 2KEDU</option>
-              <option value="me">Chỉ mình tôi</option>
-            </select>
+            <div class="report-filter-controls">
+              <input id="repSearchInput" type="search" class="form-control" placeholder="🔍 Tìm tên / SĐT..." />
+              <select id="repScopeSelect" class="form-control">
+                <option value="all">Tất cả nhân sự</option>
+                <option value="me">Chỉ mình tôi</option>
+              </select>
+            </div>
           </div>
 
-          <div class="table-wrap">
+          <!-- HIỂN THỊ THẺ TỐI ƯU CHO ĐIỆN THOẠI -->
+          <div id="reportMobileCards" class="report-mobile-cards"></div>
+
+          <!-- HIỂN THỊ BẢNG ĐẦY ĐỦ CHO MÀN HÌNH LỚN -->
+          <div class="table-wrap desktop-report-table">
             <table>
               <thead>
                 <tr>
                   <th>Nhân sự</th>
-                  <th>Chức vụ • Môn</th>
-                  <th>Số buổi đi làm</th>
-                  <th>Đúng giờ / Sớm</th>
-                  <th>Số buổi muộn</th>
-                  <th>Xếp loại</th>
+                  <th>Buổi làm / Muộn</th>
+                  <th>Hoàn thành Checklist</th>
+                  <th>Vệ sinh lớp</th>
+                  <th>Hỗ trợ HV</th>
+                  <th>Hỗ trợ GV</th>
+                  <th>Xếp hạng & Huy hiệu Lương</th>
                 </tr>
               </thead>
               <tbody id="reportTableBody"></tbody>
@@ -1264,72 +360,164 @@ tbody tr:last-child td {
         </div>
       </section>
 
-      <!-- ==================== SCREEN 3: ADMIN QUẢN LÝ ĐI MUỘN ==================== -->
+      <!-- ==================== SCREEN 3: QUẢN TRỊ VIÊN ADMIN ==================== -->
       <section id="screen-admin" class="screen">
-        <!-- CỔNG MẬT KHẨU ADMIN BẢO MẬT (KHÔNG TỰ ĐIỀN, KHÔNG HIỆN GỢI Ý) -->
-        <div id="adminLockBox" class="card" style="max-width:420px; margin:24px auto; text-align:center; padding:26px 20px;">
-          <div style="font-size:38px; margin-bottom:8px;">🔒</div>
-          <h2 style="font-size:19px; margin-bottom:6px;">Đăng nhập Quản trị viên</h2>
-          <p class="muted" style="margin-bottom:14px;">Chỉ Admin ILove2KEDU mới có quyền đánh dấu đi muộn và quản lý hệ thống.</p>
+        <!-- CỔNG MẬT KHẨU ADMIN BẢO MẬT -->
+        <div id="adminLockBox" class="card admin-lock-card">
+          <div class="lock-icon-circle">🛡️</div>
+          <h2>Đăng nhập Quản trị viên</h2>
+          <p class="muted" style="margin-bottom:16px;">Chỉ Admin 2KEDU mới có quyền đánh giá ABCD, phân quyền Checklist và duyệt chấm công.</p>
           <form id="adminLoginForm" autocomplete="off">
             <div class="form-group" style="text-align:left;">
               <label class="form-label" for="adminPinField">Mật khẩu Admin</label>
               <input id="adminPinField" type="password" class="form-control" value="" autocomplete="new-password" placeholder="Nhập mật khẩu Admin..." required />
             </div>
-            <button id="btnUnlockAdmin" type="submit" class="btn btn-primary btn-block">🔓 Xác nhận đăng nhập</button>
+            <button id="btnUnlockAdmin" type="submit" class="btn btn-primary btn-block btn-lg">🔓 Mở khóa Quản trị viên</button>
           </form>
         </div>
 
-        <!-- GIAO DIỆN ADMIN ĐÃ MỞ KHÓA -->
+        <!-- NỘI DUNG ADMIN SAU KHI MỞ KHÓA -->
         <div id="adminContent" style="display:none;">
-          <!-- KHỐI 1: TRẠNG THÁI ĐỒNG BỘ DỮ LIỆU CHUNG (GOOGLE SHEETS) -->
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">☁️ Kết nối Google Sheets chung (Đồng bộ nhiều điện thoại)</h2>
-                <p id="sheetsSyncStatusText" class="muted">Chưa kết nối — dữ liệu hiện chỉ lưu trên máy này, nhân viên chấm ở máy khác sẽ chưa hiện ở đây.</p>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="btnAdminSyncNow" type="button" class="btn btn-soft btn-sm">🔄 Tải dữ liệu mới</button>
-                <button id="btnCopyShareLink" type="button" class="btn btn-outline btn-sm" style="display:none;">📋 Copy link cho nhân viên</button>
-                <button id="btnLockAdmin" type="button" class="btn btn-outline btn-sm">🔒 Đăng xuất Admin</button>
-              </div>
+          <!-- THANH TÁC VỤ NHANH & SUB-TABS TỐI ƯU ĐIỆN THOẠI -->
+          <div class="admin-top-bar">
+            <div class="admin-subtabs">
+              <button type="button" class="admin-subtab active" data-admin-tab="evaluate">⭐ Duyệt & Chấm ABCD</button>
+              <button type="button" class="admin-subtab" data-admin-tab="checklist">📋 Báo cáo Chưa làm & Quyền</button>
+              <button type="button" class="admin-subtab" data-admin-tab="settings">📍 Vị trí 20m & Sheets</button>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input id="sheetsUrlInput" type="url" class="form-control" style="flex:1; min-width:220px;" placeholder="Dán URL Google Apps Script (https://script.google.com/macros/s/.../exec)" />
-              <button id="btnSaveSheetsUrl" type="button" class="btn btn-primary">🔌 Lưu & Đồng bộ</button>
+            <div class="admin-quick-btns">
+              <button id="btnAdminSyncNow" type="button" class="btn btn-soft btn-xs">🔄 Đồng bộ</button>
+              <button id="btnLockAdmin" type="button" class="btn btn-outline btn-xs">🔒 Khóa</button>
             </div>
           </div>
 
-          <!-- KHỐI 2: ADMIN ĐÁNH DẤU ĐI MUỘN / ĐÚNG GIỜ / ĐI SỚM -->
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">✅ Admin duyệt ảnh & Đánh dấu Đi muộn</h2>
-                <p class="muted">Bấm trực tiếp nút trên từng lượt chấm công để đánh dấu Đúng giờ / Đi muộn / Đi sớm</p>
+          <!-- SUB-TAB 1: DUYỆT CHẤM CÔNG + XEM CHECKLIST + ĐÁNH GIÁ ABCD -->
+          <div id="adminPane-evaluate" class="admin-pane active">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">⭐ Duyệt chấm công & Đánh giá ABCD trong ngày</h2>
+                  <p class="muted">Chấm điểm 1 chạm cho 3 tiêu chí: Vệ sinh lớp học • Hỗ trợ học viên • Hỗ trợ giáo viên</p>
+                </div>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input id="adminFilterDate" type="date" class="form-control" style="width:auto;" />
-                <select id="adminFilterStatus" class="form-control" style="width:auto;">
+
+              <div class="admin-filter-grid">
+                <input id="adminFilterDate" type="date" class="form-control" />
+                <select id="adminFilterStaff" class="form-control">
+                  <option value="">👤 Tất cả nhân viên</option>
+                </select>
+                <select id="adminFilterStatus" class="form-control">
                   <option value="">Tất cả trạng thái</option>
-                  <option value="late">🔴 Chỉ xem Đi muộn</option>
+                  <option value="missing_cl">⚠️ Có mục Checklist chưa làm</option>
+                  <option value="unrated">⏳ Chưa chấm ABCD</option>
+                  <option value="late">🔴 Đi muộn</option>
                   <option value="on_time">✅ Đúng giờ</option>
                   <option value="early">🔵 Đi sớm</option>
                 </select>
                 <button id="btnAdminClearFilter" type="button" class="btn btn-outline btn-sm">Xem tất cả</button>
               </div>
+
+              <div id="adminCheckinFeed" class="admin-eval-feed"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: BÁO CÁO MỤC CHƯA LÀM & PHÂN QUYỀN AI PHẢI TICK / AI ĐƯỢC BỎ QUA -->
+          <div id="adminPane-checklist" class="admin-pane">
+            <!-- KHỐI A: BÁO CÁO NHỮNG PHẦN NHÂN VIÊN CHƯA LÀM -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">⚠️ Báo cáo các mục Checklist nhân viên CHƯA LÀM</h2>
+                  <p class="muted">Thống kê chi tiết những đầu việc nhân viên bỏ trống khi ấn điểm danh</p>
+                </div>
+              </div>
+
+              <div class=" admin-filter-grid" style="margin-bottom:14px;">
+                <input id="missingFilterDate" type="date" class="form-control" />
+                <select id="missingFilterStaff" class="form-control">
+                  <option value="">👤 Tất cả nhân viên</option>
+                </select>
+                <button id="btnClearMissingFilter" type="button" class="btn btn-outline btn-sm">Tất cả ngày</button>
+              </div>
+
+              <div id="adminMissingSummaryStrip" class="missing-summary-strip"></div>
+              <div id="adminTopMissedBox" class="top-missed-box"></div>
+              <div id="adminMissingList" class="missing-entries-list"></div>
             </div>
 
-            <div id="adminCheckinFeed" class="feed-list"></div>
+            <!-- KHỐI B: PHÂN QUYỀN NHÂN VIÊN PHẢI TICK / ĐƯỢC BỎ QUA -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">👥 Phân quyền: Ai phải tick / Ai được bỏ qua Checklist?</h2>
+                  <p class="muted">Bấm vào từng nhân viên để chuyển đổi giữa <strong>Phải tick Checklist</strong> và <strong>Được bỏ qua</strong></p>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button id="btnAllRequireChecklist" type="button" class="btn btn-soft btn-xs">📋 Bắt buộc tất cả</button>
+                  <button id="btnAllSkipChecklist" type="button" class="btn btn-outline btn-xs">⏭️ Bỏ qua tất cả</button>
+                </div>
+              </div>
+
+              <div id="adminPermissionList" class="permission-list"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: TỌA ĐỘ 2KEDU (< 20M = ĐÃ ĐẾN 2KEDU) & GOOGLE SHEETS -->
+          <div id="adminPane-settings" class="admin-pane">
+            <!-- CÀI ĐẶT ĐỊNH VỊ 20M -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">📍 Tọa độ Trung tâm 2KEDU (Dưới 20m = "Đã đến 2KEDU")</h2>
+                  <p class="muted">Khi nhân viên đứng cách tọa độ này dưới 20m, hệ thống tự động đóng dấu <strong>"✅ Đã đến 2KEDU"</strong></p>
+                </div>
+              </div>
+
+              <div id="adminCenterStatusBox" class="gps-card" style="margin-bottom:12px;"></div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                <button id="btnPinCurrentAs2KEdu" type="button" class="btn btn-emerald btn-sm">📍 Ghim vị trí GPS tôi đang đứng làm 2KEDU</button>
+                <select id="selectCheckinCoords" class="form-control" style="flex:1; min-width:210px;">
+                  <option value="">📌 Hoặc lấy tọa độ từ lượt chấm công có sẵn...</option>
+                </select>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="centerLatInput">Vĩ độ (Latitude) 2KEDU</label>
+                  <input id="centerLatInput" type="number" step="any" class="form-control" placeholder="VD: 21.028511" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="centerLngInput">Kinh độ (Longitude) 2KEDU</label>
+                  <input id="centerLngInput" type="number" step="any" class="form-control" placeholder="VD: 105.804817" />
+                </div>
+              </div>
+              <button id="btnSaveCenterCoords" type="button" class="btn btn-primary btn-sm">💾 Lưu tọa độ 2KEDU & Đồng bộ</button>
+            </div>
+
+            <!-- KẾT NỐI GOOGLE SHEETS CŨ -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">☁️ Liên kết dữ liệu Google Sheets / Excel chung</h2>
+                  <p id="sheetsSyncStatusText" class="muted">Đang kiểm tra kết nối...</p>
+                </div>
+                <button id="btnCopyShareLink" type="button" class="btn btn-outline btn-xs" style="display:none;">📋 Copy link gửi NV</button>
+              </div>
+              <div class="sheets-url-row">
+                <input id="sheetsUrlInput" type="url" class="form-control" placeholder="URL Google Apps Script (https://script.google.com/macros/s/.../exec)" />
+                <button id="btnSaveSheetsUrl" type="button" class="btn btn-primary">🔌 Lưu & Đồng bộ</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SCREEN 4: HỒ SƠ & DANH SÁCH TÀI KHOẢN ==================== -->
+      <!-- ==================== SCREEN 4: HỒ SƠ & THÀNH VIÊN ==================== -->
       <section id="screen-profile" class="screen">
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">👤 Cập nhật thông tin tài khoản</h2>
+            <h2 class="card-title">👤 Hồ sơ cá nhân của bạn</h2>
             <button id="btnLogout" type="button" class="btn btn-outline btn-sm">🚪 Đăng xuất</button>
           </div>
           <form id="editProfileForm">
@@ -1349,13 +537,13 @@ tbody tr:last-child td {
                 <input id="profRole" type="text" class="form-control" required />
               </div>
               <div class="form-group">
-                <label class="form-label">Môn</label>
+                <label class="form-label">Môn / Bộ phận</label>
                 <input id="profSubject" type="text" class="form-control" required />
               </div>
             </div>
             <div class="form-group" style="max-width:200px;">
               <label class="form-label">Tuổi</label>
-              <input id="profAge" type="number" min="16" max="75" class="form-control" required />
+              <input id="profAge" type="number" inputmode="numeric" min="16" max="75" class="form-control" required />
             </div>
             <button type="submit" class="btn btn-primary">💾 Lưu thông tin cá nhân</button>
           </form>
@@ -1363,16 +551,15 @@ tbody tr:last-child td {
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">👥 Thành viên đã đăng ký ILove2KEDU</h2>
+            <h2 class="card-title">👥 Danh sách nhân sự ILove2KEDU</h2>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Số điện thoại</th>
-                  <th>Họ tên</th>
-                  <th>Chức vụ</th>
-                  <th>Môn</th>
+                  <th>Họ tên & SĐT</th>
+                  <th>Chức vụ • Môn</th>
+                  <th>Checklist</th>
                   <th>Tuổi</th>
                 </tr>
               </thead>
@@ -1383,7 +570,7 @@ tbody tr:last-child td {
       </section>
     </main>
 
-    <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG KIỂU APP -->
+    <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG CHUẨN APP DI ĐỘNG -->
     <nav class="bottom-nav" aria-label="Điều hướng chính">
       <div class="bottom-nav-inner">
         <button class="bnav-btn active" data-screen="camera" type="button">
@@ -1391,8 +578,8 @@ tbody tr:last-child td {
           <span>Điểm danh</span>
         </button>
         <button class="bnav-btn" data-screen="reports" type="button">
-          <span class="ico">📊</span>
-          <span>Báo cáo</span>
+          <span class="ico">🏆</span>
+          <span>Huy hiệu</span>
         </button>
         <button class="bnav-btn" data-screen="admin" type="button">
           <span class="ico">🛡️</span>
@@ -1406,1479 +593,59 @@ tbody tr:last-child td {
     </nav>
   </div>
 
-  <!-- MODAL PHÓNG TO ẢNH TIMEMARK -->
+  <!-- ==================================================================== -->
+  <!-- BOTTOM-SHEET MODAL XÁC NHẬN CHECKLIST KHI ẤN ĐIỂM DANH TRÊN ĐIỆN THOẠI -->
+  <!-- ==================================================================== -->
+  <div id="checklistModal" class="modal-backdrop sheet-backdrop">
+    <div class="modal sheet-modal">
+      <div class="sheet-handle"></div>
+      <div class="cl-header">
+        <div>
+          <div class="cl-eyebrow">XÁC NHẬN TRƯỚC KHI GỬI ĐIỂM DANH</div>
+          <h3 class="card-title">📋 Checklist: Buổi trước bạn đã?</h3>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="btnModalToggleAllChecklist" type="button" class="btn btn-soft btn-xs">Chọn tất cả</button>
+          <button id="btnCloseChecklistModal" type="button" class="btn btn-ghost btn-xs">✕</button>
+        </div>
+      </div>
+
+      <div class="cl-progress-wrap">
+        <div class="cl-progress-track">
+          <div id="modalClProgressBar" class="cl-progress-fill" style="width:0%;"></div>
+        </div>
+        <div id="modalClProgressText" class="cl-progress-label">0/15 hoàn thành (0%)</div>
+      </div>
+
+      <div id="modalChecklistGroups" class="cl-groups-container sheet-scroll-area"></div>
+
+      <div id="modalMissingNotice" class="missing-live-notice"></div>
+
+      <div class="sheet-footer-actions">
+        <button id="btnConfirmChecklistAndSend" type="button" class="btn btn-primary btn-block btn-lg">
+          🚀 Xác nhận Checklist & Gửi Điểm Danh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PHÓNG TO ẢNH TIMEMARK & CHI TIẾT CHECKLIST -->
   <div id="photoModal" class="modal-backdrop">
     <div class="modal">
       <div class="card-head">
         <h3 id="photoModalTitle" class="card-title">Ảnh chấm công ILove2KEDU</h3>
-        <button id="btnClosePhotoModal" type="button" class="btn btn-outline btn-sm">✕</button>
+        <button id="btnClosePhotoModal" type="button" class="btn btn-outline btn-xs">✕</button>
       </div>
-      <img id="photoModalImg" src="" alt="Ảnh Timemark" style="width:100%; border-radius:14px; border:1px solid var(--border);" />
+      <img id="photoModalImg" src="" alt="Ảnh Timemark" class="modal-full-img" />
       <div id="photoModalInfo" class="muted" style="margin-top:10px;"></div>
     </div>
   </div>
 
-  <!-- TOAST -->
+  <!-- TOAST THÔNG BÁO -->
   <div id="toastBox" class="toast-box"></div>
 
-  <script>
-/**
- * Data Store & Báo cáo Chuyên cần Tuần/Tháng cho ILove2KEDU
- */
-window.ILoveData = (function () {
-  const STORAGE_KEY = 'ilove2kedu_app_state_v3';
-  // URL Google Apps Script chung của trung tâm 2KEDU (tất cả điện thoại nhân viên & Admin tự đồng bộ 2 chiều)
-  const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycby5WUgXppZ6CxhE7atYujAJiTqNV5_2Li_ifIv4a6xza583ZB_iEucXi1Oqw5dRDqLI7g/exec';
-  // SHA-256 của mật khẩu Admin (không lưu dạng chữ thường trong giao diện hay localStorage)
-  const ADMIN_PASS_HASH = '96f20fad11777c31d779560d87118ce504c0ddb914b9f421ba17ece4cc446953';
-
-  function pad(n) {
-    return String(n).padStart(2, '0');
-  }
-
-  function normalizePhone(phone) {
-    let digits = String(phone || '').replace(/[^\d]/g, '').trim();
-    if (digits.startsWith('84') && digits.length === 11) {
-      digits = '0' + digits.slice(2);
-    } else if (digits.length === 9 && /^[35789]/.test(digits)) {
-      digits = '0' + digits;
-    }
-    return digits;
-  }
-
-  function formatYMD(d) {
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  }
-
-  function formatYM(d) {
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
-  }
-
-  function formatHMS(d) {
-    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-  }
-
-  async function verifyAdminPassword(input) {
-    const clean = String(input || '').trim();
-    if (!clean) return false;
-    if (window.crypto && window.crypto.subtle) {
-      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(clean));
-      const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-      return hex === ADMIN_PASS_HASH;
-    }
-    return btoa(clean) === 'MmtrZWR1MQ==';
-  }
-
-  function getISOWeekString(date) {
-    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-    const dayNum = d.getUTCDay() || 7;
-    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-    return `${d.getUTCFullYear()}-W${pad(weekNo)}`;
-  }
-
-  function getWeekRange(weekStr) {
-    const match = String(weekStr || '').match(/^(\d{4})-W(\d{2})$/);
-    if (!match) {
-      return getWeekRange(getISOWeekString(new Date()));
-    }
-    const year = parseInt(match[1], 10);
-    const week = parseInt(match[2], 10);
-    const simple = new Date(Date.UTC(year, 0, 1 + (week - 1) * 7));
-    const dow = simple.getUTCDay();
-    const monday = new Date(simple);
-    if (dow <= 4) monday.setUTCDate(simple.getUTCDate() - (dow === 0 ? 6 : dow - 1));
-    else monday.setUTCDate(simple.getUTCDate() + 8 - dow);
-
-    const sunday = new Date(monday);
-    sunday.setUTCDate(monday.getUTCDate() + 6);
-
-    const startYMD = `${monday.getUTCFullYear()}-${pad(monday.getUTCMonth() + 1)}-${pad(monday.getUTCDate())}`;
-    const endYMD = `${sunday.getUTCFullYear()}-${pad(sunday.getUTCMonth() + 1)}-${pad(sunday.getUTCDate())}`;
-    return {
-      startYMD,
-      endYMD,
-      label: `Tuần ${week}/${year} (${startYMD.slice(8)}/${startYMD.slice(5, 7)} – ${endYMD.slice(8)}/${endYMD.slice(5, 7)})`
-    };
-  }
-
-  function isDateInPeriod(dateYMD, mode, weekStr, monthStr) {
-    if (!dateYMD) return false;
-    if (mode === 'week') {
-      const range = getWeekRange(weekStr);
-      return dateYMD >= range.startYMD && dateYMD <= range.endYMD;
-    }
-    return String(dateYMD).startsWith(monthStr);
-  }
-
-  function createDemoSvg(user, dateStr, timeStr, locText) {
-    const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e3a8a"/>
-            <stop offset="65%" stop-color="#2563eb"/>
-            <stop offset="100%" stop-color="#38bdf8"/>
-          </linearGradient>
-        </defs>
-        <rect width="420" height="560" fill="url(#bg)"/>
-        <circle cx="210" cy="200" r="58" fill="rgba(255,255,255,0.24)"/>
-        <path d="M115 350 C115 280 305 280 305 350" fill="rgba(255,255,255,0.24)"/>
-        <rect x="12" y="486" width="396" height="62" rx="10" fill="rgba(15,23,42,0.46)"/>
-        <rect x="12" y="492" width="4" height="50" fill="#f43f5e"/>
-        <text x="24" y="506" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">${timeStr} • ${dateStr}</text>
-        <text x="312" y="505" fill="#fda4af" font-family="Arial, sans-serif" font-size="11" font-weight="bold">♥ ILove2KEDU</text>
-        <text x="24" y="524" fill="#f8fafc" font-family="Arial, sans-serif" font-size="11">${user.name} • ${user.role} • ${user.subject} (${user.age}t)</text>
-        <text x="24" y="540" fill="#bae6fd" font-family="Arial, sans-serif" font-size="10.5">📍 ${locText}</text>
-      </svg>`;
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-
-  function buildInitialState() {
-    // Khi đã kết nối Google Sheets chung của trung tâm 2KEDU, bắt đầu sạch sẽ từ dữ liệu thật trên Google Sheet
-    if (DEFAULT_SHEETS_URL) {
-      return {
-        currentPhone: '',
-        sheetsUrl: DEFAULT_SHEETS_URL,
-        accounts: [],
-        checkins: []
-      };
-    }
-
-    const now = new Date();
-    const weekRange = getWeekRange(getISOWeekString(now));
-    // Tạo các ngày nằm trong tuần hiện tại để báo cáo tuần & tháng đều hiển thị đẹp ngay
-    const startParts = weekRange.startYMD.split('-').map(Number);
-    const dayOfWeek = (offset) => {
-      const d = new Date(startParts[0], startParts[1] - 1, startParts[2] + offset);
-      return formatYMD(d);
-    };
-
-    const accounts = [
-      { phone: '0901234501', name: 'Nguyễn Minh Anh', role: 'Giáo viên', subject: 'IELTS', age: 26 },
-      { phone: '0901234502', name: 'Trần Quốc Bảo', role: 'Giáo viên', subject: 'Toán', age: 28 },
-      { phone: '0901234503', name: 'Lê Thảo Vy', role: 'Trợ giảng', subject: 'Tiếng Anh', age: 22 },
-      { phone: '0901234504', name: 'Phạm Đức Huy', role: 'Tư vấn tuyển sinh', subject: 'Tuyển sinh', age: 25 }
-    ];
-
-    const mkCheck = (id, acc, date, time, status, note) => ({
-      id,
-      phone: acc.phone,
-      name: acc.name,
-      role: acc.role,
-      subject: acc.subject,
-      age: acc.age,
-      date,
-      time,
-      lat: 21.028511,
-      lng: 105.804817,
-      locationText: 'Trung tâm 2KEDU, Hà Nội',
-      mapsUrl: 'https://www.google.com/maps?q=21.028511,105.804817',
-      status,
-      note,
-      photoUrl: createDemoSvg(acc, date, time, 'Trung tâm 2KEDU, Hà Nội')
-    });
-
-    const checkins = [
-      // Minh Anh: 3 buổi đều đúng giờ -> Ong chăm chỉ
-      mkCheck('TM-D1', accounts[0], dayOfWeek(0), '07:50:12', 'on_time', 'Dạy lớp IELTS K15'),
-      mkCheck('TM-D2', accounts[0], dayOfWeek(1), '07:48:05', 'early', 'Đến sớm chuẩn bị đề'),
-      mkCheck('TM-D3', accounts[0], dayOfWeek(2), '07:55:20', 'on_time', 'Lớp sáng'),
-
-      // Quốc Bảo: 4 buổi đi muộn (> 3 buổi) -> Ong lazy
-      mkCheck('TM-D4', accounts[1], dayOfWeek(0), '08:16:10', 'late', 'Kẹt xe'),
-      mkCheck('TM-D5', accounts[1], dayOfWeek(1), '08:22:45', 'late', 'Ngủ quên'),
-      mkCheck('TM-D6', accounts[1], dayOfWeek(2), '08:14:30', 'late', 'Tắc đường'),
-      mkCheck('TM-D7', accounts[1], dayOfWeek(3), '08:19:00', 'late', 'Đến muộn'),
-
-      // Thảo Vy: 2 buổi đúng giờ -> Ong chăm chỉ
-      mkCheck('TM-D8', accounts[2], dayOfWeek(1), '07:45:00', 'early', 'Chuẩn bị bài giảng'),
-      mkCheck('TM-D9', accounts[2], dayOfWeek(2), '07:57:10', 'on_time', 'Trợ giảng ca sáng'),
-
-      // Đức Huy: 2 buổi, 1 buổi muộn -> Nhắc nhở
-      mkCheck('TM-D10', accounts[3], dayOfWeek(1), '07:59:00', 'on_time', 'Trực tư vấn'),
-      mkCheck('TM-D11', accounts[3], dayOfWeek(2), '08:12:00', 'late', 'Gặp khách ngoài')
-    ];
-
-    return {
-      currentPhone: '',
-      sheetsUrl: '',
-      accounts,
-      checkins
-    };
-  }
-
-  function load() {
-    let stateObj = null;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        const base = buildInitialState();
-        stateObj = Object.assign(base, parsed);
-      }
-    } catch (e) {
-      console.warn('LocalStorage error:', e);
-    }
-    if (!stateObj) {
-      stateObj = buildInitialState();
-    }
-
-    // Hỗ trợ tự nhận URL Google Sheets từ tham số ?api=... trên đường link chia sẻ
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const apiParam = params.get('api');
-      if (apiParam && apiParam.startsWith('https://script.google.com/')) {
-        stateObj.sheetsUrl = apiParam.trim();
-      }
-    } catch (_) {}
-
-    if (!stateObj.sheetsUrl && DEFAULT_SHEETS_URL) {
-      stateObj.sheetsUrl = DEFAULT_SHEETS_URL;
-    }
-
-    save(stateObj);
-    return stateObj;
-  }
-
-  function save(state) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      // Nếu ảnh base64 làm đầy localStorage, rút gọn bớt ảnh cũ ở bản lưu tạm để không mất dữ liệu
-      try {
-        const slim = Object.assign({}, state, {
-          checkins: (state.checkins || []).map((c, idx) =>
-            idx > 8 && c.photoUrl && c.photoUrl.startsWith('data:image/jpeg')
-              ? Object.assign({}, c, { photoUrl: '' })
-              : c
-          )
-        });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
-      } catch (_) {
-        console.warn('Không lưu được LocalStorage:', e);
-      }
-    }
-  }
-
-  /**
-   * Xếp loại Ong chăm chỉ / Ong lazy
-   * - Muộn quá 3 buổi (> 3): Ong lazy
-   * - Không có buổi nào muộn (=== 0) & có đi làm: Ong chăm chỉ
-   */
-  function getBeeRating(totalSessions, lateCount) {
-    if (lateCount > 3) {
-      return { type: 'lazy', label: '😴 Ong lazy', cls: 'badge-bee-lazy' };
-    }
-    if (totalSessions === 0) {
-      return { type: 'none', label: '— Chưa đi làm', cls: 'badge-neutral' };
-    }
-    if (lateCount === 0) {
-      return { type: 'busy', label: '🐝 Ong chăm chỉ', cls: 'badge-bee-good' };
-    }
-    return { type: 'warn', label: `⚠️ Muộn ${lateCount} buổi`, cls: 'badge-bee-warn' };
-  }
-
-  function buildReport(state, mode, weekStr, monthStr, scope) {
-    const periodCheckins = state.checkins.filter((c) => isDateInPeriod(c.date, mode, weekStr, monthStr));
-
-    // Gộp danh sách từ accounts + bất kỳ SĐT nào có trong checkins để không bao giờ bị sót nhân viên
-    const mergedMap = new Map();
-    (state.accounts || []).forEach((a) => {
-      const p = normalizePhone(a.phone);
-      if (p) mergedMap.set(p, a);
-    });
-    (state.checkins || []).forEach((c) => {
-      const p = normalizePhone(c.phone);
-      if (p && !mergedMap.has(p)) {
-        mergedMap.set(p, {
-          phone: p,
-          name: c.name || p,
-          role: c.role || '',
-          subject: c.subject || '',
-          age: c.age || ''
-        });
-      }
-    });
-    const allAccounts = Array.from(mergedMap.values());
-
-    const targetAccounts = scope === 'me'
-      ? allAccounts.filter((a) => normalizePhone(a.phone) === normalizePhone(state.currentPhone))
-      : allAccounts;
-
-    const rows = targetAccounts.map((acc) => {
-      const p = normalizePhone(acc.phone);
-      const myChecks = periodCheckins.filter((c) => normalizePhone(c.phone) === p);
-
-      const totalSessions = myChecks.length;
-      const onTimeCount = myChecks.filter((c) => c.status === 'on_time' || c.status === 'early').length;
-      const lateCount = myChecks.filter((c) => c.status === 'late').length;
-      const rating = getBeeRating(totalSessions, lateCount);
-
-      return {
-        account: acc,
-        totalSessions,
-        onTimeCount,
-        lateCount,
-        rating
-      };
-    });
-
-    return {
-      periodLabel: mode === 'week' ? getWeekRange(weekStr).label : `Tháng ${monthStr}`,
-      rows,
-      totals: {
-        sessions: rows.reduce((s, r) => s + r.totalSessions, 0),
-        onTime: rows.reduce((s, r) => s + r.onTimeCount, 0),
-        late: rows.reduce((s, r) => s + r.lateCount, 0),
-        busyBees: rows.filter((r) => r.rating.type === 'busy').length,
-        lazyBees: rows.filter((r) => r.rating.type === 'lazy').length
-      }
-    };
-  }
-
-  function exportReportExcel(report, fileSuffix) {
-    const exportRows = report.rows.map((r) => ({
-      'Số điện thoại': r.account.phone,
-      'Họ tên': r.account.name,
-      'Chức vụ': r.account.role,
-      'Môn': r.account.subject,
-      'Tuổi': r.account.age,
-      'Số buổi đi làm': r.totalSessions,
-      'Đúng giờ / Sớm': r.onTimeCount,
-      'Số buổi đi muộn': r.lateCount,
-      'Xếp loại': r.rating.label.replace(/^[^\s]+\s/, '')
-    }));
-
-    if (window.XLSX) {
-      const ws = window.XLSX.utils.json_to_sheet(exportRows);
-      const wb = window.XLSX.utils.book_new();
-      window.XLSX.utils.book_append_sheet(wb, ws, 'BaoCao_ILove2KEDU');
-      window.XLSX.writeFile(wb, `BaoCao_ILove2KEDU_${fileSuffix}.xlsx`);
-    } else {
-      const headers = Object.keys(exportRows[0] || {});
-      const lines = [headers.join(',')].concat(
-        exportRows.map((r) => headers.map((h) => `"${r[h]}"`).join(','))
-      );
-      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `BaoCao_ILove2KEDU_${fileSuffix}.csv`;
-      a.click();
-    }
-  }
-
-  async function fetchFromGoogleSheets(scriptUrl) {
-    if (!scriptUrl || !scriptUrl.startsWith('http')) return null;
-    const url = new URL(scriptUrl);
-    url.searchParams.set('action', 'sync');
-    url.searchParams.set('_t', String(Date.now()));
-    const res = await fetch(url.toString(), { method: 'GET', redirect: 'follow' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (data && data.ok === false) throw new Error(data.error || 'Lỗi đọc Google Sheets');
-    return data;
-  }
-
-  async function pushToGoogleSheets(scriptUrl, action, payload) {
-    if (!scriptUrl || !scriptUrl.startsWith('http')) return null;
-    const res = await fetch(scriptUrl, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ action }, payload))
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (data && data.ok === false) throw new Error(data.error || 'Lỗi ghi Google Sheets');
-    return data;
-  }
-
-  return {
-    normalizePhone,
-    formatYMD,
-    formatYM,
-    formatHMS,
-    verifyAdminPassword,
-    getISOWeekString,
-    getWeekRange,
-    load,
-    save,
-    buildReport,
-    exportReportExcel,
-    fetchFromGoogleSheets,
-    pushToGoogleSheets
-  };
-})();
-
-</script>
-  <script>
-/**
- * Timemark Camera + GPS + Watermark Engine cho ILove2KEDU
- */
-window.TimemarkEngine = (function () {
-  let mediaStream = null;
-  let facingMode = 'user';
-
-  function getPositionWithFallback() {
-    return new Promise((resolve, reject) => {
-      if (!navigator.geolocation) {
-        reject(new Error('Trình duyệt không hỗ trợ GPS.'));
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        resolve,
-        (err) => {
-          if (err.code === 1) {
-            reject(err);
-            return;
-          }
-          // Fallback tự động sang định vị Wi-Fi/mạng khi trong nhà không bắt được vệ tinh GPS
-          navigator.geolocation.getCurrentPosition(
-            resolve,
-            reject,
-            { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 }
-          );
-        },
-        { enableHighAccuracy: true, timeout: 7000, maximumAge: 15000 }
-      );
-    });
-  }
-
-  async function fetchGPS() {
-    try {
-      const pos = await getPositionWithFallback();
-      const lat = Number(pos.coords.latitude.toFixed(6));
-      const lng = Number(pos.coords.longitude.toFixed(6));
-      const accuracy = Math.round(pos.coords.accuracy || 0);
-      const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-      let address = '';
-      try {
-        const ctrl = new AbortController();
-        setTimeout(() => ctrl.abort(), 3500);
-        const r = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=vi`,
-          { signal: ctrl.signal }
-        );
-        if (r.ok) {
-          const d = await r.json();
-          if (d && d.display_name) {
-            address = d.display_name.split(',').slice(0, 4).join(', ');
-          }
-        }
-      } catch (_) {}
-
-      return {
-        lat,
-        lng,
-        accuracy,
-        mapsUrl,
-        locationText: address || `Tọa độ ${lat}, ${lng}`
-      };
-    } catch (err) {
-      let msg = 'Không lấy được vị trí GPS.';
-      if (err && err.code === 1) msg = 'Vui lòng cấp quyền vị trí (GPS) cho trình duyệt.';
-      else if (err && err.code === 2) msg = 'Chưa bật định vị GPS trên thiết bị.';
-      else if (err && err.code === 3) msg = 'Quá thời gian dò GPS, hãy bấm "Định vị lại".';
-      else if (err && err.message) msg = err.message;
-      throw new Error(msg);
-    }
-  }
-
-  async function startCamera(videoEl, mode) {
-    stopCamera(videoEl);
-    if (mode) facingMode = mode;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error('Không mở được camera trực tiếp. Hãy bấm biểu tượng 🖼️ để chụp bằng camera điện thoại!');
-    }
-    mediaStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: facingMode }, width: { ideal: 900 }, height: { ideal: 1200 } },
-      audio: false
-    });
-    videoEl.srcObject = mediaStream;
-    videoEl.classList.toggle('mirrored', facingMode === 'user');
-    await videoEl.play();
-    return facingMode;
-  }
-
-  function stopCamera(videoEl) {
-    if (mediaStream) {
-      mediaStream.getTracks().forEach((t) => t.stop());
-      mediaStream = null;
-    }
-    if (videoEl) videoEl.srcObject = null;
-  }
-
-  function isCameraRunning() {
-    return Boolean(mediaStream);
-  }
-
-  async function flipCamera(videoEl) {
-    facingMode = facingMode === 'user' ? 'environment' : 'user';
-    return startCamera(videoEl, facingMode);
-  }
-
-  function roundRect(ctx, x, y, w, h, r) {
-    const rad = Math.max(0, Math.min(r, w / 2, h / 2));
-    ctx.beginPath();
-    ctx.moveTo(x + rad, y);
-    ctx.arcTo(x + w, y, x + w, y + h, rad);
-    ctx.arcTo(x + w, y + h, x, y + h, rad);
-    ctx.arcTo(x, y + h, x, y, rad);
-    ctx.arcTo(x, y, x + w, y, rad);
-    ctx.closePath();
-  }
-
-  /**
-   * Vẽ dấu Timemark nhỏ gọn, mờ nhẹ ở mép dưới ảnh để không che khuôn mặt/nội dung ảnh
-   */
-  function drawTimemarkStamp(ctx, w, h, info) {
-    const pad = Math.round(w * 0.025);
-    const scale = w / 720;
-    const boxW = w - pad * 2;
-    const boxH = Math.round(86 * scale);
-    const boxX = pad;
-    const boxY = h - boxH - pad;
-
-    ctx.save();
-    // Nền trong suốt nhẹ để vẫn nhìn rõ ảnh phía sau
-    roundRect(ctx, boxX, boxY, boxW, boxH, Math.round(10 * scale));
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.42)';
-    ctx.fill();
-
-    // Đường kẻ nhấn mảnh bên trái (dùng fillRect để không bao giờ bị lỗi bán kính)
-    ctx.fillStyle = 'rgba(244, 63, 94, 0.9)';
-    ctx.fillRect(boxX, boxY + Math.round(8 * scale), Math.max(3, Math.round(4 * scale)), boxH - Math.round(16 * scale));
-
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
-    ctx.shadowBlur = 3;
-
-    const leftX = boxX + Math.round(14 * scale);
-
-    // Dòng 1: Giờ + Ngày + chữ ILove2KEDU nhỏ gọn góc phải
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `800 ${Math.round(22 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    ctx.fillText(`${info.timeText}  •  ${info.dateText}`, leftX, boxY + Math.round(27 * scale));
-
-    ctx.fillStyle = '#fda4af';
-    ctx.font = `700 ${Math.round(13 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    const brandText = '♥ ILove2KEDU';
-    const bw = ctx.measureText(brandText).width;
-    ctx.fillText(brandText, boxX + boxW - bw - Math.round(12 * scale), boxY + Math.round(25 * scale));
-
-    // Dòng 2: Thông tin nhân sự
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = `600 ${Math.round(14 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    const maxUser = 66;
-    const uStr = info.userLine.length > maxUser ? info.userLine.slice(0, maxUser - 1) + '…' : info.userLine;
-    ctx.fillText(uStr, leftX, boxY + Math.round(51 * scale));
-
-    // Dòng 3: Vị trí GPS
-    ctx.fillStyle = '#bae6fd';
-    ctx.font = `500 ${Math.round(13 * scale)}px "Be Vietnam Pro", Arial, sans-serif`;
-    const maxLoc = 70;
-    const locStr = info.gpsLine.length > maxLoc ? info.gpsLine.slice(0, maxLoc - 1) + '…' : info.gpsLine;
-    ctx.fillText(locStr, leftX, boxY + Math.round(72 * scale));
-
-    ctx.restore();
-  }
-
-  function captureFromVideo(videoEl, canvasEl, info) {
-    const vw = videoEl.videoWidth || 720;
-    const vh = videoEl.videoHeight || 960;
-    const maxW = 720;
-    const ratio = vw > maxW ? maxW / vw : 1;
-    const w = Math.round(vw * ratio);
-    const h = Math.round(vh * ratio);
-
-    canvasEl.width = w;
-    canvasEl.height = h;
-    const ctx = canvasEl.getContext('2d');
-    ctx.save();
-    if (facingMode === 'user') {
-      ctx.translate(w, 0);
-      ctx.scale(-1, 1);
-    }
-    ctx.drawImage(videoEl, 0, 0, w, h);
-    ctx.restore();
-
-    drawTimemarkStamp(ctx, w, h, info);
-    return canvasEl.toDataURL('image/jpeg', 0.8);
-  }
-
-  function captureFromFile(file, canvasEl, info) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 720;
-          const ratio = img.width > maxW ? maxW / img.width : 1;
-          const w = Math.round(img.width * ratio);
-          const h = Math.round(img.height * ratio);
-          canvasEl.width = w;
-          canvasEl.height = h;
-          const ctx = canvasEl.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          drawTimemarkStamp(ctx, w, h, info);
-          resolve(canvasEl.toDataURL('image/jpeg', 0.8));
-        };
-        img.onerror = () => reject(new Error('Không đọc được ảnh.'));
-        img.src = reader.result;
-      };
-      reader.onerror = () => reject(new Error('Lỗi tải ảnh.'));
-      reader.readAsDataURL(file);
-    });
-  }
-
-  return {
-    fetchGPS,
-    startCamera,
-    stopCamera,
-    isCameraRunning,
-    flipCamera,
-    captureFromVideo,
-    captureFromFile
-  };
-})();
-
-</script>
-  <script>
-/**
- * ILove2KEDU App Controller - Đơn giản, đẹp, chuẩn phong cách Timemark
- */
-(function () {
-  const Data = window.ILoveData;
-  const TM = window.TimemarkEngine;
-  const $ = (id) => document.getElementById(id);
-
-  let state = Data.load();
-  let currentGps = null;
-  let capturedPhotoUrl = '';
-  let reportMode = 'week'; // 'week' | 'month'
-  let isAdminUnlocked = false;
-
-  const DAYS_VI = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function toast(msg, type = 'info') {
-    const el = document.createElement('div');
-    el.className = `toast ${type}`;
-    el.textContent = msg;
-    $('toastBox').appendChild(el);
-    setTimeout(() => {
-      el.style.opacity = '0';
-      el.style.transition = 'opacity 0.2s';
-      setTimeout(() => el.remove(), 220);
-    }, 3200);
-  }
-
-  function getCurrentUser() {
-    const p = Data.normalizePhone(state.currentPhone);
-    return state.accounts.find((a) => Data.normalizePhone(a.phone) === p) || null;
-  }
-
-  function getStatusBadge(status) {
-    if (status === 'late') return '<span class="badge badge-late">🔴 Đi muộn</span>';
-    if (status === 'early') return '<span class="badge badge-early">🔵 Đi sớm</span>';
-    return '<span class="badge badge-on_time">✅ Đúng giờ</span>';
-  }
-
-  /* ==========================================================================
-   * 1. TRANG CHỦ: TẠO TÀI KHOẢN & ĐĂNG NHẬP SĐT
-   * ========================================================================== */
-  function renderQuickAccounts() {
-    const wrapper = $('quickAccountChips').closest('.quick-accounts');
-    if (state.sheetsUrl && state.sheetsUrl.startsWith('http')) {
-      // Ở chế độ dữ liệu thật đồng bộ Google Sheet, ẩn danh sách chọn nhanh để tránh chọn nhầm tài khoản người khác
-      if (wrapper) wrapper.style.display = 'none';
-      return;
-    }
-    if (wrapper) wrapper.style.display = state.accounts.length ? 'block' : 'none';
-    $('quickAccountChips').innerHTML = state.accounts.slice(0, 6).map((a) => `
-      <button type="button" class="quick-chip" data-quick-phone="${esc(a.phone)}">
-        ${esc(a.name)} • ${esc(a.phone)}
-      </button>
-    `).join('');
-  }
-
-  function showAuthScreen() {
-    TM.stopCamera($('tmVideo'));
-    $('authScreen').style.display = 'flex';
-    $('appShell').classList.remove('active');
-    renderQuickAccounts();
-  }
-
-  function updateSyncStatusUI() {
-    const connected = Boolean(state.sheetsUrl && state.sheetsUrl.startsWith('http'));
-    const statusEl = $('sheetsSyncStatusText');
-    const copyBtn = $('btnCopyShareLink');
-    if (statusEl) {
-      statusEl.innerHTML = connected
-        ? '<strong style="color:var(--green);">🟢 Đã kết nối Google Sheets chung!</strong> Mọi nhân viên chấm công từ điện thoại sẽ tự đồng bộ về đây.'
-        : '<strong style="color:var(--amber);">🟡 Chưa kết nối Google Sheets!</strong> Hiện web chỉ lưu cục bộ trên máy này — để thấy tất cả nhân viên từ điện thoại khác, hãy dán URL Google Apps Script bên dưới.';
-    }
-    if (copyBtn) {
-      copyBtn.style.display = connected ? 'inline-flex' : 'none';
-    }
-  }
-
-  async function syncFromCloud(showNotification = false) {
-    if (!state.sheetsUrl || !state.sheetsUrl.startsWith('http')) {
-      if (showNotification) {
-        toast('Chưa kết nối Google Sheets chung nên chỉ hiển thị dữ liệu trên máy này.', 'warning');
-      }
-      return false;
-    }
-    try {
-      const remote = await Data.fetchFromGoogleSheets(state.sheetsUrl);
-      if (remote && remote.ok) {
-        if (Array.isArray(remote.accounts)) {
-          // Giữ lại tài khoản hiện tại nếu vừa đăng ký chưa kịp đẩy xong
-          const map = new Map();
-          remote.accounts.forEach((a) => map.set(Data.normalizePhone(a.phone), a));
-          const cur = getCurrentUser();
-          if (cur && !map.has(Data.normalizePhone(cur.phone))) {
-            map.set(Data.normalizePhone(cur.phone), cur);
-          }
-          state.accounts = Array.from(map.values());
-        }
-        if (Array.isArray(remote.checkins)) {
-          state.checkins = remote.checkins;
-        }
-        Data.save(state);
-        renderQuickAccounts();
-        renderMyRecentFeed();
-        renderReports();
-        renderMembersTable();
-        if (isAdminUnlocked) renderAdminFeed();
-        if (showNotification) {
-          toast(`Đã đồng bộ ${state.accounts.length} nhân viên & ${state.checkins.length} lượt chấm công từ Google Sheets!`, 'success');
-        }
-        return true;
-      }
-    } catch (err) {
-      if (showNotification) {
-        toast(`Không tải được từ Google Sheets: ${err.message}`, 'error');
-      }
-    }
-    return false;
-  }
-
-  function enterApp() {
-    const user = getCurrentUser();
-    if (!user) {
-      showAuthScreen();
-      return;
-    }
-    $('authScreen').style.display = 'none';
-    $('appShell').classList.add('active');
-    $('topUserName').textContent = user.name;
-    updateSyncStatusUI();
-    renderProfileUI();
-    renderMyRecentFeed();
-    renderReports();
-    renderMembersTable();
-    refreshGPS();
-    syncFromCloud(false);
-  }
-
-  /* ==========================================================================
-   * 2. ĐỒNG HỒ LIVE WATERMARK TIMEMARK & GPS
-   * ========================================================================== */
-  function getLiveTimestampInfo() {
-    const now = new Date();
-    const user = getCurrentUser();
-    const timeText = Data.formatHMS(now);
-    const dateText = `${DAYS_VI[now.getDay()]}, ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-    const userLine = user
-      ? `👤 ${user.name} (${user.phone}) • ${user.role} • ${user.subject} • ${user.age}t`
-      : '👤 Thành viên ILove2KEDU';
-    const gpsLine = currentGps
-      ? `📍 ${currentGps.locationText} (${currentGps.lat}, ${currentGps.lng})`
-      : '📍 Chưa lấy được vị trí GPS';
-    return { now, timeText, dateText, userLine, gpsLine };
-  }
-
-  function startTimemarkClock() {
-    function tick() {
-      const info = getLiveTimestampInfo();
-      $('wmLiveTime').textContent = info.timeText;
-      $('wmLiveDate').textContent = info.dateText;
-      $('wmLiveUser').textContent = info.userLine;
-      $('wmLiveGps').textContent = info.gpsLine;
-    }
-    tick();
-    setInterval(tick, 1000);
-  }
-
-  async function refreshGPS() {
-    $('camGpsStatusPill').textContent = '📍 Đang dò GPS...';
-    $('gpsDetailCard').classList.remove('ready');
-    $('gpsDetailText').textContent = 'Đang thu thập vị trí hiện tại...';
-
-    try {
-      const gps = await TM.fetchGPS();
-      currentGps = gps;
-      $('camGpsStatusPill').textContent = `📍 GPS sẵn sàng (±${gps.accuracy}m)`;
-      $('gpsDetailCard').classList.add('ready');
-      $('gpsDetailText').innerHTML = `
-        <div><strong>${esc(gps.locationText)}</strong></div>
-        <div>Tọa độ: ${gps.lat}, ${gps.lng} • <a href="${esc(gps.mapsUrl)}" target="_blank" style="color:var(--primary); font-weight:600;">Xem Google Maps</a></div>
-      `;
-    } catch (err) {
-      currentGps = null;
-      $('camGpsStatusPill').textContent = '⚠️ Chưa có GPS';
-      $('gpsDetailText').innerHTML = `<span style="color:var(--red);">${esc(err.message)}</span>`;
-    }
-  }
-
-  /* ==========================================================================
-   * 3. CAMERA TIMEMARK & GỬI ĐIỂM DANH
-   * ========================================================================== */
-  function resetCameraToIdle() {
-    capturedPhotoUrl = '';
-    TM.stopCamera($('tmVideo'));
-    $('tmVideo').style.display = 'none';
-    $('tmPreviewImg').style.display = 'none';
-    $('tmPlaceholder').style.display = 'block';
-    $('tmLiveOverlay').style.display = 'block';
-    $('shutterRow').style.display = 'flex';
-    $('afterCaptureBar').style.display = 'none';
-    $('shutterIcon').textContent = '📷';
-    $('camHintText').textContent = 'Bấm nút tròn ở giữa để mở Camera & chụp ảnh Timemark';
-  }
-
-  function showCapturedPreview(dataUrl) {
-    capturedPhotoUrl = dataUrl;
-    TM.stopCamera($('tmVideo'));
-    $('tmVideo').style.display = 'none';
-    $('tmPlaceholder').style.display = 'none';
-    $('tmLiveOverlay').style.display = 'none';
-    $('tmPreviewImg').src = dataUrl;
-    $('tmPreviewImg').style.display = 'block';
-    $('shutterRow').style.display = 'none';
-    $('afterCaptureBar').style.display = 'grid';
-    $('camHintText').textContent = 'Ảnh đã tự động đóng dấu ngày giờ & vị trí ILove2KEDU!';
-  }
-
-  async function handleShutterClick() {
-    if (!TM.isCameraRunning()) {
-      try {
-        await TM.startCamera($('tmVideo'));
-        $('tmPlaceholder').style.display = 'none';
-        $('tmPreviewImg').style.display = 'none';
-        $('tmVideo').style.display = 'block';
-        $('tmLiveOverlay').style.display = 'block';
-        $('shutterIcon').textContent = '📸';
-        $('camHintText').textContent = 'Camera đã sẵn sàng — bấm nút tròn để chụp ảnh!';
-      } catch (err) {
-        toast(err.message, 'warning');
-      }
-      return;
-    }
-
-    const info = getLiveTimestampInfo();
-    const photoUrl = TM.captureFromVideo($('tmVideo'), $('tmCanvas'), info);
-    showCapturedPreview(photoUrl);
-    toast('Đã chụp ảnh Timemark thành công!', 'success');
-  }
-
-  async function handleSubmitCheckin() {
-    const user = getCurrentUser();
-    if (!user) return;
-    if (!capturedPhotoUrl) {
-      toast('Vui lòng chụp ảnh điểm danh trước!', 'error');
-      return;
-    }
-    if (!currentGps) {
-      $('camHintText').innerHTML = '<strong style="color:var(--red);">⚠️ Chưa lấy được vị trí GPS! Hãy cho phép quyền vị trí rồi bấm "Định vị lại" ở góc trên ảnh.</strong>';
-      toast('Đang cần vị trí GPS để chấm công — hãy bật định vị rồi bấm "Định vị lại"!', 'error');
-      refreshGPS();
-      return;
-    }
-
-    const now = new Date();
-    const record = {
-      id: `TM-${Date.now()}`,
-      phone: user.phone,
-      name: user.name,
-      role: user.role,
-      subject: user.subject,
-      age: user.age,
-      date: Data.formatYMD(now),
-      time: Data.formatHMS(now),
-      lat: currentGps.lat,
-      lng: currentGps.lng,
-      locationText: currentGps.locationText,
-      mapsUrl: currentGps.mapsUrl,
-      status: 'on_time',
-      note: $('checkinNote').value.trim(),
-      photoUrl: capturedPhotoUrl
-    };
-
-    const btn = $('btnSubmitPhoto');
-    btn.disabled = true;
-    btn.textContent = '⏳ Đang gửi...';
-
-    try {
-      if (state.sheetsUrl) {
-        const res = await Data.pushToGoogleSheets(state.sheetsUrl, 'checkin', { record });
-        if (res && res.photoUrl) record.photoUrl = res.photoUrl;
-        if (res && Array.isArray(res.accounts)) state.accounts = res.accounts;
-        if (res && Array.isArray(res.checkins)) {
-          state.checkins = res.checkins;
-        } else {
-          state.checkins.unshift(record);
-        }
-      } else {
-        state.checkins.unshift(record);
-      }
-      Data.save(state);
-
-      $('checkinNote').value = '';
-      resetCameraToIdle();
-      renderMyRecentFeed();
-      renderReports();
-      if (isAdminUnlocked) renderAdminFeed();
-      toast(`✅ Đã điểm danh lúc ${record.time}!`, 'success');
-    } catch (err) {
-      toast(`Lưu cục bộ thành công (chưa đồng bộ được Google Sheet: ${err.message})`, 'warning');
-      state.checkins.unshift(record);
-      Data.save(state);
-      resetCameraToIdle();
-      renderMyRecentFeed();
-      renderReports();
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '✅ Gửi điểm danh';
-    }
-  }
-
-  function renderProfileUI() {
-    const user = getCurrentUser();
-    if (!user) return;
-    $('myProfileStrip').innerHTML = `
-      <span class="profile-tag">📱 <strong>${esc(user.phone)}</strong></span>
-      <span class="profile-tag">💼 <strong>${esc(user.role)}</strong></span>
-      <span class="profile-tag">📚 Môn: <strong>${esc(user.subject)}</strong></span>
-      <span class="profile-tag">🎂 <strong>${esc(user.age)} tuổi</strong></span>
-    `;
-
-    $('profPhone').value = user.phone;
-    $('profName').value = user.name;
-    $('profRole').value = user.role;
-    $('profSubject').value = user.subject;
-    $('profAge').value = user.age;
-  }
-
-  function renderMyRecentFeed() {
-    const user = getCurrentUser();
-    if (!user) return;
-    const today = Data.formatYMD(new Date());
-    const myItems = state.checkins.filter((c) => Data.normalizePhone(c.phone) === Data.normalizePhone(user.phone));
-    const todayCount = myItems.filter((c) => c.date === today).length;
-    $('myTodayBadge').textContent = `${todayCount} lượt hôm nay`;
-
-    if (!myItems.length) {
-      $('myRecentFeed').innerHTML = '<div class="empty">Bạn chưa có lượt chấm công nào. Hãy bấm nút chụp ảnh bên trái!</div>';
-      return;
-    }
-
-    $('myRecentFeed').innerHTML = myItems.slice(0, 6).map((c) => `
-      <div class="checkin-item">
-        <img class="checkin-thumb" src="${esc(c.photoUrl)}" alt="Ảnh chấm công" data-photo-id="${esc(c.id)}" />
-        <div>
-          <div class="item-head">
-            <div>
-              <strong>${esc(c.date)} • ${esc(c.time)}</strong>
-              <div class="muted">📍 ${esc(c.locationText)}</div>
-            </div>
-            ${getStatusBadge(c.status)}
-          </div>
-          ${c.note ? `<div class="muted" style="margin-top:6px;">📝 ${esc(c.note)}</div>` : ''}
-          ${c.mapsUrl ? `<div style="margin-top:6px;"><a href="${esc(c.mapsUrl)}" target="_blank" style="font-size:12px; color:var(--primary); font-weight:600;">🗺️ Mở vị trí trên Google Maps</a></div>` : ''}
-        </div>
-      </div>
-    `).join('');
-  }
-
-  /* ==========================================================================
-   * 4. BÁO CÁO TUẦN / THÁNG: SỐ BUỔI ĐI LÀM, SỐ BUỔI MUỘN, ONG CHĂM CHỈ / ONG LAZY
-   * ========================================================================== */
-  function renderReports() {
-    const weekStr = $('repWeekInput').value;
-    const monthStr = $('repMonthInput').value;
-    const scope = $('repScopeSelect').value;
-
-    const report = Data.buildReport(state, reportMode, weekStr, monthStr, scope);
-
-    $('repTotalSessions').textContent = report.totals.sessions;
-    $('repPeriodLabel').textContent = report.periodLabel;
-    $('repTotalLate').textContent = report.totals.late;
-    $('repOnTimeSub').textContent = `${report.totals.onTime} buổi đúng giờ / đi sớm`;
-    $('repBusyBees').textContent = report.totals.busyBees;
-    $('repLazyBees').textContent = report.totals.lazyBees;
-
-    if (!report.rows.length) {
-      $('reportTableBody').innerHTML = '<tr><td colspan="6" class="empty">Chưa có dữ liệu nhân sự.</td></tr>';
-      return;
-    }
-
-    $('reportTableBody').innerHTML = report.rows.map((r) => `
-      <tr>
-        <td>
-          <strong>${esc(r.account.name)}</strong>
-          <div class="muted">${esc(r.account.phone)} • ${esc(r.account.age)}t</div>
-        </td>
-        <td>
-          ${esc(r.account.role)}
-          <div class="muted">Môn: ${esc(r.account.subject)}</div>
-        </td>
-        <td><strong>${r.totalSessions}</strong> buổi</td>
-        <td><span class="badge badge-on_time">${r.onTimeCount}</span></td>
-        <td><span class="badge ${r.lateCount > 0 ? 'badge-late' : 'badge-neutral'}">${r.lateCount}</span></td>
-        <td><span class="badge ${r.rating.cls}">${r.rating.label}</span></td>
-      </tr>
-    `).join('');
-  }
-
-  /* ==========================================================================
-   * 5. ADMIN: CHỈ MỞ KHI NHẬP ĐÚNG MẬT KHẨU BẢO MẬT
-   * ========================================================================== */
-  function renderAdminFeed() {
-    if (!isAdminUnlocked) return;
-    $('sheetsUrlInput').value = state.sheetsUrl || '';
-    const fDate = $('adminFilterDate').value;
-    const fStatus = $('adminFilterStatus').value;
-
-    const list = state.checkins.filter((c) => {
-      if (fDate && c.date !== fDate) return false;
-      if (fStatus && c.status !== fStatus) return false;
-      return true;
-    });
-
-    if (!list.length) {
-      $('adminCheckinFeed').innerHTML = '<div class="empty">Không có lượt chấm công nào phù hợp bộ lọc.</div>';
-      return;
-    }
-
-    $('adminCheckinFeed').innerHTML = list.map((c) => `
-      <div class="checkin-item">
-        <img class="checkin-thumb" src="${esc(c.photoUrl)}" alt="Ảnh" data-photo-id="${esc(c.id)}" />
-        <div>
-          <div class="item-head">
-            <div>
-              <strong>${esc(c.name)}</strong> <span class="muted">(${esc(c.phone)})</span>
-              <div class="muted">${esc(c.role)} • Môn: ${esc(c.subject)} • ${esc(c.age)} tuổi</div>
-              <div style="font-size:13px; font-weight:600; margin-top:3px;">🕒 ${esc(c.date)} lúc ${esc(c.time)}</div>
-              <div class="muted">📍 ${esc(c.locationText)} ${c.mapsUrl ? `• <a href="${esc(c.mapsUrl)}" target="_blank" style="color:var(--primary);">Google Maps</a>` : ''}</div>
-              ${c.note ? `<div class="muted">📝 ${esc(c.note)}</div>` : ''}
-            </div>
-            ${getStatusBadge(c.status)}
-          </div>
-
-          <div class="item-actions">
-            <button type="button" class="mark-btn ${c.status === 'on_time' ? 'active-on_time' : ''}" data-mark-id="${esc(c.id)}" data-mark-status="on_time">✅ Đúng giờ</button>
-            <button type="button" class="mark-btn ${c.status === 'late' ? 'active-late' : ''}" data-mark-id="${esc(c.id)}" data-mark-status="late">🔴 Đi muộn</button>
-            <button type="button" class="mark-btn ${c.status === 'early' ? 'active-early' : ''}" data-mark-id="${esc(c.id)}" data-mark-status="early">🔵 Đi sớm</button>
-            <button type="button" class="mark-btn" data-del-checkin="${esc(c.id)}" title="Xóa lượt này">🗑️</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  async function markCheckinStatus(id, status) {
-    if (!isAdminUnlocked) {
-      toast('Bạn cần đăng nhập quyền Admin để thao tác!', 'error');
-      return;
-    }
-    const target = state.checkins.find((c) => c.id === id);
-    if (!target) return;
-    target.status = status;
-    Data.save(state);
-
-    if (state.sheetsUrl) {
-      try {
-        await Data.pushToGoogleSheets(state.sheetsUrl, 'update_status', { id, status });
-      } catch (_) {}
-    }
-
-    renderAdminFeed();
-    renderMyRecentFeed();
-    renderReports();
-    const label = status === 'late' ? 'Đi muộn' : (status === 'early' ? 'Đi sớm' : 'Đúng giờ');
-    toast(`Đã đánh dấu "${label}" cho ${target.name}`, 'success');
-  }
-
-  function renderMembersTable() {
-    $('membersTableBody').innerHTML = state.accounts.map((a) => `
-      <tr>
-        <td><strong>${esc(a.phone)}</strong></td>
-        <td>${esc(a.name)}</td>
-        <td>${esc(a.role)}</td>
-        <td>${esc(a.subject)}</td>
-        <td>${esc(a.age)}</td>
-      </tr>
-    `).join('');
-  }
-
-  /* ==========================================================================
-   * 6. CHUYỂN MÀN HÌNH & GẮN SỰ KIỆN
-   * ========================================================================== */
-  function switchScreen(name) {
-    if (name !== 'camera') TM.stopCamera($('tmVideo'));
-    document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
-    document.querySelectorAll('.bnav-btn').forEach((b) => b.classList.remove('active'));
-    $(`screen-${name}`).classList.add('active');
-    const activeBtn = document.querySelector(`.bnav-btn[data-screen="${name}"]`);
-    if (activeBtn) activeBtn.classList.add('active');
-
-    const titles = {
-      camera: 'Timemark Điểm Danh',
-      reports: 'Báo cáo Chuyên cần Tuần / Tháng',
-      admin: 'Quản trị viên ILove2KEDU',
-      profile: 'Tài khoản ILove2KEDU'
-    };
-    $('topSubTitle').textContent = titles[name] || 'ILove2KEDU';
-
-    if (name === 'reports') {
-      renderReports();
-      syncFromCloud(false);
-    }
-    if (name === 'admin') {
-      updateSyncStatusUI();
-      if (isAdminUnlocked) {
-        $('adminLockBox').style.display = 'none';
-        $('adminContent').style.display = 'block';
-        renderAdminFeed();
-        syncFromCloud(false);
-      } else {
-        $('adminLockBox').style.display = 'block';
-        $('adminContent').style.display = 'none';
-        $('adminPinField').value = '';
-      }
-    }
-    if (name === 'profile') {
-      renderProfileUI();
-      renderMembersTable();
-    }
-  }
-
-  function bindEvents() {
-    // Auth Tabs
-    $('tabRegisterBtn').addEventListener('click', () => {
-      $('tabRegisterBtn').classList.add('active');
-      $('tabLoginBtn').classList.remove('active');
-      $('registerForm').style.display = 'block';
-      $('loginForm').style.display = 'none';
-    });
-    $('tabLoginBtn').addEventListener('click', () => {
-      $('tabLoginBtn').classList.add('active');
-      $('tabRegisterBtn').classList.remove('active');
-      $('loginForm').style.display = 'block';
-      $('registerForm').style.display = 'none';
-    });
-
-    // Register Account (lưu cục bộ + đẩy ngay lên Google Sheets chung)
-    $('registerForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const phone = Data.normalizePhone($('regPhone').value);
-      const name = $('regName').value.trim();
-      const role = $('regRole').value.trim();
-      const subject = $('regSubject').value.trim();
-      const age = parseInt($('regAge').value, 10);
-
-      if (phone.length < 9) {
-        toast('Số điện thoại cần ít nhất 9 chữ số!', 'error');
-        return;
-      }
-
-      const acc = { phone, name, role, subject, age };
-      const idx = state.accounts.findIndex((a) => Data.normalizePhone(a.phone) === phone);
-      if (idx >= 0) state.accounts[idx] = acc;
-      else state.accounts.unshift(acc);
-
-      state.currentPhone = phone;
-      Data.save(state);
-      if (state.sheetsUrl) {
-        try {
-          await Data.pushToGoogleSheets(state.sheetsUrl, 'register_account', { account: acc });
-        } catch (_) {}
-      }
-      toast(`Chào mừng ${name} đến với ILove2KEDU!`, 'success');
-      enterApp();
-    });
-
-    // Login by Phone (tự đồng bộ từ Google Sheets nếu máy mới chưa có cache)
-    $('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const phone = Data.normalizePhone($('loginPhone').value);
-      let found = state.accounts.find((a) => Data.normalizePhone(a.phone) === phone);
-      if (!found && state.sheetsUrl) {
-        await syncFromCloud(false);
-        found = state.accounts.find((a) => Data.normalizePhone(a.phone) === phone);
-      }
-      if (!found) {
-        toast('Số điện thoại chưa đăng ký! Hãy chọn tab "Tạo tài khoản mới".', 'error');
-        return;
-      }
-      state.currentPhone = found.phone;
-      Data.save(state);
-      toast(`Xin chào ${found.name}!`, 'success');
-      enterApp();
-    });
-
-    // Quick sample account login
-    $('quickAccountChips').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-quick-phone]');
-      if (!btn) return;
-      state.currentPhone = btn.dataset.quickPhone;
-      Data.save(state);
-      enterApp();
-    });
-
-    // Switch account / Logout (khóa luôn phiên Admin nếu đang mở)
-    const lockAdminSession = () => {
-      isAdminUnlocked = false;
-      $('adminContent').style.display = 'none';
-      $('adminLockBox').style.display = 'block';
-      $('adminPinField').value = '';
-    };
-    $('btnSwitchAccount').addEventListener('click', () => {
-      lockAdminSession();
-      showAuthScreen();
-    });
-    $('btnLogout').addEventListener('click', () => {
-      lockAdminSession();
-      state.currentPhone = '';
-      Data.save(state);
-      showAuthScreen();
-    });
-    $('btnEditMyProfile').addEventListener('click', () => switchScreen('profile'));
-
-    // Bottom navigation
-    document.querySelectorAll('.bnav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => switchScreen(btn.dataset.screen));
-    });
-
-    // Timemark Camera & GPS
-    $('btnRefreshGps').addEventListener('click', refreshGPS);
-    $('btnRefreshGpsTop').addEventListener('click', refreshGPS);
-    $('btnShutter').addEventListener('click', handleShutterClick);
-    $('btnFlipCam').addEventListener('click', async () => {
-      try {
-        await TM.flipCamera($('tmVideo'));
-      } catch (err) {
-        toast(err.message, 'warning');
-      }
-    });
-    $('btnFileCam').addEventListener('click', () => $('tmFileInput').click());
-    $('tmFileInput').addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const photoUrl = await TM.captureFromFile(file, $('tmCanvas'), getLiveTimestampInfo());
-        showCapturedPreview(photoUrl);
-        toast('Đã đóng dấu Timemark lên ảnh!', 'success');
-      } catch (err) {
-        toast(err.message, 'error');
-      } finally {
-        e.target.value = '';
-      }
-    });
-    $('btnRetake').addEventListener('click', () => {
-      resetCameraToIdle();
-      handleShutterClick();
-    });
-    $('btnSubmitPhoto').addEventListener('click', handleSubmitCheckin);
-
-    // Reports controls
-    $('repModeWeek').addEventListener('click', () => {
-      reportMode = 'week';
-      $('repModeWeek').classList.add('active');
-      $('repModeMonth').classList.remove('active');
-      $('repWeekInput').style.display = 'inline-block';
-      $('repMonthInput').style.display = 'none';
-      renderReports();
-    });
-    $('repModeMonth').addEventListener('click', () => {
-      reportMode = 'month';
-      $('repModeMonth').classList.add('active');
-      $('repModeWeek').classList.remove('active');
-      $('repMonthInput').style.display = 'inline-block';
-      $('repWeekInput').style.display = 'none';
-      renderReports();
-    });
-    $('repWeekInput').addEventListener('change', renderReports);
-    $('repMonthInput').addEventListener('change', renderReports);
-    $('repScopeSelect').addEventListener('change', renderReports);
-    $('btnExportReportExcel').addEventListener('click', () => {
-      const w = $('repWeekInput').value;
-      const m = $('repMonthInput').value;
-      const report = Data.buildReport(state, reportMode, w, m, $('repScopeSelect').value);
-      Data.exportReportExcel(report, reportMode === 'week' ? w : m);
-      toast('Đã xuất báo cáo Excel!', 'success');
-    });
-
-    $('btnSyncReports').addEventListener('click', () => syncFromCloud(true));
-    $('btnAdminSyncNow').addEventListener('click', () => syncFromCloud(true));
-    $('btnCopyShareLink').addEventListener('click', async () => {
-      if (!state.sheetsUrl) return;
-      const base = window.location.origin + window.location.pathname;
-      const shareUrl = `${base}?api=${encodeURIComponent(state.sheetsUrl)}`;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        toast('Đã copy link kèm Google Sheet — gửi link này cho nhân viên 2KEDU!', 'success');
-      } catch (_) {
-        window.prompt('Copy link gửi nhân viên:', shareUrl);
-      }
-    });
-
-    // Admin login form (bảo mật, không tự điền)
-    $('adminLoginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const inputVal = $('adminPinField').value;
-      const ok = await Data.verifyAdminPassword(inputVal);
-      $('adminPinField').value = '';
-      if (ok) {
-        isAdminUnlocked = true;
-        $('adminLockBox').style.display = 'none';
-        $('adminContent').style.display = 'block';
-        updateSyncStatusUI();
-        renderAdminFeed();
-        syncFromCloud(false);
-        toast('Đăng nhập Quản trị viên thành công!', 'success');
-      } else {
-        toast('Mật khẩu Admin không đúng!', 'error');
-      }
-    });
-    $('btnLockAdmin').addEventListener('click', () => {
-      lockAdminSession();
-      toast('Đã đăng xuất khỏi quyền Admin.', 'info');
-    });
-
-    // Admin filters & Sheets URL
-    $('adminFilterDate').addEventListener('change', renderAdminFeed);
-    $('adminFilterStatus').addEventListener('change', renderAdminFeed);
-    $('btnAdminClearFilter').addEventListener('click', () => {
-      $('adminFilterDate').value = '';
-      $('adminFilterStatus').value = '';
-      renderAdminFeed();
-    });
-    $('btnSaveSheetsUrl').addEventListener('click', async () => {
-      if (!isAdminUnlocked) return;
-      state.sheetsUrl = $('sheetsUrlInput').value.trim();
-      Data.save(state);
-      updateSyncStatusUI();
-      if (state.sheetsUrl) {
-        toast('Đang kết nối & tải dữ liệu từ Google Sheets...', 'info');
-        await syncFromCloud(true);
-      } else {
-        toast('Đã tắt liên kết Google Sheets.', 'info');
-      }
-    });
-
-    // Profile edit
-    $('editProfileForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const user = getCurrentUser();
-      if (!user) return;
-      user.name = $('profName').value.trim();
-      user.role = $('profRole').value.trim();
-      user.subject = $('profSubject').value.trim();
-      user.age = parseInt($('profAge').value, 10) || user.age;
-      Data.save(state);
-      if (state.sheetsUrl) {
-        try {
-          await Data.pushToGoogleSheets(state.sheetsUrl, 'register_account', { account: user });
-        } catch (_) {}
-      }
-      $('topUserName').textContent = user.name;
-      renderProfileUI();
-      renderMembersTable();
-      renderReports();
-      toast('Đã cập nhật thông tin tài khoản!', 'success');
-    });
-
-    // Delegated clicks (Admin mark late / delete / photo lightbox)
-    document.body.addEventListener('click', async (e) => {
-      const markBtn = e.target.closest('[data-mark-id]');
-      if (markBtn) {
-        markCheckinStatus(markBtn.dataset.markId, markBtn.dataset.markStatus);
-        return;
-      }
-
-      const delBtn = e.target.closest('[data-del-checkin]');
-      if (delBtn) {
-        if (!isAdminUnlocked) return;
-        if (!window.confirm('Xóa lượt chấm công này?')) return;
-        const delId = delBtn.dataset.delCheckin;
-        state.checkins = state.checkins.filter((c) => c.id !== delId);
-        Data.save(state);
-        if (state.sheetsUrl) {
-          try {
-            await Data.pushToGoogleSheets(state.sheetsUrl, 'delete_checkin', { id: delId });
-          } catch (_) {}
-        }
-        renderAdminFeed();
-        renderMyRecentFeed();
-        renderReports();
-        toast('Đã xóa lượt chấm công.', 'info');
-        return;
-      }
-
-      const photoEl = e.target.closest('[data-photo-id]');
-      if (photoEl) {
-        const rec = state.checkins.find((c) => c.id === photoEl.dataset.photoId);
-        if (!rec) return;
-        $('photoModalTitle').textContent = `${rec.name} • ${rec.date} ${rec.time}`;
-        $('photoModalImg').src = rec.photoUrl;
-        $('photoModalInfo').innerHTML = `
-          ${getStatusBadge(rec.status)} • ${esc(rec.role)} • Môn: ${esc(rec.subject)} •
-          📍 ${esc(rec.locationText)}
-          ${rec.mapsUrl ? ` • <a href="${esc(rec.mapsUrl)}" target="_blank" style="color:var(--primary); font-weight:600;">Mở Google Maps</a>` : ''}
-        `;
-        $('photoModal').classList.add('open');
-      }
-    });
-
-    $('btnClosePhotoModal').addEventListener('click', () => $('photoModal').classList.remove('open'));
-    $('photoModal').addEventListener('click', (e) => {
-      if (e.target === $('photoModal')) $('photoModal').classList.remove('open');
-    });
-  }
-
-  function init() {
-    const now = new Date();
-    $('repWeekInput').value = Data.getISOWeekString(now);
-    $('repMonthInput').value = Data.formatYM(now);
-    $('adminPinField').value = '';
-
-    startTimemarkClock();
-    bindEvents();
-
-    if (getCurrentUser()) {
-      enterApp();
-    } else {
-      showAuthScreen();
-      syncFromCloud(false);
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', init);
-})();
-
-</script>
+  <script src="js/data.js"></script>
+  <script src="js/timemark.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
