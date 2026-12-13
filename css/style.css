@@ -2047,3 +2047,238 @@ th {
 .toast.success { background: #059669; }
 .toast.error { background: #dc2626; }
 .toast.warning { background: #d97706; }
+
+/* ==================== TIẾN TRÌNH HỌC TẬP (KHÓA TRƯỚC KHI TICK) ==================== */
+.lesson-progress-box {
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+  border: 1.5px solid #c7d2fe;
+  border-radius: 15px;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+}
+
+.lesson-progress-box.unlocked {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  border-color: #6ee7b7;
+}
+
+.progress-gate-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progress-gate-hint.locked {
+  color: #b45309;
+}
+
+.progress-gate-hint.unlocked {
+  color: #059669;
+}
+
+.cl-groups-container.is-locked {
+  opacity: 0.54;
+  filter: grayscale(0.25);
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.cl-group-other {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+.cl-group-other .cl-group-title {
+  color: #5b21b6;
+}
+
+.progress-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+/* ==================== BÁO CÁO TUẦN Ở TAB TÀI KHOẢN & GÓP Ý ẨN DANH ==================== */
+.weekly-report-card {
+  border: 1.5px solid #c7d2fe;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+}
+
+.weekly-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 560px) {
+  .weekly-fields-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .weekly-fields-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.weekly-field-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.anon-box {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1.5px dashed #94a3b8;
+  border-radius: 15px;
+  padding: 12px 13px;
+  margin-bottom: 14px;
+}
+
+.anon-hint {
+  font-size: 11.5px;
+  color: #475569;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ==================== KHỐI NÚT (+) TỰ THÊM CHECKLIST & BÁO CÁO TUẦN Ở ADMIN ==================== */
+.plus-builder-card {
+  border: 1.5px solid #bfdbfe;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.plus-add-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+@media (min-width: 680px) {
+  .plus-add-row {
+    grid-template-columns: 1fr 200px auto;
+  }
+}
+
+.builder-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.builder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 11px;
+}
+
+.builder-row-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.builder-row-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.builder-row-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* Thẻ hiển thị Báo cáo Tuần & Góp ý ẩn danh bên Admin */
+.weekly-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+
+@media (min-width: 820px) {
+  .weekly-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.wrep-admin-card {
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 16px;
+  padding: 13px;
+}
+
+.wrep-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+}
+
+@media (min-width: 480px) {
+  .wrep-metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.wrep-metric-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+
+.wrep-metric-pill small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.wrep-metric-pill strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-top: 2px;
+}
+
+.anon-feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.anon-feedback-card {
+  background: #f8fafc;
+  border-left: 4px solid var(--indigo);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
